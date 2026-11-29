@@ -77,6 +77,18 @@ export const FAQ = [
     respuesta: 'Agrega tu reloj al carrito, aplica tu cupón, completa tus datos e indica tu agencia Shalom más cercana. Pulsa "Separar por WhatsApp": tu pedido queda registrado con un código, separas con S/ 20 (S/ 40 desde 2 relojes) y pagas el resto al recoger.',
   },
   {
+    tema: 'accesorios',
+    claves: ['accesorio', 'estuche', 'maletin', 'maletín', 'caja para relojes', 'winder', 'rotor', 'guardar relojes', 'coleccion', 'colección'],
+    pregunta: '¿Venden accesorios?',
+    respuesta: 'Sí. Tenemos el Estuche Dive Impact para 8 relojes Racing Team (S/ 299), el Estuche Dive Impact para 8 relojes negro (S/ 250) y un Winder para 1 reloj automático (S/ 249), que lo mantiene en marcha cuando no lo usas. Los encuentras en la sección Accesorios y los consultas por WhatsApp.',
+  },
+  {
+    tema: 'unisex',
+    claves: ['mujer', 'dama', 'novia', 'esposa', 'unisex', 'para ella', 'femenino'],
+    pregunta: '¿Tienen relojes para mujer?',
+    respuesta: 'Nuestro catálogo es principalmente masculino, pero tenemos modelos unisex de 38–40 mm, como el Angel Ephemera en oro y oro rosa y el Racing Corallix, ideales para regalar.',
+  },
+  {
     tema: 'regalo',
     claves: ['regalo', 'envolver', 'empaque', 'dedicatoria', 'sorpresa', 'aniversario', 'cumpleaños'],
     pregunta: '¿Envuelven para regalo?',

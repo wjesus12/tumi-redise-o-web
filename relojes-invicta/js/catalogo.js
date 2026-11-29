@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  CATÁLOGO — 30 modelos (24 deportivos · 6 formales)
+//  CATÁLOGO — 58 modelos del pedido Invicta Stores (datos en js/productos.js)
 //  Datos, fotos y precios tomados de invicta.com.pe (ver js/productos.js).
 //  - precio: precio regular en soles
 //  - bf: % de descuento automático de Black Friday

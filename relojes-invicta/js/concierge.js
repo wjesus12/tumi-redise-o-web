@@ -112,7 +112,7 @@ function recomendar(q) {
     [/azul|navy|blue/, p => /#1[0-9a-f]{2}[3-9a-f]|#0f2|#16|#1a/.test(p.visual?.esfera || '')],
     [/negr|black/, p => ['negro'].includes(p.visual?.caja) || (p.visual?.esfera || '').startsWith('#0')],
     [/verde|green/, p => /^#(2f4|0f4)/.test(p.visual?.esfera || '')],
-    [/pro ?diver|bolt|speedway|racing|reserve|vintage|specialty/, null],
+    [/pro ?diver|bolt|speedway|racing|s1 ?rally|aviator|objet|angel|specialty/, null],
   ];
   reglas.forEach(([re, fn]) => {
     const m = q.match(re);

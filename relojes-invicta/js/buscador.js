@@ -86,7 +86,7 @@ export function iniciarBuscador({ verDetalle, filtrarCatalogo }) {
     resultados = q ? buscar(q) : [];
     sel = resultados.length ? 0 : -1;
     if (!q) {
-      const sug = ['Pro Diver', 'Bolt', 'Speedway', 'Racing', 'Specialty', '44716', 'dorado', 'cronógrafo'];
+      const sug = ['Pro Diver', 'Bolt', 'Speedway', 'Racing', 'S1 Rally', 'Aviator', '28003', 'dorado', 'cronógrafo'];
       lista.innerHTML = `<p class="buscador-ayuda">Escribe un modelo, línea o referencia. Prueba con:</p><div class="buscador-sug">${sug.map(s => `<button type="button">${s}</button>`).join('')}</div>`;
       return;
     }

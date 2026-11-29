@@ -669,3 +669,16 @@ a.buscador-item { color: inherit; }
   .agua-accion { grid-column: 1 / -1; }
   .agua-accion .btn { width: 100%; }
 }
+
+/* ── Accesorios ── */
+.acc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--linea); border-left: 1px solid var(--linea); }
+.acc-card { display: flex; flex-direction: column; background: var(--bg); border-right: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+.acc-media { height: 280px; display: grid; place-items: center; background: var(--estudio); overflow: hidden; }
+.acc-media img { width: 82%; height: 82%; object-fit: contain; mix-blend-mode: multiply; }
+.acc-cuerpo { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.acc-cuerpo h3 { font-family: var(--f-serif); font-size: 22px; font-weight: 700; line-height: 1.15; }
+.acc-cuerpo p { color: var(--texto2); font-size: 14px; line-height: 1.55; flex: 1; }
+.acc-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+.acc-pie b { font-size: 20px; }
+.acc-pie .btn { padding: 12px 14px; font-size: 11px; }
+@media (max-width: 860px) { .acc-grid { grid-template-columns: minmax(0, 1fr); } .acc-media { height: 220px; } }

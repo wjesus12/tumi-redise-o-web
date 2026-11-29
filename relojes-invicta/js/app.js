@@ -7,6 +7,7 @@ import {
   estado, alCambiar, $, $$, esc, producto, media, preciosHTML, precio, agregar, cambiarCantidad, quitar, vaciar,
   lineasCarrito, cantidadCarrito, alternarFavorito, toast, abrir, cerrar, bfActivo,
 } from './tienda.js';
+import { ACCESORIOS } from './accesorios.js';
 import { iniciarProbador, probarReloj, puedeProbar } from './probador.js';
 import { iniciarConcierge, abrirChat } from './concierge.js';
 import { escena } from './escenas.js';
@@ -38,6 +39,7 @@ async function iniciar() {
   pintarGrid();
   pintarFAQ();
   pintarAgua();
+  pintarAccesorios();
   iniciarCarrito();
   iniciarProbador();
   iniciarConcierge();
@@ -485,3 +487,15 @@ function iniciarTema() {
 window.__abrirCheckout = abrirCheckout;
 export { abrirCheckout };
 iniciar();
+
+function pintarAccesorios() {
+  const g = $('#acc-grid'); if (!g) return;
+  g.innerHTML = ACCESORIOS.map(a => {
+    const wsp = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Hola tio Aurum, estoy interesado en adquirir el accesorio Invicta ${a.nombre} (${a.ref})`)}`;
+    return `<article class="acc-card aparecer">
+      <div class="acc-media"><img src="${a.imagen}" alt="${esc(a.nombre)}" loading="lazy"></div>
+      <div class="acc-cuerpo"><span class="card-linea">Accesorio · ${esc(a.ref)}</span><h3>${esc(a.nombre)}</h3><p>${esc(a.descripcion)}</p>
+      <div class="acc-pie"><b>${soles(a.precio)}</b><a class="btn btn-wsp" href="${wsp}" target="_blank" rel="noopener">Consultar por WhatsApp</a></div></div>
+    </article>`;
+  }).join('');
+}

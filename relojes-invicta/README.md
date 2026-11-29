@@ -1,6 +1,6 @@
 # AURUM TEMPO · Catálogo de relojes Invicta con pedidos por WhatsApp
 
-Tienda web para hombres de 18 a 50 años. Incluye catálogo de 30 modelos (80 % deportivos), Black Friday automático, cupones acumulables, carrito, registro de pedidos, CRM de clientes, probador virtual y Concierge con IA.
+Tienda web para hombres de 18 a 50 años. Incluye catálogo de 58 modelos (unos 70 % deportivos) más accesorios, Black Friday automático, cupones acumulables, carrito, registro de pedidos, CRM de clientes, probador virtual y Concierge con IA.
 
 ## Qué incluye
 
@@ -8,10 +8,11 @@ Tienda web para hombres de 18 a 50 años. Incluye catálogo de 30 modelos (80 % 
 |---|---|
 | **Portada** | Reloj animado que marca la hora real, contador de Black Friday y beneficios. |
 | **Estilo de vida** | Estatus, Aventura, Diversión y Madurez: cada tarjeta filtra el catálogo por outfit. |
-| **Catálogo** | 30 relojes de invicta.com.pe con filtros (línea, deportivo/formal, automático, ofertas), búsqueda, orden y favoritos. |
+| **Accesorios** | Estuches DC8RT-SKCBLK y DC8BLK y winder IPM546 (`js/accesorios.js`, fotos en `img/accesorios/`), con consulta por WhatsApp. No van al probador. |
+| **Catálogo** | 58 relojes (pedido Invicta Stores del 28/11/2026) con fotos propias de fondo blanco en `img/catalogo/`, precio oficial de invicta.com.pe (o estimado costo × 3.75 × 4 cuando el modelo no está en la web peruana, marcado `precioFuente: "estimado"`) y filtros (línea, deportivo/formal, automático, ofertas), búsqueda, orden y favoritos. |
 | **Black Friday** | De 15 % a 40 % automático por modelo, sin cupón. Termina el 30/11 a las 23:59 (hora de Lima). |
 | **Cupones** | `BIENVENIDA10` (10 %), `TIEMPO15` (15 % desde S/ 600) y `LUJO20` (20 % desde S/ 1,000). Se suman al Black Friday. |
-| **Probador** | Fotos reales de muñeca en 10 tonos de piel (de claro a oscuro, `img/munecas/`) con la foto frontal real del reloj encima, a escala según los mm de la caja y la medida de muñeca. Incluye prueba con cámara o foto propia y opción de compartir la imagen. 29 de los 30 modelos se pueden probar (`js/probador-datos.js`, fotos en `img/probador/`). Solo entran al probador los relojes con foto **frontal** oficial (invictawatch.com): si no la tiene, el modelo va al catálogo y al buscador, pero no al probador (por eso el Speedway 50883 no aparece). Las fotos del probador no tienen transparencias dentro del reloj. |
+| **Probador** | Fotos reales de muñeca en 10 tonos de piel (de claro a oscuro, `img/munecas/`) con la foto frontal real del reloj encima, a escala según los mm de la caja y la medida de muñeca. Incluye prueba con cámara o foto propia y opción de compartir la imagen. 56 de los 58 modelos se pueden probar (`js/probador-datos.js`, fotos en `img/probador/`). Solo entran al probador los relojes con foto **frontal** oficial (invictawatch.com): si no la tiene, el modelo va al catálogo y al buscador, pero no al probador (por eso el S1 Rally 49980 y el Bolt 69797 no aparecen). Las fotos del probador no tienen transparencias dentro del reloj. |
 | **Compra** | Separas con S/ 20 y pagas el saldo al recoger en agencia (Shalom, Olva, Marvisur, Flores o Cruz del Sur). El pedido se registra con un código y abre WhatsApp con el mensaje listo. |
 | **Concierge IA** | Responde dudas y recomienda relojes. Sin clave de IA funciona con las preguntas frecuentes. |
 | **Panel `/admin.html`** | Resumen de ventas, pedidos con estados, CRM de clientes (etiquetas y notas), productos (precio, % Black Friday y foto) y cupones. Exporta a CSV. |
@@ -39,7 +40,7 @@ Luego abre la dirección que aparece (por ejemplo `http://localhost:3000`). Abri
 
 1. Crea un proyecto gratuito en supabase.com.
 2. Ve a **SQL Editor → New query**, pega el contenido de `supabase/01-esquema.sql` y ejecútalo.
-3. Haz lo mismo con `supabase/02-semilla.sql` (carga los 30 relojes y los 3 cupones).
+3. Haz lo mismo con `supabase/02-semilla.sql` (carga los 58 relojes y los 3 cupones).
 4. En **Authentication → Users → Add user**, crea tu usuario administrador (correo y contraseña).
 5. En **SQL Editor**, ejecuta lo siguiente con tu correo:
    ```sql
@@ -88,7 +89,7 @@ index.html            Tienda
 admin.html            Panel de pedidos y CRM
 css/estilos.css       Diseño (negro, oro, rojo y navy)
 js/config.js          Configuración
-js/catalogo.js        30 relojes, cupones, outfits y tonos de piel
+js/catalogo.js        catálogo, cupones, outfits y tonos de piel
 js/conocimiento.js    Preguntas frecuentes y reglas del Concierge
 js/app.js             Catálogo, carrito y checkout
 js/probador.js        Probador virtual

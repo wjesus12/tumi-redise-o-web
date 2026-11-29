@@ -84,168 +84,168 @@ export const RELOJES_PROBADOR = [
   "foto": "img/probador/pro-diver-28003.webp",
   "cx": 0.458,
   "cy": 0.516,
-  "ajuste": 1.096
+  "ajuste": 1.093
  },
  {
   "id": "specialty-70772",
   "foto": "img/probador/specialty-70772.webp",
   "cx": 0.465,
-  "cy": 0.457,
-  "ajuste": 1.079
+  "cy": 0.458,
+  "ajuste": 1.078
  },
  {
   "id": "objet-d-art-69452",
   "foto": "img/probador/objet-d-art-69452.webp",
   "cx": 0.466,
   "cy": 0.478,
-  "ajuste": 1.079
+  "ajuste": 1.074
  },
  {
   "id": "bolt-50601",
   "foto": "img/probador/bolt-50601.webp",
   "cx": 0.471,
   "cy": 0.515,
-  "ajuste": 1.064
+  "ajuste": 1.065
  },
  {
   "id": "objet-d-art-49500",
   "foto": "img/probador/objet-d-art-49500.webp",
   "cx": 0.466,
   "cy": 0.478,
-  "ajuste": 1.078
+  "ajuste": 1.073
  },
  {
   "id": "pro-diver-23426",
   "foto": "img/probador/pro-diver-23426.webp",
   "cx": 0.454,
   "cy": 0.504,
-  "ajuste": 1.113
+  "ajuste": 1.115
  },
  {
   "id": "speedway-50807",
   "foto": "img/probador/speedway-50807.webp",
-  "cx": 0.466,
-  "cy": 0.464,
-  "ajuste": 1.077
+  "cx": 0.467,
+  "cy": 0.463,
+  "ajuste": 1.076
  },
  {
   "id": "specialty-70919",
   "foto": "img/probador/specialty-70919.webp",
-  "cx": 0.463,
-  "cy": 0.413,
-  "ajuste": 1.091
+  "cx": 0.46,
+  "cy": 0.411,
+  "ajuste": 1.088
  },
  {
   "id": "racing-70724",
   "foto": "img/probador/racing-70724.webp",
-  "cx": 0.462,
-  "cy": 0.467,
-  "ajuste": 1.091
+  "cx": 0.463,
+  "cy": 0.472,
+  "ajuste": 1.093
  },
  {
   "id": "specialty-70923",
   "foto": "img/probador/specialty-70923.webp",
-  "cx": 0.462,
-  "cy": 0.411,
-  "ajuste": 1.09
+  "cx": 0.46,
+  "cy": 0.412,
+  "ajuste": 1.087
  },
  {
   "id": "speedway-49361",
   "foto": "img/probador/speedway-49361.webp",
   "cx": 0.457,
   "cy": 0.485,
-  "ajuste": 1.098
+  "ajuste": 1.096
  },
  {
   "id": "racing-47548",
   "foto": "img/probador/racing-47548.webp",
   "cx": 0.465,
   "cy": 0.499,
-  "ajuste": 1.086
+  "ajuste": 1.085
  },
  {
   "id": "pro-diver-35129",
   "foto": "img/probador/pro-diver-35129.webp",
-  "cx": 0.458,
+  "cx": 0.457,
   "cy": 0.457,
-  "ajuste": 1.101
+  "ajuste": 1.097
  },
  {
   "id": "aviator-44614",
   "foto": "img/probador/aviator-44614.webp",
   "cx": 0.47,
-  "cy": 0.5,
-  "ajuste": 1.116
+  "cy": 0.499,
+  "ajuste": 1.115
  },
  {
   "id": "speedway-46849",
   "foto": "img/probador/speedway-46849.webp",
-  "cx": 0.471,
+  "cx": 0.472,
   "cy": 0.499,
-  "ajuste": 1.065
+  "ajuste": 1.064
  },
  {
   "id": "speedway-70087",
   "foto": "img/probador/speedway-70087.webp",
   "cx": 0.472,
   "cy": 0.5,
-  "ajuste": 1.051
+  "ajuste": 1.061
  },
  {
   "id": "racing-69710",
   "foto": "img/probador/racing-69710.webp",
-  "cx": 0.479,
+  "cx": 0.477,
   "cy": 0.48,
-  "ajuste": 1.079
+  "ajuste": 1.084
  },
  {
   "id": "racing-69707",
   "foto": "img/probador/racing-69707.webp",
-  "cx": 0.479,
-  "cy": 0.479,
-  "ajuste": 1.079
+  "cx": 0.477,
+  "cy": 0.48,
+  "ajuste": 1.084
  },
  {
   "id": "racing-69739",
   "foto": "img/probador/racing-69739.webp",
-  "cx": 0.48,
-  "cy": 0.479,
+  "cx": 0.478,
+  "cy": 0.481,
   "ajuste": 1.086
  },
  {
   "id": "racing-69775",
   "foto": "img/probador/racing-69775.webp",
-  "cx": 0.467,
-  "cy": 0.546,
-  "ajuste": 1.385
+  "cx": 0.477,
+  "cy": 0.481,
+  "ajuste": 1.084
  },
  {
   "id": "racing-69738",
   "foto": "img/probador/racing-69738.webp",
-  "cx": 0.499,
-  "cy": 0.286,
-  "ajuste": 1.206
+  "cx": 0.477,
+  "cy": 0.482,
+  "ajuste": 1.086
  },
  {
   "id": "racing-69736",
   "foto": "img/probador/racing-69736.webp",
-  "cx": 0.479,
-  "cy": 0.476,
-  "ajuste": 1.081
+  "cx": 0.477,
+  "cy": 0.48,
+  "ajuste": 1.085
  },
  {
   "id": "racing-69676",
   "foto": "img/probador/racing-69676.webp",
-  "cx": 0.473,
+  "cx": 0.465,
   "cy": 0.484,
-  "ajuste": 1.088
+  "ajuste": 1.113
  },
  {
   "id": "specialty-43934",
   "foto": "img/probador/specialty-43934.webp",
-  "cx": 0.46,
-  "cy": 0.5,
-  "ajuste": 1.093
+  "cx": 0.458,
+  "cy": 0.499,
+  "ajuste": 1.087
  },
  {
   "id": "racing-48709",
@@ -257,212 +257,212 @@ export const RELOJES_PROBADOR = [
  {
   "id": "pro-diver-47222",
   "foto": "img/probador/pro-diver-47222.webp",
-  "cx": 0.494,
-  "cy": 0.476,
-  "ajuste": 1.054
+  "cx": 0.492,
+  "cy": 0.485,
+  "ajuste": 1.06
  },
  {
   "id": "pro-diver-30112",
   "foto": "img/probador/pro-diver-30112.webp",
   "cx": 0.458,
   "cy": 0.501,
-  "ajuste": 1.094
+  "ajuste": 1.093
  },
  {
   "id": "s1-rally-70843",
   "foto": "img/probador/s1-rally-70843.webp",
-  "cx": 0.474,
-  "cy": 0.476,
-  "ajuste": 1.057
+  "cx": 0.477,
+  "cy": 0.482,
+  "ajuste": 1.055
  },
  {
   "id": "specialty-49673",
   "foto": "img/probador/specialty-49673.webp",
   "cx": 0.469,
   "cy": 0.499,
-  "ajuste": 1.076
+  "ajuste": 1.075
  },
  {
   "id": "specialty-47478",
   "foto": "img/probador/specialty-47478.webp",
-  "cx": 0.468,
-  "cy": 0.499,
-  "ajuste": 1.073
+  "cx": 0.469,
+  "cy": 0.5,
+  "ajuste": 1.069
  },
  {
   "id": "racing-69667",
   "foto": "img/probador/racing-69667.webp",
-  "cx": 0.474,
+  "cx": 0.465,
   "cy": 0.484,
-  "ajuste": 1.088
+  "ajuste": 1.113
  },
  {
   "id": "racing-69658",
   "foto": "img/probador/racing-69658.webp",
-  "cx": 0.475,
+  "cx": 0.465,
   "cy": 0.484,
-  "ajuste": 1.093
+  "ajuste": 1.113
  },
  {
   "id": "s1-rally-70804",
   "foto": "img/probador/s1-rally-70804.webp",
-  "cx": 0.477,
-  "cy": 0.495,
-  "ajuste": 1.057
+  "cx": 0.478,
+  "cy": 0.492,
+  "ajuste": 1.052
  },
  {
   "id": "s1-rally-70826",
   "foto": "img/probador/s1-rally-70826.webp",
   "cx": 0.469,
-  "cy": 0.469,
-  "ajuste": 1.074
+  "cy": 0.47,
+  "ajuste": 1.072
  },
  {
   "id": "specialty-70895",
   "foto": "img/probador/specialty-70895.webp",
   "cx": 0.465,
-  "cy": 0.475,
-  "ajuste": 1.165
+  "cy": 0.476,
+  "ajuste": 1.163
  },
  {
   "id": "s1-rally-70827",
   "foto": "img/probador/s1-rally-70827.webp",
-  "cx": 0.467,
+  "cx": 0.468,
   "cy": 0.467,
-  "ajuste": 1.075
+  "ajuste": 1.076
  },
  {
   "id": "s1-rally-70822",
   "foto": "img/probador/s1-rally-70822.webp",
-  "cx": 0.469,
-  "cy": 0.469,
-  "ajuste": 1.073
+  "cx": 0.47,
+  "cy": 0.471,
+  "ajuste": 1.072
  },
  {
   "id": "angel-50111",
   "foto": "img/probador/angel-50111.webp",
   "cx": 0.476,
   "cy": 0.499,
-  "ajuste": 1.056
+  "ajuste": 1.055
  },
  {
   "id": "angel-50109",
   "foto": "img/probador/angel-50109.webp",
   "cx": 0.474,
   "cy": 0.499,
-  "ajuste": 1.061
+  "ajuste": 1.055
  },
  {
   "id": "specialty-69722",
   "foto": "img/probador/specialty-69722.webp",
-  "cx": 0.463,
-  "cy": 0.498,
-  "ajuste": 1.076
+  "cx": 0.461,
+  "cy": 0.5,
+  "ajuste": 1.081
  },
  {
   "id": "speedway-50987",
   "foto": "img/probador/speedway-50987.webp",
   "cx": 0.474,
   "cy": 0.499,
-  "ajuste": 1.065
+  "ajuste": 1.063
  },
  {
   "id": "s1-rally-69982",
   "foto": "img/probador/s1-rally-69982.webp",
-  "cx": 0.47,
-  "cy": 0.478,
-  "ajuste": 1.059
+  "cx": 0.468,
+  "cy": 0.476,
+  "ajuste": 1.076
  },
  {
   "id": "pro-diver-10664",
   "foto": "img/probador/pro-diver-10664.webp",
-  "cx": 0.458,
+  "cx": 0.459,
   "cy": 0.5,
-  "ajuste": 1.103
+  "ajuste": 1.1
  },
  {
   "id": "aviator-48856",
   "foto": "img/probador/aviator-48856.webp",
-  "cx": 0.469,
+  "cx": 0.468,
   "cy": 0.5,
-  "ajuste": 1.074
+  "ajuste": 1.071
  },
  {
   "id": "aviator-49077",
   "foto": "img/probador/aviator-49077.webp",
   "cx": 0.468,
   "cy": 0.499,
-  "ajuste": 1.077
+  "ajuste": 1.076
  },
  {
   "id": "pro-diver-47168",
   "foto": "img/probador/pro-diver-47168.webp",
-  "cx": 0.458,
+  "cx": 0.457,
   "cy": 0.499,
-  "ajuste": 1.103
+  "ajuste": 1.099
  },
  {
   "id": "specialty-70053",
   "foto": "img/probador/specialty-70053.webp",
-  "cx": 0.468,
-  "cy": 0.449,
-  "ajuste": 1.062
+  "cx": 0.465,
+  "cy": 0.448,
+  "ajuste": 1.079
  },
  {
   "id": "specialty-70890",
   "foto": "img/probador/specialty-70890.webp",
-  "cx": 0.466,
-  "cy": 0.476,
-  "ajuste": 1.079
+  "cx": 0.465,
+  "cy": 0.477,
+  "ajuste": 1.081
  },
  {
   "id": "specialty-69013",
   "foto": "img/probador/specialty-69013.webp",
   "cx": 0.466,
-  "cy": 0.474,
-  "ajuste": 1.069
+  "cy": 0.472,
+  "ajuste": 1.075
  },
  {
   "id": "specialty-69004",
   "foto": "img/probador/specialty-69004.webp",
   "cx": 0.466,
   "cy": 0.472,
-  "ajuste": 1.071
+  "ajuste": 1.073
  },
  {
   "id": "specialty-69864",
   "foto": "img/probador/specialty-69864.webp",
-  "cx": 0.469,
-  "cy": 0.451,
-  "ajuste": 1.066
+  "cx": 0.467,
+  "cy": 0.448,
+  "ajuste": 1.077
  },
  {
   "id": "specialty-12847",
   "foto": "img/probador/specialty-12847.webp",
-  "cx": 0.462,
+  "cx": 0.463,
   "cy": 0.505,
-  "ajuste": 1.101
+  "ajuste": 1.099
  },
  {
   "id": "specialty-69016",
   "foto": "img/probador/specialty-69016.webp",
   "cx": 0.466,
-  "cy": 0.474,
-  "ajuste": 1.069
+  "cy": 0.471,
+  "ajuste": 1.075
  },
  {
   "id": "pro-diver-47165",
   "foto": "img/probador/pro-diver-47165.webp",
-  "cx": 0.456,
-  "cy": 0.501,
-  "ajuste": 1.098
+  "cx": 0.455,
+  "cy": 0.5,
+  "ajuste": 1.096
  },
  {
   "id": "speedway-48913",
   "foto": "img/probador/speedway-48913.webp",
-  "cx": 0.472,
+  "cx": 0.471,
   "cy": 0.5,
-  "ajuste": 1.066
+  "ajuste": 1.062
  },
  {
   "id": "pro-diver-47171",

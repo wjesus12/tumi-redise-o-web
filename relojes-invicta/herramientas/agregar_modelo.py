@@ -169,9 +169,49 @@ def quitar_fondo(im):
         if len(xs) >= 2:
             full[y, x0 + xs[0]:x0 + xs[-1] + 1] = True
     full = ndimage.binary_fill_holes(ndimage.binary_closing(np.pad(full, 10, mode='edge'), iterations=2)[10:-10, 10:-10])
-    alfa = Image.fromarray((full * 255).astype('uint8')).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.9))
-    out = im.convert('RGBA'); out.putalpha(alfa)
+    return borde_suave(np.asarray(im.convert('RGB')).astype(float), full)
+
+
+def borde_suave(rgb, mascara, banda=3):
+    """Borde limpio sobre fondo blanco: alfa suave según la distancia al blanco solo en una franja fina del contorno
+    y color 'des-blanqueado' (sin halo blanco ni dientes). El interior queda 100 % opaco."""
+    nucleo = ndimage.binary_erosion(mascara, iterations=banda)
+    zona = ndimage.binary_dilation(mascara, iterations=1) & ~nucleo
+    d = (255 - rgb.min(2)) / 255.0
+    a_suave = np.clip(d / 0.22, 0, 1)
+    a = np.where(nucleo, 1.0, np.where(zona, a_suave, 0.0))
+    a = np.where(nucleo, 1.0, ndimage.gaussian_filter(a, 0.6) * (zona | nucleo))
+    ae = np.clip(a, 1e-3, 1)[..., None]
+    color = np.clip((rgb - (1 - ae) * 255) / ae, 0, 255)
+    _, (iy, ix) = ndimage.distance_transform_edt(~nucleo, return_indices=True)
+    color = np.where((a < .35)[..., None], rgb[iy, ix], color)  # bordes muy tenues: color del interior
+    out = np.dstack([color, a * 255]).astype('uint8')
+    return Image.fromarray(out, 'RGBA')
+
+
+def suavizar_alfa(im, sigma=3.0, escala=4):
+    """Algunas fotos oficiales (PNG/WebP con transparencia) traen el contorno en escalones (máscara de baja resolución).
+    Rehace el contorno liso y antialias, y rellena el borde con el color del interior (sin halos oscuros)."""
+    im = im.convert('RGBA'); a = np.asarray(im).astype(float)
+    w, h = im.size
+    alfa = Image.fromarray(a[..., 3].astype('uint8')).resize((w * escala, h * escala), Image.BICUBIC)
+    alfa = ndimage.gaussian_filter(np.asarray(alfa).astype(float) / 255, sigma * escala)
+    alfa = Image.fromarray(((alfa > .5) * 255).astype('uint8')).resize((w, h), Image.LANCZOS)
+    solido = a[..., 3] >= 250
+    _, (iy, ix) = ndimage.distance_transform_edt(~solido, return_indices=True)
+    rgb = np.where(solido[..., None], a[..., :3], a[iy, ix, :3]).astype('uint8')
+    out = Image.fromarray(rgb, 'RGB').convert('RGBA'); out.putalpha(alfa)
     return out
+
+
+def tiene_alfa(im):
+    return im.mode in ('RGBA', 'LA') and np.asarray(im.convert('RGBA'))[..., 3].min() < 128
+
+
+def sobre_blanco(im):
+    """Compone una foto con transparencia sobre blanco puro."""
+    fondo = Image.new('RGBA', im.size, (255, 255, 255, 255)); fondo.alpha_composite(im.convert('RGBA'))
+    return fondo.convert('RGB')
 
 
 def solo_frente(im):
@@ -257,7 +297,7 @@ def main():
     im, origen = foto_frontal(ref)
     en_probador = im is not None
     if en_probador:
-        recorte = quitar_fondo(im)
+        recorte = suavizar_alfa(im) if tiene_alfa(im) else quitar_fondo(im)
         print(f'    Foto: {origen}')
     else:
         # Regla: sin foto frontal oficial el reloj no luce en la muñeca → solo catálogo, no probador

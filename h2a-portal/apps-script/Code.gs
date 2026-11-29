@@ -24,6 +24,7 @@ function doPost(e) {
     var req = JSON.parse(e.postData.contents || '{}');
     var accion = req.accion;
     if (accion === 'login') return json_({ ok: true, data: login_(req.idToken) });
+    if (accion === 'leadPublico') return json_({ ok: true, data: leadPublico_(req) });
     var s = sesion_(req.token);
     var data;
     switch (accion) {
@@ -86,6 +87,45 @@ function sesion_(token) {
   var raw = CacheService.getScriptCache().get('s_' + token);
   if (!raw) throw new Error('SESION_EXPIRADA');
   return JSON.parse(raw);
+}
+
+/* ============================ Web pública ============================ */
+
+/**
+ * Recibe las solicitudes de la web pública (agenda y cotización). Solo puede CREAR un lead y su alarma
+ * de seguimiento: no lee ni devuelve datos. Tiene trampa anti-spam y límite por teléfono.
+ */
+function leadPublico_(req) {
+  if (req.web) return true; // trampa: los bots llenan el campo oculto
+  var d = req.datos || {};
+  var limpio = function (v, n) { return String(v == null ? '' : v).replace(/[<>]/g, '').trim().slice(0, n || 300); };
+  var nombre = limpio(d.nombre, 120), tel = limpio(d.telefono, 30).replace(/[^\d+ ]/g, '');
+  if (!nombre || tel.replace(/\D/g, '').length < 9) throw new Error('Faltan nombre o celular válidos');
+  if (!d.acepto) throw new Error('Falta aceptar el uso de datos');
+  var cache = CacheService.getScriptCache();
+  var clave = 'lp_' + tel.replace(/\D/g, '');
+  var n = parseInt(cache.get(clave) || '0', 10);
+  if (n >= 3) throw new Error('Ya recibimos tus solicitudes. Te contactaremos pronto.');
+  cache.put(clave, String(n + 1), 21600);
+  var sistema = { email: 'web-publica', rol: 'gerente', nombre: 'Web pública', obras: [] };
+  var hoy = hoyLima_();
+  var esAgenda = req.tipo === 'agenda';
+  var notas = esAgenda
+    ? ['Reunión solicitada desde la web', 'Con: ' + limpio(d.con_quien), 'Modalidad: ' + limpio(d.modalidad), 'Fecha: ' + limpio(d.fecha, 10) + ' ' + limpio(d.hora, 5), 'Obra: ' + limpio(d.mensaje, 1500)]
+    : ['Cotización solicitada desde la web', 'Servicio: ' + limpio(d.servicio) + ' · ' + limpio(d.inmueble), 'Lugar: ' + limpio(d.ubicacion) + (d.area ? ' · ' + limpio(d.area, 10) + ' m²' : ''),
+       'Plazo: ' + limpio(d.plazo), 'Presupuesto: ' + limpio(d.presupuesto), 'Detalle: ' + limpio(d.descripcion, 2000)];
+  var fechaReunion = /^\d{4}-\d{2}-\d{2}$/.test(d.fecha || '') ? d.fecha : hoy;
+  var lead = guardar_(sistema, 'Leads', {
+    nombre: nombre, empresa: '', telefono: tel, email: limpio(d.email, 120), origen: 'Página web',
+    servicio: limpio(d.servicio || '', 60), monto_estimado: '', etapa: 'Nuevo',
+    proximo_contacto: esAgenda ? fechaReunion : hoy, notas: notas.join('\n')
+  }, 'Formulario web');
+  guardar_(sistema, 'Alertas', {
+    titulo: esAgenda ? 'Reunión solicitada: ' + nombre + ' (' + fechaReunion + ' ' + limpio(d.hora, 5) + ')' : 'Responder cotización web: ' + nombre,
+    tipo: 'Seguimiento de lead', fecha: esAgenda ? fechaReunion : hoy, recurrencia: 'No', anticipacion_dias: 1,
+    whatsapp: true, estado: 'Activa', notas: 'Lead ' + lead.id + ' · ' + tel
+  }, 'Formulario web');
+  return true;
 }
 
 /* ============================ Lectura ============================ */

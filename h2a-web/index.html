@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>H2A Arquitectos · Diseño y construcción en Lima</title>
+  <meta name="description" content="H2A Arquitectos S.A.C. diseña, construye y remodela obras para clubes, empresas y viviendas en Lima y provincias. Agenda una visita técnica o pide tu cotización.">
+  <meta name="theme-color" content="#25444a">
+  <meta property="og:title" content="H2A Arquitectos · Diseñamos y construimos">
+  <meta property="og:description" content="Arquitectura, construcción y remodelación en Lima y provincias.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <link rel="icon" type="image/png" href="assets/iso-h2a-oscuro.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GeneralContractor",
+    "name": "H2A Arquitectos S.A.C.",
+    "taxID": "20607819191",
+    "foundingDate": "2021-04",
+    "areaServed": ["Lima", "Perú"],
+    "address": { "@type": "PostalAddress", "streetAddress": "Jr. Santa Rosa Mz. J Lt. 02, 2.º piso", "addressLocality": "Comas", "addressRegion": "Lima", "addressCountry": "PE" }
+  }
+  </script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav" id="nav">
+    <a class="nav__marca" href="#inicio" aria-label="H2A Arquitectos, inicio">
+      <img src="assets/logo-h2a-oscuro.png" alt="H2A Arquitectos" width="148" height="56">
+    </a>
+    <div class="nav__acciones">
+      <a class="btn btn--solido nav__cta" href="#cotizar">Cotiza tu obra</a>
+      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="hoja-menu">
+        <span class="nav__menu-texto">Menú</span>
+        <span class="nav__menu-ico" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+    <nav class="hoja" id="hoja-menu" aria-label="Secciones" hidden>
+      <ul>
+        <li><a href="#estudio">Estudio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#proceso">Cómo trabajamos</a></li>
+        <li><a href="#agenda">Agenda una reunión</a></li>
+        <li><a href="#cotizar">Cotización</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a href="#clientes" data-portal>Portal de clientes</a></li>
+      </ul>
+      <p class="hoja__pie">H2A Arquitectos S.A.C. · RUC 20607819191</p>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- PORTADA · H9 lámina hecha a mano -->
+    <section class="portada" id="inicio">
+      <div class="portada__texto">
+        <p class="portada__lugar">Arquitectura y construcción · Lima y provincias</p>
+        <h1 class="portada__titulo">Diseñamos y <span class="linea">construimos.</span></h1>
+        <p class="portada__bajada">Obras nuevas, remodelaciones y acabados para clubes campestres, empresas y viviendas. Un solo equipo desde el plano hasta la entrega.</p>
+        <div class="portada__ctas">
+          <a class="btn btn--solido" href="#cotizar">Cotiza tu obra</a>
+          <a class="btn btn--linea" href="#agenda">Agenda una visita</a>
+        </div>
+      </div>
+      <figure class="portada__lamina" aria-label="Lámina de elevación con tres volúmenes: torre, bloque medio y casa, inspirada en el isotipo de H2A">
+        <img class="foto-slot" src="assets/img/portada.jpg" alt="" data-slot="portada.jpg" fetchpriority="high">
+        <svg class="lamina" viewBox="0 0 640 520" role="img" aria-hidden="true">
+          <defs>
+            <pattern id="cuadricula" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" class="lamina__grid"/>
+            </pattern>
+            <pattern id="achurado" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <path d="M0 0V8" class="lamina__hatch"/>
+            </pattern>
+          </defs>
+          <rect width="640" height="520" fill="url(#cuadricula)"/>
+          <!-- terreno -->
+          <rect x="40" y="440" width="560" height="22" fill="url(#achurado)"/>
+          <path class="trazo" pathLength="1" d="M40 440H600"/>
+          <!-- torre -->
+          <path class="trazo trazo--grueso" pathLength="1" d="M120 440V96L250 64V440"/>
+          <path class="trazo" pathLength="1" d="M120 210L210 184V250"/>
+          <g class="ventanas">
+            <rect x="138" y="120" width="22" height="30"/><rect x="176" y="112" width="22" height="30"/><rect x="214" y="103" width="22" height="30"/>
+            <rect x="138" y="270" width="22" height="30"/><rect x="176" y="270" width="22" height="30"/><rect x="214" y="270" width="22" height="30"/>
+            <rect x="138" y="330" width="22" height="30"/><rect x="176" y="330" width="22" height="30"/><rect x="214" y="330" width="22" height="30"/>
+          </g>
+          <!-- bloque medio -->
+          <path class="trazo trazo--grueso" pathLength="1" d="M250 440V214H380V440"/>
+          <path class="trazo" pathLength="1" d="M250 300H344V440"/>
+          <g class="ventanas">
+            <rect x="268" y="236" width="30" height="40"/><rect x="314" y="236" width="30" height="40"/>
+          </g>
+          <!-- casa -->
+          <path class="volumen-aqua" d="M380 440V330L470 268L560 330V440Z"/>
+          <path class="trazo trazo--grueso" pathLength="1" d="M380 440V330L470 268L560 330V440"/>
+          <path class="trazo" pathLength="1" d="M446 440V372H494V440"/>
+          <!-- cotas -->
+          <g class="cota">
+            <path pathLength="1" class="trazo trazo--fino" d="M120 486H560M120 480V492M380 480V492M560 480V492"/>
+            <text x="250" y="506" text-anchor="middle">13.00</text>
+            <text x="470" y="506" text-anchor="middle">9.00</text>
+            <path pathLength="1" class="trazo trazo--fino" d="M594 64V440M588 64H600M588 440H600"/>
+            <text x="606" y="256" transform="rotate(90 606 256)" text-anchor="middle">18.80</text>
+          </g>
+          <!-- rótulo -->
+          <g class="rotulo">
+            <rect x="398" y="20" width="222" height="54"/>
+            <path d="M398 44H620M520 44V74"/>
+            <text x="408" y="37">H2A ARQUITECTOS</text>
+            <text x="408" y="62">LÁMINA A-01</text>
+            <text x="530" y="62">ESC. 1:100</text>
+          </g>
+        </svg>
+        <figcaption class="slot-nota">Ilustración provisional · reemplazar por <code>assets/img/portada.jpg</code></figcaption>
+      </figure>
+    </section>
+
+    <!-- ESTUDIO · díptico texto / imagen -->
+    <section class="diptico" id="estudio">
+      <div class="diptico__texto">
+        <h2>Un estudio que también construye.</h2>
+        <p>H2A Arquitectos nació en 2021 en Lima. Diseñamos el proyecto, lo construimos con nuestro propio equipo y lo entregamos con la documentación en regla: factura electrónica, partidas claras y garantía por escrito.</p>
+        <p>Trabajamos con clubes campestres y asociaciones, empresas y familias. Cada obra se controla como una partida propia, con su presupuesto, sus gastos y su avance, para que sepas en qué se usa cada sol.</p>
+        <ul class="hechos">
+          <li><span>Desde</span><b>2021</b></li>
+          <li><span>Zona de trabajo</span><b>Lima y provincias</b></li>
+          <li><span>Comprobantes</span><b>Factura electrónica</b></li>
+        </ul>
+      </div>
+      <figure class="diptico__imagen marco">
+        <img class="foto-slot" src="assets/img/estudio.jpg" alt="Equipo de H2A revisando planos en obra" data-slot="estudio.jpg" loading="lazy">
+        <div class="placeholder" data-plano="7"></div>
+        <figcaption>Equipo en obra · foto por cargar (<code>estudio.jpg</code>)</figcaption>
+      </figure>
+    </section>
+
+    <!-- SERVICIOS · F3 hoja de especificaciones -->
+    <section class="bloque" id="servicios">
+      <div class="bloque__cab">
+        <h2>Qué hacemos</h2>
+        <p>Cinco servicios que puedes contratar por separado o juntos, como una sola obra.</p>
+      </div>
+      <div class="tabla-servicios" role="table" aria-label="Servicios de H2A">
+        <div class="ts-fila ts-cab" role="row">
+          <span role="columnheader">Servicio</span><span role="columnheader">Qué incluye</span><span role="columnheader">Recibes</span>
+        </div>
+        <div class="ts-fila" role="row">
+          <h3 role="cell">Construcción</h3>
+          <p role="cell">Obra nueva y ampliaciones: estructuras, albañilería, instalaciones, piscinas, torres y áreas sociales.</p>
+          <p role="cell" class="muted">Cronograma, partidas valorizadas y acta de entrega.</p>
+        </div>
+        <div class="ts-fila" role="row">
+          <h3 role="cell">Remodelación</h3>
+          <p role="cell">Baños, cocinas, vestidores, fachadas y redistribución de ambientes con la obra en uso.</p>
+          <p role="cell" class="muted">Plan por etapas para no detener tu operación.</p>
+        </div>
+        <div class="ts-fila" role="row">
+          <h3 role="cell">Acabados</h3>
+          <p role="cell">Drywall, pintura, enchapes, carpintería en melamina, cerrajería y vidriería.</p>
+          <p role="cell" class="muted">Muestras aprobadas antes de instalar.</p>
+        </div>
+        <div class="ts-fila" role="row">
+          <h3 role="cell">Diseño y planos 3D</h3>
+          <p role="cell">Anteproyecto, planos de arquitectura y vistas 3D para decidir antes de gastar.</p>
+          <p role="cell" class="muted">Planos y renders listos para licencia o para obra.</p>
+        </div>
+        <div class="ts-fila" role="row">
+          <h3 role="cell">Supervisión</h3>
+          <p role="cell">Control de calidad, metrados y avance de obras ejecutadas por terceros.</p>
+          <p role="cell" class="muted">Informes con fotos y observaciones por partida.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS · cuadrícula filtrable con espacios de foto -->
+    <section class="bloque bloque--oscuro" id="proyectos">
+      <div class="bloque__cab">
+        <h2>Proyectos</h2>
+        <p>Obras recientes. Cada ficha muestra el alcance y el tipo de trabajo; las fotos se cargan desde <code>assets/img/proyectos/</code>.</p>
+      </div>
+      <div class="filtros" role="radiogroup" aria-label="Filtrar proyectos">
+        <label><input type="radio" name="filtro" value="todos" checked><span>Todos</span></label>
+        <label><input type="radio" name="filtro" value="Construcción"><span>Construcción</span></label>
+        <label><input type="radio" name="filtro" value="Remodelación"><span>Remodelación</span></label>
+        <label><input type="radio" name="filtro" value="Acabados"><span>Acabados</span></label>
+      </div>
+      <div class="grilla-proyectos" id="grilla-proyectos" aria-live="polite"></div>
+    </section>
+
+    <!-- PROCESO · F4 secuencia de pasos (contenido ordinal real) -->
+    <section class="diptico diptico--invertido" id="proceso">
+      <figure class="diptico__imagen marco">
+        <img class="foto-slot" src="assets/img/proceso.jpg" alt="Visita técnica con el cliente en el terreno" data-slot="proceso.jpg" loading="lazy">
+        <div class="placeholder" data-plano="3"></div>
+        <figcaption>Visita técnica · foto por cargar (<code>proceso.jpg</code>)</figcaption>
+      </figure>
+      <div class="diptico__texto">
+        <h2>Cómo trabajamos</h2>
+        <ol class="pasos">
+          <li><span class="paso-n">1.0</span><div><h3>Visita técnica.</h3><p>Vamos al lugar, medimos y escuchamos qué necesitas y para cuándo.</p></div></li>
+          <li><span class="paso-n">2.0</span><div><h3>Cotización por partidas.</h3><p>Precio con IGV incluido y desglosado: qué se hace, con qué material y en cuánto tiempo.</p></div></li>
+          <li><span class="paso-n">3.0</span><div><h3>Contrato y adelanto.</h3><p>Firmamos alcance, plazo, forma de pago y garantía. Emitimos la factura del adelanto.</p></div></li>
+          <li><span class="paso-n">4.0</span><div><h3>Obra con reportes.</h3><p>Un responsable de obra y reportes de avance con fotos. Los adicionales se aprueban por escrito.</p></div></li>
+          <li><span class="paso-n">5.0</span><div><h3>Entrega y garantía.</h3><p>Acta de entrega, levantamiento de observaciones y la garantía pactada en el contrato.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- AGENDA -->
+    <section class="diptico diptico--formulario" id="agenda">
+      <div class="diptico__texto">
+        <h2>Agenda una reunión</h2>
+        <p>Elige con quién quieres hablar y cómo. Te confirmamos por WhatsApp o correo.</p>
+        <dl class="datos-contacto">
+          <dt>Gerente general</dt><dd>Luis Ángel Ayala</dd>
+          <dt>Atención</dt><dd data-config="horario">Lunes a sábado · horario por confirmar</dd>
+          <dt>Oficina</dt><dd>Jr. Santa Rosa Mz. J Lt. 02, 2.º piso, Comas, Lima</dd>
+        </dl>
+      </div>
+      <form class="formulario" id="form-agenda" novalidate data-tipo="agenda">
+        <fieldset>
+          <legend>¿Con quién?</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="con_quien" value="Gerente general" checked><span>Gerente general</span></label>
+            <label class="opcion"><input type="radio" name="con_quien" value="Jefe de obra"><span>Jefe de obra</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>¿Cómo?</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="modalidad" value="Visita a la obra o terreno" checked><span>Visita al lugar</span></label>
+            <label class="opcion"><input type="radio" name="modalidad" value="En oficina"><span>En oficina</span></label>
+            <label class="opcion"><input type="radio" name="modalidad" value="Videollamada"><span>Videollamada</span></label>
+          </div>
+        </fieldset>
+        <div class="campos-2">
+          <label class="campo"><span>Fecha</span><input type="date" name="fecha" required></label>
+          <label class="campo"><span>Hora</span>
+            <select name="hora" required>
+              <option value="">Elige</option>
+              <option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option>
+              <option>15:00</option><option>16:00</option><option>17:00</option>
+            </select>
+          </label>
+        </div>
+        <label class="campo"><span>Nombre</span><input name="nombre" autocomplete="name" required></label>
+        <div class="campos-2">
+          <label class="campo"><span>Celular</span><input name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="9XX XXX XXX" required></label>
+          <label class="campo"><span>Correo (opcional)</span><input name="email" type="email" autocomplete="email"></label>
+        </div>
+        <label class="campo"><span>¿Sobre qué obra?</span><textarea name="mensaje" rows="3" placeholder="Ej.: remodelación de 4 baños en un club, en Chosica"></textarea></label>
+        <label class="trampa" aria-hidden="true">No llenar<input name="web" tabindex="-1" autocomplete="off"></label>
+        <label class="acepto"><input type="checkbox" name="acepto" required><span>Acepto que H2A use mis datos solo para responder esta solicitud (Ley N.° 29733).</span></label>
+        <button class="btn btn--solido btn--envio" type="submit"><span class="btn__texto">Solicitar reunión</span></button>
+        <p class="formulario__estado" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- COTIZACIÓN · formulario por pasos -->
+    <section class="bloque bloque--tinte" id="cotizar">
+      <div class="bloque__cab">
+        <h2>Pide tu cotización</h2>
+        <p>Tres pasos, menos de dos minutos. Con estos datos preparamos la visita técnica y una primera estimación.</p>
+      </div>
+      <form class="formulario formulario--pasos" id="form-cotizacion" novalidate data-tipo="cotizacion">
+        <ol class="pasos-barra" aria-hidden="true">
+          <li class="activo">Obra</li><li>Detalle</li><li>Contacto</li>
+        </ol>
+        <fieldset class="paso" data-paso="1">
+          <legend>1 de 3 · ¿Qué necesitas?</legend>
+          <div class="opciones opciones--grilla">
+            <label class="opcion"><input type="radio" name="servicio" value="Construcción" required><span>Construcción</span></label>
+            <label class="opcion"><input type="radio" name="servicio" value="Remodelación"><span>Remodelación</span></label>
+            <label class="opcion"><input type="radio" name="servicio" value="Acabados"><span>Acabados</span></label>
+            <label class="opcion"><input type="radio" name="servicio" value="Diseño y planos"><span>Diseño y planos</span></label>
+            <label class="opcion"><input type="radio" name="servicio" value="Supervisión"><span>Supervisión</span></label>
+          </div>
+          <label class="campo"><span>Tipo de inmueble</span>
+            <select name="inmueble" required>
+              <option value="">Elige</option>
+              <option>Club campestre o asociación</option><option>Empresa o local comercial</option><option>Vivienda</option><option>Otro</option>
+            </select>
+          </label>
+        </fieldset>
+        <fieldset class="paso" data-paso="2" hidden>
+          <legend>2 de 3 · Detalle de la obra</legend>
+          <div class="campos-2">
+            <label class="campo"><span>Distrito o ciudad</span><input name="ubicacion" required placeholder="Ej.: Chaclacayo, Lima"></label>
+            <label class="campo"><span>Área aproximada (m²)</span><input name="area" type="number" min="1" inputmode="numeric" placeholder="Opcional"></label>
+          </div>
+          <div class="campos-2">
+            <label class="campo"><span>¿Para cuándo?</span>
+              <select name="plazo"><option>Lo antes posible</option><option>En 1 a 3 meses</option><option>En más de 3 meses</option><option>Solo estoy evaluando</option></select>
+            </label>
+            <label class="campo"><span>Presupuesto referencial</span>
+              <select name="presupuesto"><option>Aún no lo sé</option><option>Hasta S/ 50,000</option><option>S/ 50,000 a 200,000</option><option>S/ 200,000 a 1,000,000</option><option>Más de S/ 1,000,000</option></select>
+            </label>
+          </div>
+          <label class="campo"><span>Cuéntanos la obra</span><textarea name="descripcion" rows="4" required placeholder="Qué quieres hacer, estado actual, si tienes planos…"></textarea></label>
+        </fieldset>
+        <fieldset class="paso" data-paso="3" hidden>
+          <legend>3 de 3 · ¿Cómo te contactamos?</legend>
+          <label class="campo"><span>Nombre o empresa</span><input name="nombre" autocomplete="name" required></label>
+          <div class="campos-2">
+            <label class="campo"><span>Celular</span><input name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="9XX XXX XXX"></label>
+            <label class="campo"><span>Correo (opcional)</span><input name="email" type="email" autocomplete="email"></label>
+          </div>
+          <label class="trampa" aria-hidden="true">No llenar<input name="web" tabindex="-1" autocomplete="off"></label>
+          <label class="acepto"><input type="checkbox" name="acepto" required><span>Acepto que H2A use mis datos solo para responder esta solicitud (Ley N.° 29733).</span></label>
+          <p class="nota">¿Tienes fotos o planos? Después de enviar te escribimos por WhatsApp para que nos los mandes.</p>
+        </fieldset>
+        <div class="pasos-nav">
+          <button class="btn btn--linea" type="button" data-accion="atras" hidden>Atrás</button>
+          <button class="btn btn--solido" type="button" data-accion="siguiente">Siguiente</button>
+          <button class="btn btn--solido btn--envio" type="submit" hidden><span class="btn__texto">Enviar solicitud</span></button>
+        </div>
+        <p class="formulario__estado" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- PREGUNTAS -->
+    <section class="diptico" id="preguntas">
+      <div class="diptico__texto">
+        <h2>Preguntas frecuentes</h2>
+        <p>Si tu duda no está aquí, escríbenos por WhatsApp.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>¿Trabajan fuera de Lima?</summary>
+          <p>Sí. Además de Lima trabajamos en provincias; coordinamos la logística de personal y materiales en la cotización.</p>
+        </details>
+        <details>
+          <summary>¿Emiten factura?</summary>
+          <p>Sí, factura electrónica a nombre de H2A ARQUITECTOS S.A.C. (RUC 20607819191). En contratos de construcción aplica la detracción del SPOT según las reglas de SUNAT; te lo explicamos en la cotización.</p>
+        </details>
+        <details>
+          <summary>¿Cómo se paga una obra?</summary>
+          <p>Normalmente con un adelanto al firmar y valorizaciones según avance. Todo queda en el contrato, con fechas y montos.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa si quiero cambiar algo a mitad de obra?</summary>
+          <p>Lo cotizamos como adicional y solo se ejecuta cuando lo apruebas por escrito, con su precio y su plazo.</p>
+        </details>
+        <details>
+          <summary>¿La obra tiene garantía?</summary>
+          <p>Sí. Pactamos la garantía en el contrato y, por ley, el constructor responde cinco años por defectos graves de construcción (Código Civil, art. 1784).</p>
+        </details>
+        <details>
+          <summary>¿Puedo ver el avance sin ir a la obra?</summary>
+          <p>Sí. Los clientes con obra en curso tienen acceso a un portal con avance, fotos y documentos.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- PORTAL DE CLIENTES -->
+    <section class="banda-portal" id="clientes">
+      <div>
+        <h2>¿Ya tienes una obra con nosotros?</h2>
+        <p>Entra al portal de clientes para ver el avance, las fotos de la semana, tus facturas y las próximas reuniones.</p>
+      </div>
+      <a class="btn btn--aqua" href="#" data-portal>Ingresar al portal</a>
+    </section>
+  </main>
+
+  <!-- PIE · Ft1 con marca -->
+  <footer class="pie">
+    <img class="pie__logo" src="assets/logo-h2a-claro.png" alt="H2A Arquitectos" width="190" height="72" loading="lazy">
+    <p class="pie__lema">Diseñamos y construimos. Lima, Perú.</p>
+    <p class="pie__datos">H2A ARQUITECTOS S.A.C. · RUC 20607819191 · Jr. Santa Rosa Mz. J Lt. 02, 2.º piso, Comas, Lima</p>
+    <p class="pie__enlaces">
+      <a href="#cotizar">Cotización</a><span aria-hidden="true">·</span>
+      <a href="#agenda">Agenda</a><span aria-hidden="true">·</span>
+      <a href="#" data-whatsapp>WhatsApp</a><span aria-hidden="true">·</span>
+      <a href="#" data-correo>Correo</a>
+    </p>
+  </footer>
+
+  <a class="whatsapp" href="#" data-whatsapp aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script src="js/config.js"></script>
+  <script src="js/site.js" defer></script>
+</body>
+</html>

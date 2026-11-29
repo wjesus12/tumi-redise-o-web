@@ -239,7 +239,7 @@ select.sel option { background: var(--bg); color: var(--texto); }
 .badge { font-size: 9.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; padding: 5px 8px; }
 .badge-bf { background: var(--rojo); color: #fff; }
 .badge-oro { background: #0d0d0e; color: #e8d3a6; }
-.badge-ultimas { background: #fff; color: var(--rojo); border: 1px solid var(--rojo); }
+.badge-ultimas { background: var(--bg); color: var(--texto); border: 1px solid var(--oro); }
 .badge-navy { background: #fff; color: #0d0d0e; border: 1px solid #0d0d0e; }
 .card-fav { position: absolute; top: 10px; right: 10px; z-index: 3; width: 38px; height: 38px; display: grid; place-items: center; color: #0d0d0e; }
 .card-fav svg { width: 18px; }

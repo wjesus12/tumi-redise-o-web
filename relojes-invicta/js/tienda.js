@@ -94,3 +94,7 @@ export function cerrar() {
   $('#velo').classList.remove('visible');
   document.body.classList.remove('bloqueado');
 }
+
+// Regla de stock (nunca mostrar cantidades): "Unidad única" solo si queda 1 unidad y el precio regular supera S/ 500;
+// en cualquier otro caso (más de 1 unidad o precio de S/ 500 o menos) siempre "Pocas unidades".
+export const etiquetaStock = (p) => (p.stock === 1 && p.precio > 500 ? 'Unidad única' : 'Pocas unidades');

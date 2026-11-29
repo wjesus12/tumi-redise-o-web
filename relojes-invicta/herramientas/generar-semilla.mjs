@@ -12,7 +12,7 @@ sql += 'insert into productos (id, nombre, linea, categoria, movimiento, ref, pr
 sql += PRODUCTOS.map((p, i) => `(${[q(p.id), q(p.nombre), q(p.linea), q(p.categoria), q(p.movimiento), q(p.ref), p.precio, p.bf || 0, p.stock ?? 5,
   arr(p.etiquetas), arr(p.outfits), q(p.descripcion), q(p.imagen), arr(p.imagenes), js(p.specs), js(p.visual), i].join(', ')})`).join(',\n');
 sql += `\non conflict (id) do update set nombre = excluded.nombre, linea = excluded.linea, categoria = excluded.categoria,
-  movimiento = excluded.movimiento, ref = excluded.ref, precio = excluded.precio, bf = excluded.bf, etiquetas = excluded.etiquetas,
+  movimiento = excluded.movimiento, ref = excluded.ref, precio = excluded.precio, bf = excluded.bf, stock = excluded.stock, etiquetas = excluded.etiquetas,
   outfits = excluded.outfits, descripcion = excluded.descripcion, imagen = excluded.imagen, imagenes = excluded.imagenes,
   specs = excluded.specs, visual = excluded.visual, orden = excluded.orden;\n\n`;
 sql += 'insert into cupones (codigo, porcentaje, minimo, descripcion) values\n';

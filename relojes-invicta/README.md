@@ -8,6 +8,7 @@ Tienda web para hombres de 18 a 50 años. Incluye catálogo de 58 modelos (unos 
 |---|---|
 | **Portada** | Reloj animado que marca la hora real, contador de Black Friday y beneficios. |
 | **Estilo de vida** | Estatus, Aventura, Diversión y Madurez: cada tarjeta filtra el catálogo por outfit. |
+| **Disponibilidad** | Nunca se muestra la cantidad de unidades: "Unidad única" si hay 1 unidad y el precio supera S/ 500; "Pocas unidades" en cualquier otro caso (`etiquetaStock` en `js/tienda.js`, campo `stock`). Ver `CLAUDE.md`. |
 | **Accesorios** | Estuches DC8RT-SKCBLK y DC8BLK y winder IPM546 (`js/accesorios.js`, fotos en `img/accesorios/`), con consulta por WhatsApp. No van al probador. |
 | **Catálogo** | 58 relojes (pedido Invicta Stores del 28/11/2026) con fotos propias de fondo blanco en `img/catalogo/`, precio oficial de invicta.com.pe (o estimado costo × 3.75 × 4 cuando el modelo no está en la web peruana, marcado `precioFuente: "estimado"`) y filtros (línea, deportivo/formal, automático, ofertas), búsqueda, orden y favoritos. |
 | **Black Friday** | De 15 % a 40 % automático por modelo, sin cupón. Termina el 30/11 a las 23:59 (hora de Lima). |

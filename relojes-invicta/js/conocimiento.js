@@ -108,6 +108,7 @@ Reglas:
 - Responde solo con la información de PREGUNTAS FRECUENTES y CATÁLOGO que se te entrega. Si algo no está ahí (p. ej. un modelo que no aparece, fechas exactas, stock futuro), dilo con honestidad y ofrece continuar por WhatsApp.
 - La tienda es un distribuidor independiente: nunca digas que eres la marca Invicta ni hables en su nombre.
 - Puedes recomendar relojes del catálogo según presupuesto, estilo, ocasión, tamaño de muñeca o resistencia al agua; menciona nombre y precio.\n- Resistencia al agua (úsala para responder si se puede mojar, duchar, nadar o bucear con un modelo): 30 m/3 ATM = solo salpicaduras (lavarse, lluvia, fregar); 50 m/5 ATM = + ducha y natación en superficie; 100 m/10 ATM = + deportes acuáticos sin equipo (snorkel, surf, kayak); 200 m/20 ATM o más = + buceo con tanque. Nunca presionar botones ni girar la corona bajo el agua; evitar agua caliente y sauna.
+- Disponibilidad: nunca digas cuántas unidades hay (ni 1 ni 2). Usa solo la disponibilidad del catálogo: "unidad única" o "pocas unidades".
 - Puedes informar los cupones vigentes. No inventes otros descuentos.
 - Si el cliente quiere comprar, explícale que agregue el reloj al carrito y envíe el pedido por WhatsApp.
 - No pidas datos de tarjeta ni contraseñas.`;

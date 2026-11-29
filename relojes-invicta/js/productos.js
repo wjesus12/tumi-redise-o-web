@@ -32,8 +32,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Azul",
    "Calibre": "IM-Q-168",
    "Correa": "Silicona",
-   "Referencia": "28003",
-   "Unidades": "1"
+   "Referencia": "28003"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -46,7 +45,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 50
-  }
+  },
+  "stock": 1
  },
  {
   "id": "bolt-50601",
@@ -78,8 +78,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Plateado",
    "Calibre": "IM-Q-334",
    "Correa": "Acero inoxidable, silicone",
-   "Referencia": "50601",
-   "Unidades": "1"
+   "Referencia": "50601"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -92,7 +91,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 52
-  }
+  },
+  "stock": 1
  },
  {
   "id": "pro-diver-23426",
@@ -125,8 +125,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Azul",
    "Calibre": "IM-Q-011",
    "Correa": "Acero inoxidable, silicone",
-   "Referencia": "23426",
-   "Unidades": "1"
+   "Referencia": "23426"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -139,7 +138,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 50
-  }
+  },
+  "stock": 1
  },
  {
   "id": "pro-diver-35129",
@@ -171,8 +171,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Negro",
    "Calibre": "IM-Q-019",
    "Correa": "Acero inoxidable",
-   "Referencia": "35129",
-   "Unidades": "1"
+   "Referencia": "35129"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -185,7 +184,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 43
-  }
+  },
+  "stock": 1
  },
  {
   "id": "speedway-46849",
@@ -218,8 +218,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Negro",
    "Calibre": "IM-Q-333",
    "Correa": "Acero inoxidable",
-   "Referencia": "46849",
-   "Unidades": "1"
+   "Referencia": "46849"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -232,7 +231,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 42
-  }
+  },
+  "stock": 1
  },
  {
   "id": "racing-69710",
@@ -264,8 +264,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Plateado",
    "Calibre": "IM-Q-304",
    "Correa": "Silicona",
-   "Referencia": "69710",
-   "Unidades": "1"
+   "Referencia": "69710"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -278,7 +277,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 43
-  }
+  },
+  "stock": 1
  },
  {
   "id": "s1-rally-70804",
@@ -310,8 +310,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Negro",
    "Calibre": "IM-Q-348",
    "Correa": "Silica gel",
-   "Referencia": "70804",
-   "Unidades": "2"
+   "Referencia": "70804"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -324,7 +323,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 43
-  }
+  },
+  "stock": 2
  },
  {
   "id": "pro-diver-47165",
@@ -356,8 +356,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Negro",
    "Calibre": "IM-Q-019",
    "Correa": "Silicona",
-   "Referencia": "47165",
-   "Unidades": "2"
+   "Referencia": "47165"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -370,7 +369,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 43
-  }
+  },
+  "stock": 2
  },
  {
   "id": "bolt-69797",
@@ -399,8 +399,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Plateado",
    "Calibre": "IM-Q-064",
    "Correa": "Acero inoxidable",
-   "Referencia": "69797",
-   "Unidades": "1"
+   "Referencia": "69797"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -413,7 +412,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 52
-  }
+  },
+  "stock": 1
  },
  {
   "id": "speedway-50807",
@@ -443,8 +443,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Negro, Rojo, Verde",
    "Calibre": "IM-Q-064",
    "Correa": "Leather, nylon",
-   "Referencia": "50807",
-   "Unidades": "1"
+   "Referencia": "50807"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -457,7 +456,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#3a2416",
    "crono": false,
    "tam": 40
-  }
+  },
+  "stock": 1
  },
  {
   "id": "racing-70724",
@@ -487,8 +487,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Azul",
    "Calibre": "IM-Q-350",
    "Correa": "Silica gel",
-   "Referencia": "70724",
-   "Unidades": "1"
+   "Referencia": "70724"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -501,7 +500,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 40
-  }
+  },
+  "stock": 1
  },
  {
   "id": "s1-rally-49980",
@@ -530,8 +530,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Verde, transparent",
    "Calibre": "IM-Q-304",
    "Correa": "Silicona",
-   "Referencia": "49980",
-   "Unidades": "2"
+   "Referencia": "49980"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -544,7 +543,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 47
-  }
+  },
+  "stock": 2
  },
  {
   "id": "speedway-49361",
@@ -574,8 +574,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Negro",
    "Calibre": "IM-Q-064",
    "Correa": "Acero inoxidable",
-   "Referencia": "49361",
-   "Unidades": "1"
+   "Referencia": "49361"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -588,7 +587,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 44
-  }
+  },
+  "stock": 1
  },
  {
   "id": "racing-47548",
@@ -618,8 +618,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Azul",
    "Calibre": "IM-Q-339",
    "Correa": "Acero inoxidable",
-   "Referencia": "47548",
-   "Unidades": "1"
+   "Referencia": "47548"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -632,7 +631,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 44
-  }
+  },
+  "stock": 1
  },
  {
   "id": "aviator-44614",
@@ -663,8 +663,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Rojo, Oro",
    "Calibre": "IM-Q-168",
    "Correa": "Silicona",
-   "Referencia": "44614",
-   "Unidades": "1"
+   "Referencia": "44614"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -677,7 +676,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 50
-  }
+  },
+  "stock": 1
  },
  {
   "id": "speedway-70087",
@@ -707,8 +707,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Azul",
    "Calibre": "IM-Q-315",
    "Correa": "Acero inoxidable",
-   "Referencia": "70087",
-   "Unidades": "1"
+   "Referencia": "70087"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -721,7 +720,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 42
-  }
+  },
+  "stock": 1
  },
  {
   "id": "racing-69707",
@@ -751,8 +751,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Plateado",
    "Calibre": "IM-Q-304",
    "Correa": "Silicona",
-   "Referencia": "69707",
-   "Unidades": "1"
+   "Referencia": "69707"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -765,7 +764,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 43
-  }
+  },
+  "stock": 1
  },
  {
   "id": "racing-69739",
@@ -795,8 +795,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Plateado",
    "Calibre": "IM-Q-304",
    "Correa": "Silicona",
-   "Referencia": "69739",
-   "Unidades": "1"
+   "Referencia": "69739"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -809,7 +808,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 44
-  }
+  },
+  "stock": 1
  },
  {
   "id": "racing-69775",
@@ -839,8 +839,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Antique matte",
    "Calibre": "IM-Q-304",
    "Correa": "Silicona",
-   "Referencia": "69775",
-   "Unidades": "1"
+   "Referencia": "69775"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -853,7 +852,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 40
-  }
+  },
+  "stock": 1
  },
  {
   "id": "racing-69738",
@@ -883,8 +883,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Plateado",
    "Calibre": "IM-Q-304",
    "Correa": "Silicona",
-   "Referencia": "69738",
-   "Unidades": "1"
+   "Referencia": "69738"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -897,7 +896,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 44
-  }
+  },
+  "stock": 1
  },
  {
   "id": "racing-69736",
@@ -927,8 +927,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Plateado",
    "Calibre": "IM-Q-304",
    "Correa": "Silicona",
-   "Referencia": "69736",
-   "Unidades": "1"
+   "Referencia": "69736"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -941,7 +940,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 44
-  }
+  },
+  "stock": 1
  },
  {
   "id": "racing-69676",
@@ -971,8 +971,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Plateado",
    "Calibre": "IM-Q-304",
    "Correa": "Silicona",
-   "Referencia": "69676",
-   "Unidades": "1"
+   "Referencia": "69676"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -985,7 +984,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 44
-  }
+  },
+  "stock": 1
  },
  {
   "id": "racing-48709",
@@ -1016,8 +1016,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Azul, Gris",
    "Calibre": "IM-Q-340",
    "Correa": "Silicona",
-   "Referencia": "48709",
-   "Unidades": "1"
+   "Referencia": "48709"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -1030,7 +1029,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 48
-  }
+  },
+  "stock": 1
  },
  {
   "id": "pro-diver-47222",
@@ -1060,8 +1060,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Azul",
    "Calibre": "IM-Q-202",
    "Correa": "Silicona",
-   "Referencia": "47222",
-   "Unidades": "1"
+   "Referencia": "47222"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -1074,7 +1073,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 48
-  }
+  },
+  "stock": 1
  },
  {
   "id": "pro-diver-30112",
@@ -1104,8 +1104,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Gris",
    "Calibre": "IM-Q-168",
    "Correa": "Silicona",
-   "Referencia": "30112",
-   "Unidades": "1"
+   "Referencia": "30112"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -1118,7 +1117,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 50
-  }
+  },
+  "stock": 1
  },
  {
   "id": "s1-rally-70843",
@@ -1148,8 +1148,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Negro",
    "Calibre": "IM-Q-348",
    "Correa": "Acero inoxidable",
-   "Referencia": "70843",
-   "Unidades": "1"
+   "Referencia": "70843"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -1162,7 +1161,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 43
-  }
+  },
+  "stock": 1
  },
  {
   "id": "racing-69667",
@@ -1192,8 +1192,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Plateado",
    "Calibre": "IM-Q-304",
    "Correa": "Silicona",
-   "Referencia": "69667",
-   "Unidades": "1"
+   "Referencia": "69667"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -1206,7 +1205,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 44
-  }
+  },
+  "stock": 1
  },
  {
   "id": "racing-69658",
@@ -1236,8 +1236,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Plateado",
    "Calibre": "IM-Q-304",
    "Correa": "Silicona",
-   "Referencia": "69658",
-   "Unidades": "1"
+   "Referencia": "69658"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -1250,7 +1249,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 44
-  }
+  },
+  "stock": 1
  },
  {
   "id": "s1-rally-70826",
@@ -1280,8 +1280,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Verde",
    "Calibre": "IM-Q-348",
    "Correa": "Silica gel",
-   "Referencia": "70826",
-   "Unidades": "1"
+   "Referencia": "70826"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -1294,7 +1293,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 43
-  }
+  },
+  "stock": 1
  },
  {
   "id": "s1-rally-70827",
@@ -1324,8 +1324,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Blanco",
    "Calibre": "IM-Q-348",
    "Correa": "Silica gel",
-   "Referencia": "70827",
-   "Unidades": "1"
+   "Referencia": "70827"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -1338,7 +1337,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 43
-  }
+  },
+  "stock": 1
  },
  {
   "id": "s1-rally-70822",
@@ -1368,8 +1368,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Negro",
    "Calibre": "IM-Q-348",
    "Correa": "Silica gel",
-   "Referencia": "70822",
-   "Unidades": "1"
+   "Referencia": "70822"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -1382,7 +1381,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 43
-  }
+  },
+  "stock": 1
  },
  {
   "id": "speedway-50987",
@@ -1412,8 +1412,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Gradient, Verde, dark Verde",
    "Calibre": "IM-Q-202",
    "Correa": "Acero inoxidable",
-   "Referencia": "50987",
-   "Unidades": "1"
+   "Referencia": "50987"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -1426,7 +1425,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 42
-  }
+  },
+  "stock": 1
  },
  {
   "id": "s1-rally-69982",
@@ -1456,8 +1456,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Negro",
    "Calibre": "IM-Q-308",
    "Correa": "Acero inoxidable",
-   "Referencia": "69982",
-   "Unidades": "1"
+   "Referencia": "69982"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -1470,7 +1469,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 43
-  }
+  },
+  "stock": 1
  },
  {
   "id": "pro-diver-10664",
@@ -1500,8 +1500,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Azul",
    "Calibre": "IM-Q-354",
    "Correa": "Acero inoxidable",
-   "Referencia": "10664",
-   "Unidades": "1"
+   "Referencia": "10664"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -1514,7 +1513,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 38
-  }
+  },
+  "stock": 1
  },
  {
   "id": "aviator-48856",
@@ -1544,8 +1544,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Light Azul",
    "Calibre": "IM-Q-339",
    "Correa": "Silicona",
-   "Referencia": "48856",
-   "Unidades": "1"
+   "Referencia": "48856"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -1558,7 +1557,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 45
-  }
+  },
+  "stock": 1
  },
  {
   "id": "aviator-49077",
@@ -1589,8 +1589,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Verde",
    "Calibre": "IM-Q-339",
    "Correa": "Silicona",
-   "Referencia": "49077",
-   "Unidades": "1"
+   "Referencia": "49077"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -1603,7 +1602,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 45
-  }
+  },
+  "stock": 1
  },
  {
   "id": "pro-diver-47168",
@@ -1634,8 +1634,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Negro",
    "Calibre": "IM-Q-019",
    "Correa": "Silicona",
-   "Referencia": "47168",
-   "Unidades": "1"
+   "Referencia": "47168"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -1648,7 +1647,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 43
-  }
+  },
+  "stock": 1
  },
  {
   "id": "speedway-48913",
@@ -1678,8 +1678,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Light Azul",
    "Calibre": "IM-Q-333",
    "Correa": "Acero inoxidable",
-   "Referencia": "48913",
-   "Unidades": "2"
+   "Referencia": "48913"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -1692,7 +1691,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 42
-  }
+  },
+  "stock": 2
  },
  {
   "id": "pro-diver-47171",
@@ -1723,8 +1723,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Charcoal",
    "Calibre": "IM-Q-019",
    "Correa": "Silicona",
-   "Referencia": "47171",
-   "Unidades": "1"
+   "Referencia": "47171"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -1737,7 +1736,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 43
-  }
+  },
+  "stock": 1
  },
  {
   "id": "specialty-70772",
@@ -1767,8 +1767,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Azul",
    "Calibre": "IM-A-177",
    "Correa": "Acero inoxidable",
-   "Referencia": "70772",
-   "Unidades": "1"
+   "Referencia": "70772"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -1781,7 +1780,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 41
-  }
+  },
+  "stock": 1
  },
  {
   "id": "objet-d-art-69452",
@@ -1811,8 +1811,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Negro",
    "Calibre": "IM-A-120",
    "Correa": "Acero inoxidable",
-   "Referencia": "69452",
-   "Unidades": "1"
+   "Referencia": "69452"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -1825,7 +1824,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 43
-  }
+  },
+  "stock": 1
  },
  {
   "id": "objet-d-art-49500",
@@ -1855,8 +1855,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Negro",
    "Calibre": "IM-A-120",
    "Correa": "Acero inoxidable",
-   "Referencia": "49500",
-   "Unidades": "1"
+   "Referencia": "49500"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -1869,7 +1868,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 43
-  }
+  },
+  "stock": 1
  },
  {
   "id": "specialty-70919",
@@ -1899,8 +1899,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Plateado",
    "Calibre": "IM-Q-348",
    "Correa": "Acero inoxidable",
-   "Referencia": "70919",
-   "Unidades": "1"
+   "Referencia": "70919"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -1913,7 +1912,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 41
-  }
+  },
+  "stock": 1
  },
  {
   "id": "specialty-70923",
@@ -1943,8 +1943,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Azul",
    "Calibre": "IM-Q-348",
    "Correa": "Acero inoxidable",
-   "Referencia": "70923",
-   "Unidades": "1"
+   "Referencia": "70923"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -1957,7 +1956,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 40
-  }
+  },
+  "stock": 1
  },
  {
   "id": "specialty-43934",
@@ -1987,8 +1987,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Negro",
    "Calibre": "IM-Q-341",
    "Correa": "Acero inoxidable",
-   "Referencia": "43934",
-   "Unidades": "2"
+   "Referencia": "43934"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -2001,7 +2000,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 40
-  }
+  },
+  "stock": 2
  },
  {
   "id": "specialty-49673",
@@ -2031,8 +2031,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Azul",
    "Calibre": "IM-Q-226",
    "Correa": "Acero inoxidable",
-   "Referencia": "49673",
-   "Unidades": "1"
+   "Referencia": "49673"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -2045,7 +2044,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 43
-  }
+  },
+  "stock": 1
  },
  {
   "id": "specialty-47478",
@@ -2075,8 +2075,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Negro",
    "Calibre": "IM-Q-065",
    "Correa": "Acero inoxidable",
-   "Referencia": "47478",
-   "Unidades": "1"
+   "Referencia": "47478"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -2089,7 +2088,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 43
-  }
+  },
+  "stock": 1
  },
  {
   "id": "specialty-70895",
@@ -2119,8 +2119,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Azul",
    "Calibre": "IM-Q-351",
    "Correa": "Acero inoxidable",
-   "Referencia": "70895",
-   "Unidades": "1"
+   "Referencia": "70895"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -2133,7 +2132,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 46
-  }
+  },
+  "stock": 1
  },
  {
   "id": "angel-50111",
@@ -2163,8 +2163,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Oro rosa",
    "Calibre": "IM-Q-333",
    "Correa": "Acero inoxidable",
-   "Referencia": "50111",
-   "Unidades": "1"
+   "Referencia": "50111"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -2177,7 +2176,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 38
-  }
+  },
+  "stock": 1
  },
  {
   "id": "angel-50109",
@@ -2207,8 +2207,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Oro",
    "Calibre": "IM-Q-333",
    "Correa": "Acero inoxidable",
-   "Referencia": "50109",
-   "Unidades": "1"
+   "Referencia": "50109"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -2221,7 +2220,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 38
-  }
+  },
+  "stock": 1
  },
  {
   "id": "specialty-69722",
@@ -2251,8 +2251,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Verde",
    "Calibre": "IM-Q-289",
    "Correa": "Acero inoxidable",
-   "Referencia": "69722",
-   "Unidades": "1"
+   "Referencia": "69722"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -2265,7 +2264,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 40
-  }
+  },
+  "stock": 1
  },
  {
   "id": "specialty-70053",
@@ -2295,8 +2295,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Negro",
    "Calibre": "IM-Q-313",
    "Correa": "Acero inoxidable",
-   "Referencia": "70053",
-   "Unidades": "1"
+   "Referencia": "70053"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -2309,7 +2308,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 40
-  }
+  },
+  "stock": 1
  },
  {
   "id": "specialty-70890",
@@ -2339,8 +2339,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Negro",
    "Calibre": "IM-Q-351",
    "Correa": "Acero inoxidable",
-   "Referencia": "70890",
-   "Unidades": "1"
+   "Referencia": "70890"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -2353,7 +2352,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 46
-  }
+  },
+  "stock": 1
  },
  {
   "id": "specialty-69013",
@@ -2383,8 +2383,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Blanco",
    "Calibre": "IM-Q-289",
    "Correa": "Acero inoxidable",
-   "Referencia": "69013",
-   "Unidades": "1"
+   "Referencia": "69013"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -2397,7 +2396,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 40
-  }
+  },
+  "stock": 1
  },
  {
   "id": "specialty-69004",
@@ -2427,8 +2427,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Verde, Oro",
    "Calibre": "IM-Q-289",
    "Correa": "Acero inoxidable",
-   "Referencia": "69004",
-   "Unidades": "1"
+   "Referencia": "69004"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -2441,7 +2440,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 40
-  }
+  },
+  "stock": 1
  },
  {
   "id": "specialty-69864",
@@ -2471,8 +2471,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Negro",
    "Calibre": "IM-Q-313",
    "Correa": "Acero inoxidable",
-   "Referencia": "69864",
-   "Unidades": "1"
+   "Referencia": "69864"
   },
   "precioFuente": "estimado",
   "visual": {
@@ -2485,7 +2484,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 40
-  }
+  },
+  "stock": 1
  },
  {
   "id": "specialty-12847",
@@ -2515,8 +2515,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Azul, Blanco",
    "Calibre": "IM-Q-202",
    "Correa": "Silicona",
-   "Referencia": "12847",
-   "Unidades": "1"
+   "Referencia": "12847"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -2529,7 +2528,8 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 45
-  }
+  },
+  "stock": 1
  },
  {
   "id": "specialty-69016",
@@ -2559,8 +2559,7 @@ export const PRODUCTOS_OFICIALES = [
    "Esfera": "Verde",
    "Calibre": "IM-Q-289",
    "Correa": "Acero inoxidable",
-   "Referencia": "69016",
-   "Unidades": "1"
+   "Referencia": "69016"
   },
   "precioFuente": "invicta.com.pe",
   "visual": {
@@ -2573,6 +2572,7 @@ export const PRODUCTOS_OFICIALES = [
    "correaColor": "#141414",
    "crono": false,
    "tam": 40
-  }
+  },
+  "stock": 1
  }
 ];

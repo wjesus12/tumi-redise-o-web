@@ -5,7 +5,7 @@ import { iniciarTicTac } from './reloj-svg.js';
 import { obtenerProductos, calcularTotales, validarCupon, crearPedido, mensajeWhatsApp, local } from './datos.js';
 import {
   estado, alCambiar, $, $$, esc, producto, media, preciosHTML, precio, agregar, cambiarCantidad, quitar, vaciar,
-  lineasCarrito, cantidadCarrito, alternarFavorito, toast, abrir, cerrar, bfActivo,
+  lineasCarrito, cantidadCarrito, alternarFavorito, toast, abrir, cerrar, bfActivo, etiquetaStock,
 } from './tienda.js';
 import { ACCESORIOS } from './accesorios.js';
 import { iniciarProbador, probarReloj, puedeProbar } from './probador.js';
@@ -193,7 +193,7 @@ function tarjeta(p) {
   const badges = [];
   if (bfActivo() && p.bf) badges.push(`<span class="badge badge-bf">-${p.bf}% Black Friday</span>`);
   if (p.etiquetas?.includes('mas-vendido')) badges.push('<span class="badge badge-oro">Más vendido</span>');
-  if (p.etiquetas?.includes('ultimas')) badges.push('<span class="badge badge-ultimas">Últimas unidades</span>');
+  badges.push(`<span class="badge badge-ultimas">${etiquetaStock(p)}</span>`);
   if (p.categoria === 'formal') badges.push('<span class="badge badge-navy">Formal</span>');
   return `<article class="card" data-id="${p.id}">
     <div class="card-badges">${badges.join('')}</div>
@@ -253,7 +253,7 @@ export function verDetalle(id) {
     <div class="detalle-info">
       <span class="card-linea">${esc(p.linea)} · ${p.categoria === 'formal' ? 'Formal' : 'Deportivo'}</span>
       <h2 class="card-nombre">${esc(p.nombre)}</h2>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">${bfActivo() && p.bf ? `<span class="badge badge-bf">-${p.bf}% Black Friday</span>` : ''}${p.etiquetas?.includes('ultimas') ? '<span class="badge badge-ultimas">Últimas unidades</span>' : ''}${p.etiquetas?.includes('mas-vendido') ? '<span class="badge badge-oro">Más vendido</span>' : ''}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${bfActivo() && p.bf ? `<span class="badge badge-bf">-${p.bf}% Black Friday</span>` : ''}<span class="badge badge-ultimas">${etiquetaStock(p)}</span>${p.etiquetas?.includes('mas-vendido') ? '<span class="badge badge-oro">Más vendido</span>' : ''}</div>
       <div class="precios" style="margin-top:14px">${preciosHTML(p)}</div>
       <p class="desc">${esc(p.descripcion)}</p>
       <div class="specs">${specs}</div>

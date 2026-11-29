@@ -11,7 +11,7 @@ Hace todo el proceso automáticamente:
 
 Uso:
   python3 herramientas/agregar_modelo.py 47182
-  python3 herramientas/agregar_modelo.py 47182 --precio 899 --bf 20 --etiquetas mas-vendido
+  python3 herramientas/agregar_modelo.py 47182 --precio 899 --bf 20 --etiquetas mas-vendido --unidades 2
   python3 herramientas/agregar_modelo.py 47182 --simular        # muestra el resultado sin guardar
   python3 herramientas/agregar_modelo.py --quitar 47182         # retira el modelo del catálogo
 
@@ -121,7 +121,7 @@ def armar_producto(p, ref, args):
         'id': pid, 'nombre': nombre, 'linea': linea, 'ref': ref.upper(),
         'categoria': args.categoria or ('formal' if linea in FORMALES else 'deportivo'),
         'movimiento': 'Automático' if ('auto' in mov or 'AUTOMATIC' in tags) else 'Cuarzo',
-        'precio': precio, 'bf': args.bf, 'etiquetas': args.etiquetas,
+        'precio': precio, 'bf': args.bf, 'etiquetas': args.etiquetas, 'stock': args.unidades,
         'descripcion': DESC.get(linea, DESC_GENERICA) + (f' Esfera {traducir(esfera_txt).lower()}, caja de {tam} mm' if esfera_txt else f' Caja de {tam} mm') + (f' y resistencia al agua de {agua} m.' if agua else '.'),
         'outfits': OUTFITS.get(linea, ['casual', 'deportivo']) + (['elegante'] if caja == 'oro' else []),
         'imagen': p['images'][0]['src'] if p.get('images') else '',
@@ -236,6 +236,7 @@ def main():
     ap.add_argument('--bf', type=int, default=0, help='%% de descuento de Black Friday (por defecto 0)')
     ap.add_argument('--etiquetas', nargs='*', default=[], help='mas-vendido, ultimas')
     ap.add_argument('--categoria', choices=['deportivo', 'formal'])
+    ap.add_argument('--unidades', type=int, default=1, help='Unidades compradas (no se muestran: la web dice "Unidad única" o "Pocas unidades")')
     ap.add_argument('--simular', action='store_true', help='Muestra el resultado sin guardar nada')
     ap.add_argument('--quitar', metavar='REF', help='Retira un modelo del catálogo')
     args = ap.parse_args()

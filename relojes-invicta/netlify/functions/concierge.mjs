@@ -28,6 +28,7 @@ function sistema() {
       + (final < p.precio ? `S/ ${final} (antes S/ ${p.precio}, -${p.bf}%)` : `S/ ${p.precio}`)
       + (p.etiquetas?.length ? ` | ${p.etiquetas.join(', ')}` : '')
       + (p.agua ? ` | resistencia al agua ${p.agua}` : '')
+      + ` | disponibilidad: ${p.stock === 1 && p.precio > 500 ? 'unidad única' : 'pocas unidades'}`
       + ` | ideal para: ${(p.outfits || []).join(', ')}`;
   }).join('\n');
   const faq = FAQ.map(f => `P: ${f.pregunta}\nR: ${f.respuesta}`).join('\n\n');

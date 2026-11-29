@@ -112,7 +112,7 @@ export function vistaPanel(c, q) {
 
   c.innerHTML = cabecera(`Hola, ${nombre}`, `Resumen de ${esc(S.P.razon_social || 'H2A Arquitectos')} · ${fecha(hoyISO())}`,
     `<div class="selector-anio">${aniosConDatos().map(x => `<a class="chip-btn ${x === a ? 'activo' : ''}" href="#/panel?anio=${x}">${x}</a>`).join('')}</div>`) +
-    `<section class="tiles">
+    `<section class="tiles tres">
       ${tile('Cobrado en ' + a, soles(ti), 'Ingresos que llegaron a las cuentas')}
       ${tile('Gastado en ' + a, soles(te), 'Gastos, planilla, cajas chicas e impuestos')}
       ${tile('Flujo de caja ' + a, soles(ti - te), '', ti - te < 0 ? 'bad' : 'ok')}
@@ -198,14 +198,14 @@ export function vistaObra(c, q, id) {
       (puede('editar', 'Obras') ? `<button class="btn" data-editar="Obras" data-id="${esc(o.id)}">${icon('editar')} Editar obra</button>` : '') +
       (fin ? btnNuevo('Facturas', 'Factura', { obra_id: o.id }) : '') + btnNuevo('Gastos', 'Gasto', { ambito: 'Obra', obra_id: o.id }) +
       (fin ? btnExcel('obra:' + o.id) : '')) +
-    (fin ? `<section class="tiles">
+    (fin ? `<section class="tiles cuatro">
       ${tile('Contrato + adicionales', soles(r.valor_total), `Contrato ${solesK(r.contrato)} · adicionales ${solesK(r.adicionales)} · sin IGV ${solesK(r.valor_sin_igv)}`)}
       ${tile('Facturado', soles(r.facturado), r.facturas_por_validar ? `${r.facturas_por_validar} factura(s) por validar` : 'Facturas validadas', r.facturas_por_validar ? 'warn' : '')}
       ${tile('Cobrado', soles(r.cobrado), r.cobros_no_validados ? `${r.cobros_no_validados} cobro(s) sin validar` : '', r.cobros_no_validados ? 'warn' : '')}
       ${tile('Por cobrar', soles(r.por_cobrar))}
       ${tile('Garantía pendiente', soles(garPend), o.garantia_fecha_cobro ? 'Cobrar el ' + fecha(o.garantia_fecha_cobro) : 'Sin fecha de cobro definida', garPend > 0 && !o.garantia_fecha_cobro ? 'bad' : '')}
       ${tile('Costo total', soles(r.costo), r.presupuesto ? `${pct(r.avance_presupuesto)} del presupuesto (${solesK(r.presupuesto)})` : '', r.avance_presupuesto >= 1 ? 'bad' : '')}
-      ${tile('Margen estimado', soles(r.margen), pct(r.margen_pct), r.margen < 0 ? 'bad' : 'ok')}
+      ${tile('Margen estimado', soles(r.margen), pct(r.margen_pct) + ' del valor sin IGV', (r.margen < 0 ? 'bad' : 'ok') + ' destacado')}
     </section>` : '') +
     tabs('obra', (fin ? [['resumen', 'Resumen'], ['facturas', 'Facturas y cobros'], ['gastos', 'Gastos'], ['presupuesto', 'Presupuesto vs real'], ['adicionales', 'Adicionales'], ['planilla', 'Planilla'], ['garantia', 'Garantía']]
       : [['gastos', 'Gastos'], ['presupuesto', 'Partidas']]), tab) + '<div id="obra-tab"></div>';

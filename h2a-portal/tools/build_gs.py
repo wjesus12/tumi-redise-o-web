@@ -14,14 +14,22 @@ from seed import LISTAS, PARAMETROS, PENDIENTES  # noqa: E402
 
 schema = json.load(open(os.path.join(RAIZ, "web", "schema.json"), encoding="utf-8"))
 reglas = open(os.path.join(RAIZ, "web", "js", "reglas.js"), encoding="utf-8").read()
-reglas = re.sub(r"^export default REGLAS;\s*$", "", reglas, flags=re.M)
+def limpiar(js):
+    js = re.sub(r"^import .*;\s*$", "", js, flags=re.M)
+    return re.sub(r"^export default \w+;\s*$", "", js, flags=re.M)
+
+
+reglas = limpiar(reglas)
+ia = limpiar(open(os.path.join(RAIZ, "web", "js", "ia_herramientas.js"), encoding="utf-8").read())
+biblio = json.load(open(os.path.join(RAIZ, "web", "biblioteca.json"), encoding="utf-8"))
 seed = {"parametros": PARAMETROS, "listas": LISTAS, "pendientes": PENDIENTES}
 
 salida = (
     "/* ARCHIVO GENERADO por tools/build_gs.py — no editar a mano. */\n\n"
     f"var SCHEMA = {json.dumps(schema, ensure_ascii=False, indent=1)};\n\n"
     f"var SEED = {json.dumps(seed, ensure_ascii=False, indent=1)};\n\n"
-    + reglas
+    f"var BIBLIOTECA_SEED = {json.dumps(biblio, ensure_ascii=False, indent=1)};\n\n"
+    + reglas + "\n" + ia
 )
 open(os.path.join(RAIZ, "apps-script", "Generado.gs"), "w", encoding="utf-8").write(salida)
 open(os.path.join(RAIZ, "web", "js", "seed.js"), "w", encoding="utf-8").write(

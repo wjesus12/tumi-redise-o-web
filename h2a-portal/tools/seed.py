@@ -7,7 +7,7 @@ PARAMETROS = [
     ("razon_social", "H2A ARQUITECTOS S.A.C.", "Según Consulta RUC SUNAT."),
     ("ruc_empresa", "20607819191", "RUC activo y habido. Emisor electrónico desde 10/07/2021 (Factura Portal SUNAT)."),
     ("ultimo_digito_ruc", "1", "Define las fechas del cronograma mensual de SUNAT."),
-    ("regimen_tributario", "POR CONFIRMAR", "La Consulta RUC pública no muestra el régimen. Con ingresos mayores a S/ 525,000 al año queda descartado el RER: sería MYPE Tributario o Régimen General."),
+    ("regimen_tributario", "POR CONFIRMAR", "La Consulta RUC pública no muestra el régimen. Confirmar con el contador (MYPE Tributario, Régimen General o RER)."),
     ("igv", "18", "IGV 16 % + IPM 2 % (TUO de la Ley del IGV)."),
     ("uit", "5500", "UIT 2026 - D.S. N.° 301-2025-EF."),
     ("rmv", "1230", "Remuneración mínima vital desde el 01/10/2026 - D.S. N.° 015-2026-TR (segundo tramo a S/ 1,300 pendiente de decreto)."),
@@ -24,6 +24,11 @@ PARAMETROS = [
     ("notificar_email", "Sí", "Enviar resumen diario de alarmas por correo al gerente."),
     ("whatsapp_activo", "No", "Se activará cuando se conecte la API de WhatsApp."),
     ("drive_carpeta_id", "", "ID de la carpeta de Google Drive de la empresa donde se guardan los comprobantes."),
+    ("ia_modelo", "claude-opus-5-5", "Modelo de IA del asistente (Claude Opus 5.5)."),
+    ("ia_esfuerzo", "medium", "Profundidad de razonamiento de la IA: low, medium, high. Más alto = más preciso pero más lento y costoso."),
+    ("ia_limite_diario", "80", "Máximo de consultas a la IA por usuario y por día (control de costos)."),
+    ("ia_frecuencia_dias", "5", "Cada cuántos días se actualiza la biblioteca legal (disparador instalado con instalarDisparadores)."),
+    ("ia_ultima_actualizacion", "", "Fecha y hora de la última actualización automática de la biblioteca (la llena el sistema)."),
 ]
 
 LISTAS = {
@@ -56,7 +61,7 @@ LISTAS = {
 PENDIENTES = [
     ("Base de cálculo de la garantía (10 %)", "¿El club calcula el 10 % sobre el total de la factura o sobre el neto después de la detracción? Hoy el portal usa 'total' (parámetro garantia_base).", "Luis Ángel"),
     ("Condición y plazo para cobrar la garantía", "Revisar el contrato con el club: ¿cuándo y cómo se devuelve el 10 %? Con eso se fija la alarma de cobro de cada obra.", "Luis Ángel"),
-    ("Régimen tributario de H2A", "MYPE Tributario o Régimen General (el RER queda descartado por el nivel de ingresos). Lo confirma el contador o la ficha RUC en SUNAT SOL.", "Contador"),
+    ("Régimen tributario de H2A", "MYPE Tributario, Régimen General o RER. Lo confirma el contador o la ficha RUC en SUNAT SOL.", "Contador"),
     ("Actividad económica en SUNAT", "La actividad principal registrada es 7110 (arquitectura e ingeniería). Evaluar con el contador si agregar una actividad secundaria de construcción (CIIU 4100 / 4330).", "Contador"),
     ("Correo empresarial y carpeta de Drive", "Crear o definir la cuenta de Google de la empresa, dueña de la Hoja Maestra y de la carpeta de comprobantes.", "Luis Ángel"),
     ("Conexión de WhatsApp", "Elegir proveedor de la API (WhatsApp Cloud API de Meta u otro) y el número que recibirá las alarmas.", "Wilmer"),

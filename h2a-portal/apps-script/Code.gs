@@ -33,6 +33,11 @@ function doPost(e) {
       case 'restaurar': data = restaurar_(s, req.hoja, req.id); break;
       case 'subir': data = subirArchivo_(s, req); break;
       case 'probarAlertas': data = revisarAlertas(true); break;
+      case 'ia': data = iaConsultar_(s, req.mensajes); break;
+      case 'iaEstado': data = iaEstado_(); break;
+      case 'iaSubir': data = iaSubirDocumento_(s, req); break;
+      case 'iaFuente': data = iaAgregarFuente_(s, req); break;
+      case 'iaActualizar': data = iaActualizarAhora_(s); break;
       case 'logout': CacheService.getScriptCache().remove('s_' + req.token); data = true; break;
       default: throw new Error('Acción no válida');
     }
@@ -376,6 +381,7 @@ function configurarBase() {
   if (!usuarios.some(function (u) { return String(u.email).indexOf('@') > 0 && u.rol === 'gerente'; })) {
     sembrar_('Usuarios', [{ email: yo, nombre: 'Gerente general', rol: 'gerente', activo: true }], true);
   }
+  sembrarBiblioteca_();
   return 'Base configurada';
 }
 
@@ -396,11 +402,12 @@ function sembrar_(nombre, filas, forzar) {
   if (valores.length) sh.getRange(sh.getLastRow() + 1, 1, valores.length, head.length).setValues(valores);
 }
 
-/** 2) Ejecutar una vez: programa la revisión diaria de alarmas a las 7 a. m. (hora de Lima). */
+/** 2) Ejecutar una vez: programa las alarmas diarias y la actualización de la biblioteca legal cada 5 días. */
 function instalarDisparadores() {
   ScriptApp.getProjectTriggers().forEach(function (t) {
-    if (t.getHandlerFunction() === 'revisarAlertas') ScriptApp.deleteTrigger(t);
+    if (['revisarAlertas', 'actualizarBiblioteca'].indexOf(t.getHandlerFunction()) >= 0) ScriptApp.deleteTrigger(t);
   });
   ScriptApp.newTrigger('revisarAlertas').timeBased().everyDays(1).atHour(7).inTimezone('America/Lima').create();
-  return 'Disparador diario instalado';
+  ScriptApp.newTrigger('actualizarBiblioteca').timeBased().everyDays(5).atHour(5).inTimezone('America/Lima').create();
+  return 'Disparadores instalados: alarmas diarias (7 a. m.) y biblioteca legal cada 5 días (5 a. m.)';
 }

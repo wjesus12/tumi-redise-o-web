@@ -61,14 +61,23 @@ function baseVacia() {
 
 async function datosLocales() {
   let d = leerLS(LS_DATOS);
-  if (d) return d;
-  // Si existe la migración privada junto al portal (solo en la computadora de desarrollo), se usa como datos iniciales.
-  try {
-    const r = await fetch('../data-privada/migracion.json', { cache: 'no-store' });
-    if (r.ok) { d = (await r.json()).data; }
-  } catch (e) { /* no existe: base vacía */ }
-  d = d || baseVacia();
+  if (!d) {
+    // Si existe la migración privada junto al portal (solo en la computadora de desarrollo), se usa como datos iniciales.
+    try {
+      const r = await fetch('../data-privada/migracion.json', { cache: 'no-store' });
+      if (r.ok) { d = (await r.json()).data; }
+    } catch (e) { /* no existe: base vacía */ }
+    d = d || baseVacia();
+  }
   Object.keys(SCHEMA.sheets).forEach(h => { if (!d[h]) d[h] = []; });
+  if (!d.Biblioteca.length) {
+    try {
+      const b = await (await fetch('biblioteca.json', { cache: 'no-store' })).json();
+      d.Biblioteca = b.documentos.map(x => ({ id: x.id, titulo: x.titulo, categoria: x.categoria, entidad: x.entidad, numero_norma: x.numero_norma,
+        url_fuente: x.url_fuente, tipo_fuente: x.tipo_fuente, fecha_verificacion: x.fecha_verificacion, estado: 'Vigente', resumen: x.resumen,
+        actualizar_auto: x.tipo_fuente !== 'manual', notas: 'Ficha inicial del portal', anulado: false }));
+    } catch (e) { /* sin biblioteca */ }
+  }
   escribirLS(LS_DATOS, d);
   return d;
 }
@@ -204,6 +213,20 @@ export const api = {
       fr.readAsDataURL(file);
     });
     return llamar('subir', { hoja, ref, nombre: file.name, mime: file.type, base64 });
+  },
+
+  async ia(mensajes) { return llamar('ia', { mensajes }); },
+  async iaEstado() { return MODO_LOCAL ? null : llamar('iaEstado'); },
+  async iaFuente(datos) { return llamar('iaFuente', datos); },
+  async iaActualizar() { return llamar('iaActualizar'); },
+  async iaSubir(file, meta) {
+    const base64 = await new Promise((ok, mal) => {
+      const fr = new FileReader();
+      fr.onload = () => ok(String(fr.result).split(',')[1]);
+      fr.onerror = mal;
+      fr.readAsDataURL(file);
+    });
+    return llamar('iaSubir', { ...meta, nombre: file.name, mime: file.type || 'application/pdf', base64 });
   },
 
   respaldoLocal() { return LOCAL; },

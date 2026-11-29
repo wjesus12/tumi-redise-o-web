@@ -1,9 +1,8 @@
 /* Vistas del portal H2A. Cada vista recibe el contenedor y los parámetros de la ruta. */
 import R from './reglas.js';
-import { api } from './api.js';
 import { S, filas, anulados, porId, puede, esRol, tituloDe } from './store.js';
 import {
-  esc, h, soles, solesK, pct, fecha, hoyISO, MESES, chip, tonoEstado, tabla, barrasAgrupadas, barrasH, progreso, icon, toast
+  esc, soles, solesK, pct, fecha, hoyISO, MESES, MESES_L, chip, tonoEstado, tabla, barrasAgrupadas, barrasH, linea, progreso, icon, toast
 } from './ui.js';
 
 const C = { ingreso: 'var(--c-ingreso)', egreso: 'var(--c-egreso)', c1: 'var(--c1)' };
@@ -66,6 +65,11 @@ function flujoAnual(a) {
   return { ing, egr };
 }
 
+function acumulado(ing, egr) {
+  let s = 0;
+  return ing.map((v, i) => (s += v - egr[i]));
+}
+
 function totalesGlobales() {
   const t = { por_cobrar: 0, detraccion: 0, garantia: 0, por_rendir: 0 };
   filas('Obras').forEach(o => {
@@ -84,7 +88,7 @@ function itemAlerta(a) {
   const destino = a.obra_id ? `#/obras/${a.obra_id}` : ({ 'Cobro de factura': '#/facturas', 'Detracción': '#/facturas', 'Impuesto': '#/impuestos', 'Rendición de caja chica': '#/caja', 'Seguimiento de lead': '#/leads', 'Validación': a.ref === 'Cobros' ? '#/facturas/cobros' : '#/facturas' })[a.tipo] || '#/alarmas';
   return `<li class="alerta ${a.nivel}"><a href="${destino}">
     <span class="a-punto" aria-hidden="true"></span>
-    <span class="a-txt"><b>${esc(a.titulo)}</b><small>${esc(a.tipo)} · ${fecha(a.fecha)}${a.detalle ? ' · ' + esc(a.detalle) : ''}</small></span>
+    <span class="a-txt"><span class="a-nivel">${a.nivel === 'alto' ? 'Urgente' : a.nivel === 'medio' ? 'Atención' : 'Recordatorio'} · ${esc(a.tipo)}</span><b>${esc(a.titulo)}</b><small>${fecha(a.fecha)}${a.detalle ? ' · ' + esc(a.detalle) : ''}</small></span>
     ${a.monto ? `<span class="a-monto">${soles(a.monto)}</span>` : ''}</a></li>`;
 }
 
@@ -102,7 +106,9 @@ export function vistaPanel(c, q) {
   const obras = filas('Obras').map(o => R.resumenObra(S.data, o, S.P));
   const cat = {};
   filas('Gastos').filter(g => anio(g.fecha) === a).forEach(g => { cat[g.categoria] = (cat[g.categoria] || 0) + R.num(g.monto); });
-  const cats = Object.entries(cat).map(([etiqueta, valor]) => ({ etiqueta, valor })).sort((x, y) => y.valor - x.valor).slice(0, 8);
+  const catsTodas = Object.entries(cat).map(([etiqueta, valor]) => ({ etiqueta, valor })).sort((x, y) => y.valor - x.valor);
+  const totalCat = catsTodas.reduce((t, x) => t + x.valor, 0);
+  const cats = catsTodas.slice(0, 8);
 
   c.innerHTML = cabecera(`Hola, ${nombre}`, `Resumen de ${esc(S.P.razon_social || 'H2A Arquitectos')} · ${fecha(hoyISO())}`,
     `<div class="selector-anio">${aniosConDatos().map(x => `<a class="chip-btn ${x === a ? 'activo' : ''}" href="#/panel?anio=${x}">${x}</a>`).join('')}</div>`) +
@@ -115,8 +121,10 @@ export function vistaPanel(c, q) {
       ${tile('Detracciones por verificar', soles(G.detraccion), 'En cuenta del Banco de la Nación')}
     </section>
     <section class="grid-2">
-      <div class="card"><div class="card-cab"><h2>Flujo de caja mensual · ${a}</h2></div>
-        ${barrasAgrupadas({ etiquetas: MESES, series: [{ nombre: 'Ingresos', color: C.ingreso, valores: ing }, { nombre: 'Egresos', color: C.egreso, valores: egr }] })}
+      <div class="card"><div class="card-cab"><h2>Flujo de caja mensual · ${a}</h2><span class="muted">Pasa el cursor sobre un mes</span></div>
+        ${barrasAgrupadas({ etiquetas: MESES, titulosTooltip: MESES_L.map(m => m[0].toUpperCase() + m.slice(1) + ' ' + a), neto: true, series: [{ nombre: 'Ingresos', color: C.ingreso, valores: ing }, { nombre: 'Egresos', color: C.egreso, valores: egr }] })}
+        <h2 style="margin:22px 0 10px">Caja acumulada · ${a}</h2>
+        ${linea({ etiquetas: MESES, titulosTooltip: MESES_L.map(m => m[0].toUpperCase() + m.slice(1) + ' ' + a), alto: 180, series: [{ nombre: 'Caja acumulada', color: 'var(--c-acum)', valores: acumulado(ing, egr) }] })}
       </div>
       <div class="card"><div class="card-cab"><h2>Avisos</h2><a href="#/alarmas" class="link">Ver todos (${alertas.length})</a></div>
         ${alertas.length ? `<ul class="lista-alertas">${alertas.slice(0, 6).map(itemAlerta).join('')}</ul>` : '<div class="vacio">Todo en orden. No hay avisos para hoy.</div>'}
@@ -124,7 +132,7 @@ export function vistaPanel(c, q) {
     </section>
     <section class="card"><div class="card-cab"><h2>Rentabilidad por obra</h2><span class="muted">Margen estimado = valor sin IGV − costos registrados</span></div>
       <div id="t-rent"></div></section>
-    <section class="card"><div class="card-cab"><h2>¿En qué se gastó? · ${a}</h2></div>${barrasH(cats)}</section>
+    <section class="card"><div class="card-cab"><h2>¿En qué se gastó? · ${a}</h2><span class="muted">Top 8 categorías · % del gasto del año</span></div>${barrasH(cats, { conPct: true, total: totalCat })}</section>
     ${G.por_rendir ? `<p class="muted">Caja chica por rendir: <b>${soles(G.por_rendir)}</b></p>` : ''}`;
 
   c.querySelector('#t-rent').append(tabla({
@@ -211,8 +219,18 @@ export function vistaObra(c, q, id) {
     gastos.forEach(g => { porMes[mes(g.fecha)] = (porMes[mes(g.fecha)] || 0) + R.num(g.monto); });
     R.porObra(S.data.Planilla, id).forEach(p => { porMes[mes(p.fecha_pago)] = (porMes[mes(p.fecha_pago)] || 0) + R.num(p.monto_bruto); });
     const meses = Object.keys(porMes).sort();
+    const presu = {};
+    R.porObra(S.data.Presupuesto, id).forEach(p => { presu[p.partida] = (presu[p.partida] || 0) + R.num(p.monto); });
+    const realCat = {};
+    gastos.forEach(g => { realCat[g.categoria] = (realCat[g.categoria] || 0) + R.num(g.monto); });
+    const partidas = [...new Set([...Object.keys(presu), ...Object.keys(realCat)])]
+      .map(p => ({ etiqueta: p, valor: realCat[p] || 0, meta: presu[p] || 0, color: presu[p] && (realCat[p] || 0) > presu[p] ? 'var(--bad)' : 'var(--s1)' }))
+      .sort((x, y) => y.valor - x.valor).slice(0, 10);
     t.innerHTML = `<div class="grid-2">
-      <div class="card"><h2>Costo por mes</h2>${barrasH(meses.map(m => ({ etiqueta: MESES[+m.slice(5) - 1] + ' ' + m.slice(0, 4), valor: porMes[m] })), { color: C.egreso })}</div>
+      <div class="card"><h2>Costo por mes</h2>${meses.length ? barrasAgrupadas({ etiquetas: meses.map(m => MESES[+m.slice(5) - 1] + ' ' + m.slice(2, 4)), alto: 220, series: [{ nombre: 'Costo', color: C.egreso, valores: meses.map(m => porMes[m]) }] }) : '<div class="vacio">Sin gastos todavía.</div>'}
+        <h2 style="margin:22px 0 10px">Gastado vs presupuesto por partida</h2>
+        <p class="muted" style="margin:-4px 0 10px;font-size:12.5px">Barra = gastado · línea vertical = presupuesto · en rojo las partidas que lo superan</p>
+        ${barrasH(partidas)}</div>
       <div class="card"><h2>Datos de la obra</h2><dl class="ficha">
         <dt>Ubicación</dt><dd>${esc(o.ubicacion || '—')} ${o.departamento ? '(' + esc(o.departamento) + ')' : ''}</dd>
         <dt>Inicio</dt><dd>${fecha(o.fecha_inicio)}</dd><dt>Fin previsto</dt><dd>${fecha(o.fecha_fin_prevista)}</dd>

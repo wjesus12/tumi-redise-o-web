@@ -19,7 +19,7 @@ export default {
   [
    "regimen_tributario",
    "POR CONFIRMAR",
-   "La Consulta RUC pública no muestra el régimen. Con ingresos mayores a S/ 525,000 al año queda descartado el RER: sería MYPE Tributario o Régimen General."
+   "La Consulta RUC pública no muestra el régimen. Confirmar con el contador (MYPE Tributario, Régimen General o RER)."
   ],
   [
    "igv",
@@ -100,6 +100,31 @@ export default {
    "drive_carpeta_id",
    "",
    "ID de la carpeta de Google Drive de la empresa donde se guardan los comprobantes."
+  ],
+  [
+   "ia_modelo",
+   "claude-opus-5-5",
+   "Modelo de IA del asistente (Claude Opus 5.5)."
+  ],
+  [
+   "ia_esfuerzo",
+   "medium",
+   "Profundidad de razonamiento de la IA: low, medium, high. Más alto = más preciso pero más lento y costoso."
+  ],
+  [
+   "ia_limite_diario",
+   "80",
+   "Máximo de consultas a la IA por usuario y por día (control de costos)."
+  ],
+  [
+   "ia_frecuencia_dias",
+   "5",
+   "Cada cuántos días se actualiza la biblioteca legal (disparador instalado con instalarDisparadores)."
+  ],
+  [
+   "ia_ultima_actualizacion",
+   "",
+   "Fecha y hora de la última actualización automática de la biblioteca (la llena el sistema)."
   ]
  ],
  "listas": {
@@ -231,7 +256,7 @@ export default {
   ],
   [
    "Régimen tributario de H2A",
-   "MYPE Tributario o Régimen General (el RER queda descartado por el nivel de ingresos). Lo confirma el contador o la ficha RUC en SUNAT SOL.",
+   "MYPE Tributario, Régimen General o RER. Lo confirma el contador o la ficha RUC en SUNAT SOL.",
    "Contador"
   ],
   [

@@ -12,9 +12,9 @@ var PERMISOS = {
   secretaria: {
     nombre: 'Secretaria / asistente',
     ver: ['Obras', 'Adicionales', 'Presupuesto', 'Facturas', 'Cobros', 'Gastos', 'CajaChica', 'Trabajadores', 'Planilla',
-      'Impuestos', 'Clientes', 'Leads', 'Alertas', 'Pendientes', 'Listas', 'Parametros'],
+      'Impuestos', 'Clientes', 'Leads', 'Alertas', 'Pendientes', 'Listas', 'Parametros', 'Biblioteca'],
     editar: ['Obras', 'Adicionales', 'Presupuesto', 'Facturas', 'Cobros', 'Gastos', 'CajaChica', 'Trabajadores', 'Planilla',
-      'Impuestos', 'Clientes', 'Leads', 'Alertas', 'Pendientes'],
+      'Impuestos', 'Clientes', 'Leads', 'Alertas', 'Pendientes', 'Biblioteca'],
     anular: ['Adicionales', 'Presupuesto', 'Facturas', 'Cobros', 'Gastos', 'CajaChica', 'Trabajadores', 'Planilla',
       'Impuestos', 'Clientes', 'Leads', 'Alertas'],
     admin: false, finanzas: true
@@ -22,14 +22,14 @@ var PERMISOS = {
   contador: {
     nombre: 'Contador',
     ver: ['Obras', 'Adicionales', 'Presupuesto', 'Facturas', 'Cobros', 'Gastos', 'CajaChica', 'Trabajadores', 'Planilla',
-      'Impuestos', 'Clientes', 'Alertas', 'Pendientes', 'Listas', 'Parametros'],
+      'Impuestos', 'Clientes', 'Alertas', 'Pendientes', 'Listas', 'Parametros', 'Biblioteca'],
     editar: ['Impuestos', 'Planilla', 'Alertas', 'Pendientes'],
     anular: ['Impuestos', 'Planilla'],
     admin: false, finanzas: true
   },
   residente: {
     nombre: 'Residente de obra',
-    ver: ['Obras', 'Presupuesto', 'Gastos', 'CajaChica', 'Trabajadores', 'Listas', 'Parametros'],
+    ver: ['Obras', 'Presupuesto', 'Gastos', 'CajaChica', 'Trabajadores', 'Listas', 'Parametros', 'Biblioteca'],
     editar: ['Gastos', 'CajaChica'],
     anular: [],
     admin: false, finanzas: false, soloObrasAsignadas: true
@@ -342,5 +342,8 @@ var REGLAS = {
   facturaValida: facturaValida, resumenObra: resumenObra, proximaFecha: proximaFecha, sumarPeriodo: sumarPeriodo,
   generarAlertas: generarAlertas
 };
+
+/* En el navegador, expone las reglas como globales para ia_herramientas.js (en Apps Script ya lo son). */
+if (typeof window !== 'undefined') Object.assign(window, REGLAS);
 
 export default REGLAS;

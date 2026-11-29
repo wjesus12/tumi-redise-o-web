@@ -6,12 +6,14 @@ import { S, cargar, porId, puede, esRol, guardarLocal } from './store.js';
 import { abrirFormulario } from './forms.js';
 import { esc, icon, toast, pedirMotivo, hoyISO, modal } from './ui.js';
 import * as V from './vistas.js';
+import { vistaIA } from './ia.js';
 
 const app = document.getElementById('app');
 
 const MENU = [
   ['General', [
     ['panel', 'Panel', 'panel', () => true],
+    ['ia', 'Inteligencia artificial', 'ia', () => true],
     ['alarmas', 'Alarmas', 'alarma', () => puede('ver', 'Alertas')],
     ['pendientes', 'Por confirmar', 'pendiente', () => puede('ver', 'Pendientes')]
   ]],
@@ -39,13 +41,42 @@ const RUTAS = {
   panel: V.vistaPanel, obras: V.vistaObras, facturas: V.vistaFacturas, gastos: V.vistaGastos, caja: V.vistaCaja,
   planilla: V.vistaPlanilla, impuestos: V.vistaImpuestos, clientes: V.vistaClientes, leads: V.vistaLeads,
   alarmas: V.vistaAlarmas, pendientes: V.vistaPendientes, usuarios: V.vistaUsuarios, parametros: V.vistaParametros,
-  auditoria: V.vistaAuditoria, papelera: V.vistaPapelera
+  auditoria: V.vistaAuditoria, papelera: V.vistaPapelera, ia: vistaIA
 };
 
 const RAPIDO = [
   ['Facturas', 'Factura'], ['Cobros', 'Cobro recibido'], ['Gastos', 'Gasto'], ['CajaChica', 'Caja chica'],
   ['Planilla', 'Pago de planilla'], ['Impuestos', 'Impuesto'], ['Clientes', 'Cliente'], ['Leads', 'Lead'], ['Alertas', 'Alarma']
 ];
+
+/* ---------------- Tema claro / oscuro ---------------- */
+
+const LS_TEMA = 'h2a_tema';
+function temaGuardado() { try { return localStorage.getItem(LS_TEMA) || 'sistema'; } catch (e) { return 'sistema'; } }
+function aplicarTema(t) {
+  const root = document.documentElement;
+  if (t === 'claro') root.dataset.theme = 'light';
+  else if (t === 'oscuro') root.dataset.theme = 'dark';
+  else delete root.dataset.theme;
+  const oscuro = t === 'oscuro' || (t === 'sistema' && matchMedia('(prefers-color-scheme: dark)').matches);
+  root.dataset.temaEfectivo = oscuro ? 'oscuro' : 'claro';
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', oscuro ? '#0f1b1e' : '#25444a');
+}
+function selectorTema() {
+  const t = temaGuardado();
+  return `<div class="tema" role="group" aria-label="Tema de color">${[['sistema', 'Según el sistema'], ['claro', 'Claro'], ['oscuro', 'Oscuro']]
+    .map(([k, n]) => `<button type="button" data-tema="${k}" aria-pressed="${t === k}" title="${n}">${icon(k === 'claro' ? 'sol' : k === 'oscuro' ? 'luna' : 'sistema')}</button>`).join('')}</div>`;
+}
+function activarSelectorTema(raiz) {
+  raiz.querySelectorAll('[data-tema]').forEach(b => b.onclick = () => {
+    try { localStorage.setItem(LS_TEMA, b.dataset.tema); } catch (e) { /* sin almacenamiento */ }
+    aplicarTema(b.dataset.tema);
+    raiz.querySelectorAll('[data-tema]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    if (location.hash.startsWith('#/ia')) enrutar();
+  });
+}
+aplicarTema(temaGuardado());
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => aplicarTema(temaGuardado()));
 
 /* ---------------- Inicio ---------------- */
 
@@ -74,7 +105,9 @@ function pantallaLogin(error = '') {
           ${Object.entries(R.PERMISOS).map(([k, p]) => `<button class="btn ${k === 'gerente' ? 'primario' : ''}" data-rol="${k}">Entrar como ${esc(p.nombre)}</button>`).join('')}
         </div>` : '<div id="g-btn"></div>'}
       <p class="legal">${esc(CONFIG.EMPRESA)} · RUC ${esc(CONFIG.RUC)}</p>
+      <div>${selectorTema()}</div>
     </section></main>`;
+  activarSelectorTema(app);
   if (MODO_LOCAL) {
     app.querySelectorAll('[data-rol]').forEach(b => b.onclick = async () => { await api.loginLocal(b.dataset.rol); await entrar(); });
     return;
@@ -103,6 +136,7 @@ async function entrar() {
   pintarShell();
   window.addEventListener('hashchange', enrutar);
   window.addEventListener('h2a:datos', () => { enrutar(); pintarContador(); });
+  window.addEventListener('h2a:recargar', async () => { cargar(await api.bootstrap()); enrutar(); pintarContador(); });
   if (!location.hash) location.hash = '#/panel';
   enrutar();
 }
@@ -116,7 +150,7 @@ function pintarShell() {
       <a href="#/panel" class="lat-logo"><img src="assets/logo-h2a-claro.png" alt="H2A Arquitectos"></a>
       <nav>${MENU.map(([grupo, items]) => {
         const vis = items.filter(i => i[3]());
-        return vis.length ? `<div class="nav-grupo"><span>${grupo}</span>${vis.map(([k, t, ic]) => `<a href="#/${k}" data-nav="${k}">${icon(ic)}<span>${t}</span>${k === 'alarmas' ? '<b class="badge" id="badge-alertas"></b>' : ''}${k === 'pendientes' ? '<b class="badge suave" id="badge-pend"></b>' : ''}</a>`).join('')}</div>` : '';
+        return vis.length ? `<div class="nav-grupo"><span>${grupo}</span>${vis.map(([k, t, ic]) => `<a href="#/${k}" data-nav="${k}">${icon(ic)}<span>${t}</span>${k === 'alarmas' ? '<b class="badge" id="badge-alertas"></b>' : ''}${k === 'pendientes' ? '<b class="badge suave" id="badge-pend"></b>' : ''}${k === 'ia' ? '<span class="nuevo">Nuevo</span>' : ''}</a>`).join('')}</div>` : '';
       }).join('')}</nav>
       <div class="lat-pie">${MODO_LOCAL ? '<span class="modo">Modo local</span>' : '<span class="modo ok">Conectado a Google Sheets</span>'}</div>
     </aside>
@@ -128,6 +162,7 @@ function pintarShell() {
           <div class="menu-rapido" id="menu-rapido" hidden>${RAPIDO.filter(([hj]) => puede('editar', hj)).map(([hj, t]) => `<button data-nuevo="${hj}">${t}</button>`).join('')}</div>
         </div>
         <div class="usuario">
+          ${selectorTema()}
           <span class="u-txt"><b>${esc(u.nombre)}</b><small>${esc(R.PERMISOS[u.rol].nombre)}</small></span>
           ${MODO_LOCAL ? `<button class="btn-icono" id="btn-datos" title="Respaldo de datos locales">${icon('excel')}</button>` : ''}
           <button class="btn-icono" id="btn-salir" title="Salir">${icon('salir')}</button>
@@ -147,6 +182,7 @@ function pintarShell() {
   document.getElementById('btn-rapido').onclick = e => { e.stopPropagation(); mr.hidden = !mr.hidden; };
   document.addEventListener('click', () => { mr.hidden = true; });
   document.getElementById('btn-salir').onclick = async () => { await api.logout(); location.hash = ''; location.reload(); };
+  activarSelectorTema(app);
   const bd = document.getElementById('btn-datos');
   if (bd) bd.onclick = menuDatosLocales;
   pintarContador();
@@ -175,7 +211,10 @@ function enrutar() {
   try {
     if (base === 'obras' && id) V.vistaObra(v, q, id);
     else if (base === 'clientes' && id) V.vistaCliente(v, q, id);
-    else (RUTAS[base] || V.vistaPanel)(v, q, id);
+    else {
+      const r = (RUTAS[base] || V.vistaPanel)(v, q, id);
+      if (r && r.catch) r.catch(e => { console.error(e); v.innerHTML = `<div class="vacio">No se pudo mostrar esta sección: ${esc(e.message)}</div>`; });
+    }
   } catch (e) {
     console.error(e);
     v.innerHTML = `<div class="vacio">No se pudo mostrar esta sección: ${esc(e.message)}</div>`;

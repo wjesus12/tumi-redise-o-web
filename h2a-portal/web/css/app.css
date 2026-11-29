@@ -28,9 +28,9 @@
   --warn: #8f5c0a; --warn-bg: #fbf0d9;
   --bad: #b2362e; --bad-bg: #fbe6e4;
   --info: #22657a; --info-bg: #e1eff3;
-  /* Paleta de datos validada (CVD y contraste) — ver README › Gráficos */
-  --s1: #0b8aa0; --s2: #e0742f; --s3: #6a4ce2; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17;
-  --c-ingreso: var(--s1); --c-egreso: var(--s2); --c-acum: #25444a; --c1: #25444a;
+  /* Paleta de datos: solo marca (petróleo, aqua) + grises y negro. Las series se distinguen por luminosidad. */
+  --s1: #25444a; --s2: #9aabad; --s3: #5f8a91; --s4: #0d1719; --s5: #c4d2d3; --s6: #3d6b72;
+  --c-ingreso: var(--s1); --c-egreso: var(--s2); --c-acum: #0d1719; --c1: #25444a;
   --g-grid: #e7eeee; --g-axis: #c2cfd0;
   --sombra: 0 1px 0 rgba(13, 23, 25, .04);
   --sombra-flotante: 0 12px 32px rgba(13, 23, 25, .18);
@@ -46,7 +46,7 @@
     --accent-soft: #15292c; --accent-line: #24474b; --nav-bg: #0f1b1e; --nav-text: #cfe5e6; --nav-muted: #6f8f93;
     --nav-active-bg: #c2f4f4; --nav-active-text: #0d2226;
     --ok: #53c58a; --ok-bg: #12301f; --warn: #f0b54a; --warn-bg: #33270f; --bad: #f07a70; --bad-bg: #3a1715; --info: #6cc3d8; --info-bg: #10303a;
-    --s1: #1aa7b6; --s2: #e76624; --s3: #9887ef; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23;
+    --s1: #c2f4f4; --s2: #6f8487; --s3: #8fbfc4; --s4: #eef6f6; --s5: #4b6a6f; --s6: #a7d8dc;
     --c-acum: #c2f4f4; --c1: #c2f4f4; --g-grid: #1f3034; --g-axis: #36505a;
     --sombra: none; --sombra-flotante: 0 12px 32px rgba(0, 0, 0, .5);
   }
@@ -58,7 +58,7 @@
   --accent-soft: #15292c; --accent-line: #24474b; --nav-bg: #0f1b1e; --nav-text: #cfe5e6; --nav-muted: #6f8f93;
   --nav-active-bg: #c2f4f4; --nav-active-text: #0d2226;
   --ok: #53c58a; --ok-bg: #12301f; --warn: #f0b54a; --warn-bg: #33270f; --bad: #f07a70; --bad-bg: #3a1715; --info: #6cc3d8; --info-bg: #10303a;
-  --s1: #1aa7b6; --s2: #e76624; --s3: #9887ef; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23;
+  --s1: #c2f4f4; --s2: #6f8487; --s3: #8fbfc4; --s4: #eef6f6; --s5: #4b6a6f; --s6: #a7d8dc;
   --c-acum: #c2f4f4; --c1: #c2f4f4; --g-grid: #1f3034; --g-axis: #36505a;
   --sombra: none; --sombra-flotante: 0 12px 32px rgba(0, 0, 0, .5);
 }
@@ -121,8 +121,9 @@ code { font-size: 12.5px; background: var(--line-2); padding: 1px 5px; border-ra
 .nav-grupo a.activo { background: var(--nav-active-bg); color: var(--nav-active-text); }
 .nav-grupo a .ico { opacity: .9; }
 .nav-grupo a .nuevo { margin-left: auto; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; border: 1px solid currentColor; padding: 0 4px; border-radius: 2px; opacity: .8; }
-.badge { margin-left: auto; background: #d9644f; color: #fff; font-size: 11px; min-width: 20px; height: 18px; border-radius: 2px; display: inline-grid; place-items: center; padding: 0 5px; font-weight: 600; }
+.badge { margin-left: auto; background: var(--nav-active-bg); color: var(--nav-active-text); font-size: 11px; min-width: 20px; height: 18px; border-radius: 2px; display: inline-grid; place-items: center; padding: 0 5px; font-weight: 600; }
 .badge.suave { background: rgba(194, 244, 244, .2); color: inherit; }
+.nav-grupo a.activo .badge { background: var(--nav-bg); color: var(--nav-active-bg); }
 .badge[hidden] { display: none; }
 .lat-pie { margin-top: auto; padding: 16px 20px; }
 .modo { font-size: 11.5px; background: rgba(255, 255, 255, .08); padding: 4px 10px; border-radius: 2px; }

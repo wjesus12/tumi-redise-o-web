@@ -105,7 +105,7 @@ La pestaña **Inteligencia artificial** es un analista financiero, de facturaci�
 - **Marca:** petróleo `#25444A`, aqua `#C2F4F4` y negro. Títulos en Michroma (similar a la tipografía del logo) y textos en Inter.
 - **Geometría recta:** radio de 2 a 4 px, como el isotipo.
 - **Tema claro, oscuro o según el sistema:** se elige con el selector de la barra superior y se recuerda por navegador.
-- **Paleta de gráficos validada** para daltonismo y contraste, en ambos temas. Claro: `#0b8aa0 #e0742f #6a4ce2 #f2a600 #ee7fac #008a17`. Oscuro: `#1aa7b6 #e76624 #9887ef #d28e05 #e24d8b #0aac23`. Ingresos siempre en el color 1 y egresos en el 2.
+- **Paleta de gráficos solo con colores de la marca:** petróleo, aqua, grises y negro. Claro: `#25444a #9aabad #5f8a91 #0d1719`. Oscuro: `#c2f4f4 #6f8487 #8fbfc4 #eef6f6`. Ingresos siempre en petróleo (aqua en oscuro) y egresos en gris; las series se distinguen por luminosidad, así que también se leen con daltonismo. Los únicos colores fuera de la marca son los de estado de las alarmas (verde, ámbar, rojo).
 - **Gráficos interactivos:** tooltip por mes con la diferencia ingresos − egresos, línea de caja acumulada con cursor, barras de presupuesto con marcador y “Ver como tabla” en todos.
 
 ## Mantenimiento

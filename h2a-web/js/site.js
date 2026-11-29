@@ -34,7 +34,6 @@
   });
   $$('[data-correo]').forEach(function (a) { a.href = C.CORREO ? 'mailto:' + C.CORREO : '#agenda'; });
   $$('[data-portal]').forEach(function (a) {
-    if (a.closest('.hoja')) { a.href = '#clientes'; return; }
     if (C.PORTAL_URL) { a.href = C.PORTAL_URL; a.rel = 'noopener'; }
     else { a.href = '#clientes'; a.setAttribute('aria-describedby', 'portal-pronto'); a.insertAdjacentHTML('afterend', '<span class="nota-portal" id="portal-pronto">Acceso disponible al conectar el Centro de control.</span>'); }
   });
@@ -81,25 +80,43 @@
     });
   }
 
+  /* ---------- Revelado de imágenes y tarjetas al entrar en pantalla ---------- */
+  var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var observador = ('IntersectionObserver' in window && !reducir) ? new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); observador.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }) : null;
+  if (observador) document.documentElement.classList.add('js-revelar');
+  function observarRevelados(raiz) {
+    $$('.revelar', raiz).forEach(function (el) {
+      if (observador) observador.observe(el); else el.classList.add('visible');
+    });
+  }
+
+  /* Cinta: se duplica el contenido para que el desplazamiento no tenga cortes */
+  var pista = $('.cinta__pista');
+  if (pista) pista.innerHTML += pista.innerHTML;
+
   /* ---------- Proyectos ---------- */
   var grilla = $('#grilla-proyectos');
   function pintarProyectos(filtro) {
     var lista = (C.PROYECTOS || []).filter(function (p) { return filtro === 'todos' || p.tipo === filtro; });
     grilla.innerHTML = lista.map(function (p, i) {
-      return '<article class="proyecto">' +
-        '<figure class="proyecto__imagen marco"><img class="foto-slot" loading="lazy" src="assets/img/proyectos/' + encodeURI(p.foto) + '" alt="' + esc(p.titulo) + '">' +
+      return '<article class="obra revelar' + (i === 0 ? ' obra--grande' : '') + '" style="--retraso:' + (i % 3) * 90 + 'ms">' +
+        '<figure class="obra__imagen"><img class="foto-slot" loading="lazy" src="assets/img/proyectos/' + encodeURI(p.foto) + '" alt="' + esc(p.titulo) + '">' +
         '<div class="placeholder" data-plano="' + (i + 11) + '"></div></figure>' +
-        '<div class="proyecto__texto"><p class="proyecto__meta">' + esc(p.tipo) + ' · ' + esc(p.anio) + '</p>' +
-        '<h3>' + esc(p.titulo) + '</h3><p class="proyecto__lugar">' + esc(p.lugar) + '</p><p class="proyecto__alcance">' + esc(p.alcance) + '</p></div></article>';
+        '<div class="obra__texto"><p class="obra__meta"><span>' + esc(p.tipo) + '</span>' + esc(p.anio) + '</p>' +
+        '<h3>' + esc(p.titulo) + '</h3><p class="obra__lugar">' + esc(p.lugar) + '</p><p class="obra__alcance">' + esc(p.alcance) + '</p></div></article>';
     }).join('') || '<p class="vacio">Aún no hay proyectos en esta categoría.</p>';
     pintarPlaceholders(grilla);
     vigilarFotos(grilla);
+    observarRevelados(grilla);
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   $$('input[name="filtro"]').forEach(function (r) { r.addEventListener('change', function () { pintarProyectos(r.value); }); });
-  pintarProyectos('todos');
   pintarPlaceholders(document);
   vigilarFotos(document);
+  observarRevelados(document);
+  pintarProyectos('todos');
 
   /* ---------- Formularios ---------- */
   var hoy = new Date();

@@ -1,3 +1,4 @@
 [
+  { "date": "2026-11-29", "macrostructure": "Split Studio (capas)", "theme": "custom", "theme_axes": "dark / geometric-sans / cool + cobre", "vibe": "obra de noche: petróleo, aqua y cobre, capas con sombra", "enrichment": "H9 SVG + revelado de fotos", "nav": "N9 + hoja a pantalla completa", "footer": "Ft5 enunciado", "brief": "H2A · rediseño más disruptivo y con más color" },
   { "date": "2026-11-29", "macrostructure": "Split Studio", "theme": "custom", "theme_axes": "light / geometric-sans / cool", "vibe": "lámina de arquitectura, petróleo y aqua, recto", "enrichment": "H9 SVG hecho a mano (Tier B)", "nav": "N9 + hoja", "footer": "Ft1", "brief": "H2A Arquitectos · web pública de constructora" }
 ]

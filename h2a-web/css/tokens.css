@@ -1,8 +1,8 @@
-/* Hallmark · genre: editorial · macrostructure: Split Studio · theme: custom (tuned)
- * vibe: "lámina de arquitectura, petróleo y aqua, recto"
+/* Hallmark · redesign · genre: editorial · macrostructure: Split Studio (capas) · theme: custom (tuned)
+ * vibe: "obra de noche: petróleo profundo, aqua y cobre, capas con sombra"
  * paper oklch(97.4% 0.006 205) · ink oklch(19.6% 0.015 211) · accent oklch(36.5% 0.038 211) petróleo #25444A
  * display: Michroma (marca) · body: Inter (marca, compartida con el Centro de control)
- * axes: light / geometric-sans / cool · enrichment: H9 SVG hecho a mano (Tier B) · nav: N9 + hoja · footer: Ft1
+ * axes: dark / geometric-sans / cool + cobre · enrichment: H9 SVG (Tier B) + revelado de fotos · nav: N9 + hoja · footer: Ft5 enunciado
  */
 :root {
   /* Marca */
@@ -11,6 +11,12 @@
   --color-aqua: oklch(93.3% 0.051 196);            /* #C2F4F4 */
   --color-aqua-tinte: oklch(96.6% 0.022 198);
   --color-acento: oklch(58.3% 0.101 214);          /* #0B8AA0, detalles y foco */
+  --color-acento-claro: oklch(76% 0.09 205);
+  --color-cobre: oklch(68% 0.13 52);               /* acento cálido: cifras, pasos, detalles */
+  --color-cobre-hondo: oklch(56% 0.12 45);
+  --color-noche: oklch(16% 0.016 213);             /* fondo más profundo */
+  --color-noche-2: oklch(21% 0.022 212);
+  --color-noche-3: oklch(26% 0.026 212);           /* tarjetas sobre oscuro */
 
   /* Superficies y tinta (tintadas hacia el petróleo, nunca negro ni blanco puros) */
   --color-paper: oklch(97.4% 0.006 205);
@@ -31,6 +37,11 @@
   --color-linea-oscuro-3: oklch(100% 0 0 / 0.25);
   --color-superficie-oscuro: oklch(100% 0 0 / 0.04);
   --sombra-flotante: 0 6px 18px oklch(19.6% 0.015 211 / 0.25);
+  --sombra-1: 0 1px 2px oklch(16% 0.016 213 / 0.12), 0 8px 24px oklch(16% 0.016 213 / 0.12);
+  --sombra-2: 0 2px 6px oklch(16% 0.016 213 / 0.18), 0 24px 60px oklch(16% 0.016 213 / 0.28);
+  --sombra-3: 0 30px 80px oklch(8% 0.01 213 / 0.55);
+  --velo-foto: linear-gradient(180deg, oklch(16% 0.016 213 / 0) 35%, oklch(16% 0.016 213 / 0.92) 100%);
+  --cuadricula-oscura: oklch(100% 0 0 / 0.05);
 
   /* Tipografía */
   --font-display: 'Michroma', 'Inter', system-ui, sans-serif;

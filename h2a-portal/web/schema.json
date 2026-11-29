@@ -1,0 +1,282 @@
+{
+  "version": 1,
+  "meta": ["creado_por", "creado_en", "actualizado_por", "actualizado_en", "anulado", "motivo_anulacion"],
+  "sheets": {
+    "Obras": {
+      "prefix": "OBR", "label": "Obras", "singular": "obra", "title": "nombre",
+      "fields": [
+        {"key": "id", "label": "ID", "type": "id", "list": true},
+        {"key": "nombre", "label": "Nombre de la obra", "type": "text", "required": true, "list": true},
+        {"key": "cliente_id", "label": "Cliente", "type": "ref", "ref": "Clientes", "required": true, "list": true},
+        {"key": "ubicacion", "label": "Ubicación / sede", "type": "text"},
+        {"key": "departamento", "label": "Departamento", "type": "select", "optionsFrom": "departamentos", "list": true},
+        {"key": "tipo_servicio", "label": "Tipo de servicio", "type": "select", "optionsFrom": "tipos_servicio", "required": true, "help": "Define la detracción sugerida: construcción 4 %, remodelación / pintura / mantenimiento 12 %."},
+        {"key": "monto_contrato", "label": "Monto del contrato (incluye IGV)", "type": "money", "required": true, "list": true, "help": "Siempre con IGV incluido. El portal muestra el desglose base + IGV."},
+        {"key": "tasa_detraccion", "label": "Detracción (%)", "type": "percent", "required": true, "default": 4},
+        {"key": "tasa_garantia", "label": "Retención de garantía (%)", "type": "percent", "default": 10},
+        {"key": "presupuesto_costo", "label": "Presupuesto de costo", "type": "money", "help": "Lo que se planea gastar (materiales, mano de obra, etc.)."},
+        {"key": "fecha_inicio", "label": "Fecha de inicio", "type": "date"},
+        {"key": "fecha_fin_prevista", "label": "Fin previsto", "type": "date"},
+        {"key": "fecha_entrega", "label": "Fecha de entrega real", "type": "date"},
+        {"key": "estado", "label": "Estado", "type": "select", "options": ["Cotización", "En ejecución", "Paralizada", "Entregada", "Liquidada"], "default": "En ejecución", "list": true},
+        {"key": "garantia_condicion", "label": "Condición para devolver la garantía", "type": "textarea", "help": "Lo que dice el contrato (pendiente de confirmar)."},
+        {"key": "garantia_fecha_cobro", "label": "Fecha para cobrar la garantía", "type": "date", "help": "Genera una alarma automática."},
+        {"key": "responsable", "label": "Residente / responsable", "type": "text"},
+        {"key": "notas", "label": "Notas", "type": "textarea"}
+      ]
+    },
+    "Adicionales": {
+      "prefix": "ADI", "label": "Adicionales", "singular": "adicional", "title": "descripcion",
+      "fields": [
+        {"key": "id", "label": "ID", "type": "id", "list": true},
+        {"key": "obra_id", "label": "Obra", "type": "ref", "ref": "Obras", "required": true, "list": true},
+        {"key": "descripcion", "label": "Descripción", "type": "text", "required": true, "list": true},
+        {"key": "monto", "label": "Monto (incluye IGV)", "type": "money", "required": true, "list": true},
+        {"key": "tasa_detraccion", "label": "Detracción (%)", "type": "percent", "default": 4, "list": true},
+        {"key": "fecha_aprobacion", "label": "Fecha de aprobación", "type": "date", "list": true},
+        {"key": "estado", "label": "Estado", "type": "select", "options": ["Propuesto", "Aprobado", "Facturado", "Rechazado"], "default": "Aprobado", "list": true},
+        {"key": "notas", "label": "Notas", "type": "textarea"}
+      ]
+    },
+    "Presupuesto": {
+      "prefix": "PRE", "label": "Presupuesto por partida", "singular": "partida", "title": "partida",
+      "fields": [
+        {"key": "id", "label": "ID", "type": "id"},
+        {"key": "obra_id", "label": "Obra", "type": "ref", "ref": "Obras", "required": true, "list": true},
+        {"key": "partida", "label": "Partida / categoría", "type": "select", "optionsFrom": "categorias_obra", "required": true, "list": true},
+        {"key": "monto", "label": "Monto presupuestado", "type": "money", "required": true, "list": true},
+        {"key": "notas", "label": "Notas", "type": "textarea"}
+      ]
+    },
+    "Facturas": {
+      "prefix": "FAC", "label": "Facturas", "singular": "factura", "title": "serie_numero",
+      "fields": [
+        {"key": "id", "label": "ID", "type": "id"},
+        {"key": "serie_numero", "label": "Serie y número", "type": "text", "required": true, "list": true, "placeholder": "E001-123", "help": "H2A emite desde el portal SUNAT (SOL): serie E001."},
+        {"key": "obra_id", "label": "Obra", "type": "ref", "ref": "Obras", "required": true, "list": true},
+        {"key": "fecha_emision", "label": "Fecha de emisión", "type": "date", "required": true, "list": true},
+        {"key": "concepto", "label": "Concepto", "type": "select", "options": ["Adelanto", "Valorización", "Adicional", "Liquidación", "Otro"], "required": true, "list": true},
+        {"key": "porcentaje", "label": "% del contrato que se factura", "type": "percent", "help": "Opcional. Ej.: 25 para un adelanto del 25 %."},
+        {"key": "descripcion", "label": "Descripción", "type": "text"},
+        {"key": "total", "label": "Total factura (incluye IGV)", "type": "money", "required": true, "list": true},
+        {"key": "base_imponible", "label": "Base imponible", "type": "calc"},
+        {"key": "igv", "label": "IGV", "type": "calc"},
+        {"key": "tasa_detraccion", "label": "Detracción (%)", "type": "percent", "required": true},
+        {"key": "monto_detraccion", "label": "Detracción (Banco de la Nación)", "type": "calc", "list": true},
+        {"key": "tasa_garantia", "label": "Garantía retenida (%)", "type": "percent"},
+        {"key": "monto_garantia", "label": "Garantía retenida", "type": "calc", "list": true},
+        {"key": "neto_esperado", "label": "Neto a recibir en cuenta", "type": "calc", "list": true},
+        {"key": "fecha_vencimiento", "label": "Fecha esperada de pago", "type": "date"},
+        {"key": "estado", "label": "Estado", "type": "select", "options": ["Por validar", "Emitida", "Cobrada parcial", "Cobrada", "Anulada en SUNAT"], "default": "Emitida", "list": true},
+        {"key": "archivo_url", "label": "PDF / XML de la factura", "type": "file"},
+        {"key": "notas", "label": "Notas", "type": "textarea"}
+      ]
+    },
+    "Cobros": {
+      "prefix": "COB", "label": "Cobros", "singular": "cobro", "title": "tipo",
+      "fields": [
+        {"key": "id", "label": "ID", "type": "id"},
+        {"key": "fecha", "label": "Fecha en que se recibió", "type": "date", "required": true, "list": true},
+        {"key": "obra_id", "label": "Obra", "type": "ref", "ref": "Obras", "required": true, "list": true},
+        {"key": "factura_id", "label": "Factura", "type": "ref", "ref": "Facturas", "list": true},
+        {"key": "tipo", "label": "Tipo de cobro", "type": "select", "options": ["Neto en cuenta", "Detracción (Banco de la Nación)", "Devolución de garantía", "Otro ingreso"], "required": true, "list": true},
+        {"key": "monto", "label": "Monto recibido", "type": "money", "required": true, "list": true},
+        {"key": "medio", "label": "Cuenta / medio", "type": "select", "optionsFrom": "medios_pago", "list": true},
+        {"key": "nro_operacion", "label": "N.º de operación", "type": "text"},
+        {"key": "validado", "label": "Validado con estado de cuenta", "type": "bool", "default": true},
+        {"key": "archivo_url", "label": "Constancia", "type": "file"},
+        {"key": "notas", "label": "Notas", "type": "textarea"}
+      ]
+    },
+    "Gastos": {
+      "prefix": "GAS", "label": "Gastos", "singular": "gasto", "title": "descripcion",
+      "fields": [
+        {"key": "id", "label": "ID", "type": "id"},
+        {"key": "fecha", "label": "Fecha", "type": "date", "required": true, "list": true},
+        {"key": "ambito", "label": "Tipo de gasto", "type": "select", "options": ["Obra", "Operativo"], "default": "Obra", "required": true},
+        {"key": "obra_id", "label": "Obra", "type": "ref", "ref": "Obras", "list": true, "help": "Obligatorio si el gasto es de obra."},
+        {"key": "categoria", "label": "Categoría / partida", "type": "select", "optionsFrom": "categorias_gasto", "required": true, "list": true},
+        {"key": "descripcion", "label": "Descripción", "type": "text", "required": true, "list": true},
+        {"key": "proveedor", "label": "Proveedor / persona", "type": "text"},
+        {"key": "ruc_proveedor", "label": "RUC / DNI del proveedor", "type": "text"},
+        {"key": "tipo_comprobante", "label": "Comprobante", "type": "select", "options": ["Factura", "Boleta", "Recibo por honorarios", "Ticket", "Planilla de movilidad", "Sin comprobante", "Por regularizar"], "default": "Factura", "list": true},
+        {"key": "nro_comprobante", "label": "N.º de comprobante", "type": "text"},
+        {"key": "monto", "label": "Monto total pagado (S/)", "type": "money", "required": true, "list": true},
+        {"key": "medio_pago", "label": "Medio de pago", "type": "select", "optionsFrom": "medios_pago"},
+        {"key": "caja_chica_id", "label": "Rendición de caja chica", "type": "ref", "ref": "CajaChica", "help": "Si el gasto se pagó con una caja chica, elígela aquí."},
+        {"key": "archivo_url", "label": "Foto / PDF del comprobante", "type": "file"},
+        {"key": "notas", "label": "Notas", "type": "textarea"}
+      ]
+    },
+    "CajaChica": {
+      "prefix": "CCH", "label": "Caja chica", "singular": "entrega de caja chica", "title": "responsable",
+      "fields": [
+        {"key": "id", "label": "ID", "type": "id", "list": true},
+        {"key": "fecha_entrega", "label": "Fecha de entrega", "type": "date", "required": true, "list": true},
+        {"key": "responsable", "label": "Responsable", "type": "text", "required": true, "list": true},
+        {"key": "obra_id", "label": "Obra", "type": "ref", "ref": "Obras", "list": true},
+        {"key": "monto_entregado", "label": "Monto entregado", "type": "money", "required": true, "list": true},
+        {"key": "medio_pago", "label": "Medio", "type": "select", "optionsFrom": "medios_pago"},
+        {"key": "fecha_limite", "label": "Fecha límite de rendición", "type": "date", "list": true},
+        {"key": "estado", "label": "Estado", "type": "select", "options": ["Abierta", "Rendida", "Observada"], "default": "Abierta", "list": true},
+        {"key": "notas", "label": "Notas", "type": "textarea"}
+      ]
+    },
+    "Trabajadores": {
+      "prefix": "TRA", "label": "Trabajadores", "singular": "trabajador", "title": "nombre",
+      "fields": [
+        {"key": "id", "label": "ID", "type": "id"},
+        {"key": "nombre", "label": "Nombre completo", "type": "text", "required": true, "list": true},
+        {"key": "dni", "label": "DNI / CE", "type": "text", "list": true},
+        {"key": "cargo", "label": "Categoría / cargo", "type": "select", "options": ["Maestro de obra", "Operario", "Oficial", "Peón", "Residente", "Administrativo", "Especialista / destajero", "Otro"], "list": true},
+        {"key": "modalidad", "label": "Modalidad de pago", "type": "select", "options": ["Planilla", "Jornal / destajo", "Recibo por honorarios"], "required": true, "list": true},
+        {"key": "tarifa", "label": "Jornal diario o sueldo mensual", "type": "money", "list": true},
+        {"key": "obra_id", "label": "Obra actual", "type": "ref", "ref": "Obras"},
+        {"key": "telefono", "label": "Celular", "type": "tel"},
+        {"key": "banco_cuenta", "label": "Banco y cuenta", "type": "text"},
+        {"key": "sctr", "label": "Tiene SCTR vigente", "type": "bool"},
+        {"key": "fecha_ingreso", "label": "Fecha de ingreso", "type": "date"},
+        {"key": "activo", "label": "Activo", "type": "bool", "default": true, "list": true},
+        {"key": "notas", "label": "Notas", "type": "textarea"}
+      ]
+    },
+    "Planilla": {
+      "prefix": "PLA", "label": "Pagos de planilla", "singular": "pago", "title": "periodo",
+      "fields": [
+        {"key": "id", "label": "ID", "type": "id"},
+        {"key": "fecha_pago", "label": "Fecha de pago", "type": "date", "required": true, "list": true},
+        {"key": "trabajador_id", "label": "Trabajador", "type": "ref", "ref": "Trabajadores", "required": true, "list": true},
+        {"key": "obra_id", "label": "Obra", "type": "ref", "ref": "Obras", "list": true, "help": "Vacío = personal administrativo (gasto operativo)."},
+        {"key": "periodo", "label": "Periodo / semana", "type": "text", "required": true, "list": true, "placeholder": "2026-11 S2"},
+        {"key": "dias", "label": "Días trabajados", "type": "number"},
+        {"key": "monto_bruto", "label": "Monto bruto", "type": "money", "required": true, "list": true},
+        {"key": "descuentos", "label": "Descuentos (AFP/ONP, adelantos)", "type": "money"},
+        {"key": "monto_neto", "label": "Neto pagado", "type": "calc", "list": true},
+        {"key": "medio_pago", "label": "Medio de pago", "type": "select", "optionsFrom": "medios_pago"},
+        {"key": "archivo_url", "label": "Boleta / constancia", "type": "file"},
+        {"key": "notas", "label": "Notas", "type": "textarea"}
+      ]
+    },
+    "Impuestos": {
+      "prefix": "IMP", "label": "Impuestos y tributos", "singular": "tributo", "title": "tributo",
+      "fields": [
+        {"key": "id", "label": "ID", "type": "id"},
+        {"key": "periodo", "label": "Periodo tributario", "type": "text", "required": true, "list": true, "placeholder": "2026-11"},
+        {"key": "tributo", "label": "Tributo", "type": "select", "optionsFrom": "tributos", "required": true, "list": true},
+        {"key": "fecha_vencimiento", "label": "Vence", "type": "date", "required": true, "list": true},
+        {"key": "monto", "label": "Monto", "type": "money", "list": true},
+        {"key": "pagado_con_detracciones", "label": "Pagado con fondos de detracción", "type": "bool"},
+        {"key": "fecha_pago", "label": "Fecha de pago", "type": "date", "list": true},
+        {"key": "nro_operacion", "label": "N.º de orden / operación", "type": "text"},
+        {"key": "estado", "label": "Estado", "type": "select", "options": ["Pendiente", "Pagado", "Fraccionado", "Observado"], "default": "Pendiente", "list": true},
+        {"key": "archivo_url", "label": "Constancia", "type": "file"},
+        {"key": "notas", "label": "Notas", "type": "textarea"}
+      ]
+    },
+    "Clientes": {
+      "prefix": "CLI", "label": "Clientes", "singular": "cliente", "title": "razon_social",
+      "fields": [
+        {"key": "id", "label": "ID", "type": "id"},
+        {"key": "razon_social", "label": "Nombre o razón social", "type": "text", "required": true, "list": true},
+        {"key": "tipo", "label": "Tipo", "type": "select", "options": ["Club / asociación", "Empresa", "Persona natural", "Entidad pública"], "list": true},
+        {"key": "ruc_dni", "label": "RUC / DNI", "type": "text", "list": true},
+        {"key": "contacto", "label": "Persona de contacto", "type": "text", "list": true},
+        {"key": "cargo", "label": "Cargo del contacto", "type": "text"},
+        {"key": "telefono", "label": "Celular", "type": "tel", "list": true},
+        {"key": "email", "label": "Correo", "type": "email"},
+        {"key": "direccion", "label": "Dirección", "type": "text"},
+        {"key": "departamento", "label": "Departamento", "type": "select", "optionsFrom": "departamentos"},
+        {"key": "origen", "label": "¿Cómo llegó?", "type": "select", "optionsFrom": "origenes"},
+        {"key": "estado", "label": "Estado", "type": "select", "options": ["Activo", "Inactivo"], "default": "Activo", "list": true},
+        {"key": "notas", "label": "Notas", "type": "textarea"}
+      ]
+    },
+    "Leads": {
+      "prefix": "LEA", "label": "Leads / prospectos", "singular": "lead", "title": "nombre",
+      "fields": [
+        {"key": "id", "label": "ID", "type": "id"},
+        {"key": "nombre", "label": "Nombre", "type": "text", "required": true, "list": true},
+        {"key": "empresa", "label": "Empresa / club", "type": "text", "list": true},
+        {"key": "telefono", "label": "Celular", "type": "tel", "list": true},
+        {"key": "email", "label": "Correo", "type": "email"},
+        {"key": "origen", "label": "¿Cómo llegó?", "type": "select", "optionsFrom": "origenes", "list": true},
+        {"key": "servicio", "label": "Servicio de interés", "type": "select", "optionsFrom": "tipos_servicio", "list": true},
+        {"key": "monto_estimado", "label": "Monto estimado", "type": "money", "list": true},
+        {"key": "etapa", "label": "Etapa", "type": "select", "options": ["Nuevo", "Contactado", "Visita técnica", "Cotización enviada", "Negociación", "Ganado", "Perdido"], "default": "Nuevo", "list": true},
+        {"key": "proximo_contacto", "label": "Próximo contacto", "type": "date", "list": true},
+        {"key": "cliente_id", "label": "Cliente (al ganar)", "type": "ref", "ref": "Clientes"},
+        {"key": "notas", "label": "Notas / historial", "type": "textarea"}
+      ]
+    },
+    "Alertas": {
+      "prefix": "ALE", "label": "Alarmas", "singular": "alarma", "title": "titulo",
+      "fields": [
+        {"key": "id", "label": "ID", "type": "id"},
+        {"key": "titulo", "label": "Título", "type": "text", "required": true, "list": true},
+        {"key": "tipo", "label": "Tipo", "type": "select", "options": ["Cobro de garantía", "Cobro de factura", "Pago de planilla", "Impuesto", "Rendición de caja chica", "Seguimiento de lead", "Personalizada"], "required": true, "list": true},
+        {"key": "fecha", "label": "Fecha", "type": "date", "required": true, "list": true},
+        {"key": "recurrencia", "label": "Se repite", "type": "select", "options": ["No", "Semanal", "Quincenal", "Mensual", "Anual"], "default": "No", "list": true},
+        {"key": "anticipacion_dias", "label": "Avisar con (días de anticipación)", "type": "number", "default": 3},
+        {"key": "obra_id", "label": "Obra relacionada", "type": "ref", "ref": "Obras"},
+        {"key": "monto", "label": "Monto (opcional)", "type": "money"},
+        {"key": "whatsapp", "label": "Enviar también por WhatsApp", "type": "bool", "default": true},
+        {"key": "estado", "label": "Estado", "type": "select", "options": ["Activa", "Completada", "Cancelada"], "default": "Activa", "list": true},
+        {"key": "ultima_notificacion", "label": "Última notificación", "type": "calc"},
+        {"key": "notas", "label": "Notas", "type": "textarea"}
+      ]
+    },
+    "Pendientes": {
+      "prefix": "PEN", "label": "Pendientes por confirmar", "singular": "pendiente", "title": "tema",
+      "fields": [
+        {"key": "id", "label": "ID", "type": "id"},
+        {"key": "tema", "label": "Tema", "type": "text", "required": true, "list": true},
+        {"key": "detalle", "label": "Detalle", "type": "textarea", "list": true},
+        {"key": "responsable", "label": "Quién confirma", "type": "text", "list": true},
+        {"key": "estado", "label": "Estado", "type": "select", "options": ["Pendiente", "Resuelto"], "default": "Pendiente", "list": true},
+        {"key": "respuesta", "label": "Respuesta / decisión", "type": "textarea"}
+      ]
+    },
+    "Usuarios": {
+      "prefix": "USR", "label": "Usuarios", "singular": "usuario", "title": "nombre",
+      "fields": [
+        {"key": "id", "label": "ID", "type": "id"},
+        {"key": "email", "label": "Correo Google", "type": "email", "required": true, "list": true},
+        {"key": "nombre", "label": "Nombre", "type": "text", "required": true, "list": true},
+        {"key": "rol", "label": "Rol", "type": "select", "options": ["gerente", "secretaria", "contador", "residente"], "required": true, "list": true},
+        {"key": "obras_asignadas", "label": "Obras asignadas (solo residente)", "type": "text", "placeholder": "OBR-0001, OBR-0002"},
+        {"key": "whatsapp", "label": "WhatsApp para alarmas", "type": "tel", "placeholder": "+51 9XX XXX XXX"},
+        {"key": "activo", "label": "Activo", "type": "bool", "default": true, "list": true}
+      ]
+    },
+    "Parametros": {
+      "prefix": "PAR", "label": "Parámetros", "singular": "parámetro", "title": "clave", "keyField": "clave",
+      "fields": [
+        {"key": "clave", "label": "Clave", "type": "text", "required": true, "list": true},
+        {"key": "valor", "label": "Valor", "type": "text", "required": true, "list": true},
+        {"key": "descripcion", "label": "Descripción / base legal", "type": "textarea", "list": true}
+      ]
+    },
+    "Listas": {
+      "prefix": "LIS", "label": "Listas desplegables", "singular": "opción", "title": "valor",
+      "fields": [
+        {"key": "id", "label": "ID", "type": "id"},
+        {"key": "lista", "label": "Lista", "type": "select", "options": ["categorias_obra", "categorias_operativas", "medios_pago", "departamentos", "tipos_servicio", "tributos", "origenes"], "required": true, "list": true},
+        {"key": "valor", "label": "Valor", "type": "text", "required": true, "list": true},
+        {"key": "orden", "label": "Orden", "type": "number"}
+      ]
+    },
+    "Auditoria": {
+      "prefix": "AUD", "label": "Auditoría", "singular": "evento", "title": "accion", "readonly": true,
+      "fields": [
+        {"key": "id", "label": "ID", "type": "id"},
+        {"key": "fecha_hora", "label": "Fecha y hora", "type": "text", "list": true},
+        {"key": "usuario", "label": "Usuario", "type": "text", "list": true},
+        {"key": "accion", "label": "Acción", "type": "text", "list": true},
+        {"key": "hoja", "label": "Módulo", "type": "text", "list": true},
+        {"key": "registro_id", "label": "Registro", "type": "text", "list": true},
+        {"key": "cambios", "label": "Cambios", "type": "textarea", "list": true},
+        {"key": "motivo", "label": "Motivo", "type": "text", "list": true}
+      ]
+    }
+  }
+}

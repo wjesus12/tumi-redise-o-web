@@ -857,3 +857,14 @@ body.bloqueado .toast.visible { transform: translate(-50%, 0); }
 .acc-pie .btn-oro { flex: 1; }
 .acc-wsp { width: 46px; align-self: stretch; height: auto; padding: 0 !important; display: grid; place-items: center; color: var(--wsp); border-color: var(--wsp); }
 .acc-wsp svg { width: 20px; height: 20px; }
+
+/* ── Lupa de la ficha ── */
+.lupa { position: absolute; z-index: 6; width: 190px; height: 190px; border-radius: 50%; pointer-events: none; background-color: #fff; background-repeat: no-repeat;
+  border: 2px solid rgba(255, 255, 255, .95); box-shadow: 0 0 0 1px rgba(90, 97, 107, .55), 0 0 0 4px rgba(184, 190, 199, .35), 0 18px 40px -12px rgba(0, 0, 0, .45);
+  opacity: 0; transform: scale(.85); transition: opacity .2s, transform .2s; }
+.lupa.visible { opacity: 1; transform: scale(1); }
+.detalle-media[data-lupa] { cursor: zoom-in; }
+.detalle-media[data-lupa] img { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+@media (max-width: 767px) { .lupa { width: 150px; height: 150px; } }
+/* Aviso tocable en celular ("· Ver carrito ›") */
+.toast[data-accion] { cursor: pointer; }

@@ -20,6 +20,7 @@ export function iniciarWow() {
     const el = e.target.closest?.('[data-wow]');
     if (el !== actual) { if (actual) salir(actual); actual = el; if (el) entrar(el); }
     if (!el) return;
+    if (el.dataset.lupa) return; // con lupa activa la foto no se inclina (el destello sí se mantiene)
     const r = el.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     el.style.setProperty('--ry', `${(x - .5) * MAX * 2}deg`);

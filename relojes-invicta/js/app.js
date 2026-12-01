@@ -9,6 +9,7 @@ import {
 } from './tienda.js';
 import { ACCESORIOS } from './accesorios.js';
 import { iniciarResenas } from './resenas.js';
+import { activarLupa } from './lupa.js';
 import { iniciarProbador, probarReloj, puedeProbar } from './probador.js';
 import { iniciarConcierge, abrirChat } from './concierge.js';
 import { escena } from './escenas.js';
@@ -289,7 +290,7 @@ export function verDetalle(id) {
   const specs = Object.entries(p.specs || {}).map(([k, v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('');
   const consulta = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Hola tío Noctis, estoy interesado en adquirir el Invicta ${p.nombre}`)}`;
   $('#detalle-contenido').innerHTML = `<div class="detalle">
-    <div class="detalle-media" data-wow>${media(p)}<span class="hora-real">${p.imagen ? 'Foto oficial del modelo' : 'Marcando la hora real de Lima'}</span></div>
+    <div class="detalle-media" data-wow>${media(p)}<span class="hora-real">${p.imagen ? (matchMedia('(hover: none)').matches ? 'Mantén presionado para ver el detalle' : 'Pasa el cursor para ver el detalle') : 'Marcando la hora real de Lima'}</span></div>
     <div class="detalle-info">
       <span class="card-linea">${esc(p.linea)} · ${p.categoria === 'formal' ? 'Formal' : 'Deportivo'}</span>
       <h2 class="card-nombre">${esc(p.nombre)}</h2>
@@ -309,6 +310,7 @@ export function verDetalle(id) {
   c.querySelector('[data-agregar]').onclick = () => { cerrar(); agregar(id); };
   const bp = c.querySelector('[data-probar]'); if (bp) bp.onclick = () => { cerrar(); probarReloj(id); };
   abrir($('#modal-detalle'));
+  if (p.imagen) activarLupa(c.querySelector('.detalle-media'));
 }
 
 
@@ -327,9 +329,20 @@ function iniciarCarrito() {
   $('#btn-carrito').addEventListener('click', () => { pintarCarrito(); abrir($('#carrito')); });
   $('#flotante-carrito').addEventListener('click', () => { pintarCarrito(); abrir($('#carrito')); });
   // Al agregar un reloj se abre el carrito lateral mostrando lo que se sumó
+  // En computadora se abre el carrito lateral; en celular NO (taparía la pantalla): aviso tocable + salto del botón flotante
+  const esCelular = () => matchMedia('(max-width: 767px)').matches;
   document.addEventListener('carrito:agregado', () => {
     const f = $('#flotante-carrito'); f.classList.remove('salto'); void f.offsetWidth; f.classList.add('salto');
+    if (esCelular()) {
+      const t = $('#toast'); t.dataset.accion = 'carrito'; t.textContent += ' · Ver carrito ›';
+      clearTimeout(t._acc); t._acc = setTimeout(() => { delete t.dataset.accion; }, 2700);
+      return;
+    }
     setTimeout(() => { pintarCarrito(); abrir($('#carrito')); }, 220);
+  });
+  $('#toast').addEventListener('click', () => {
+    const t = $('#toast');
+    if (t.dataset.accion === 'carrito') { t.classList.remove('visible'); delete t.dataset.accion; pintarCarrito(); abrir($('#carrito')); }
   });
   $('#carrito-items').addEventListener('click', e => {
     const fila = e.target.closest('[data-id]');

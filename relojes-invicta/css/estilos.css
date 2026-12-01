@@ -795,10 +795,28 @@ a.buscador-item { color: inherit; }
 .flotante.carro { background: var(--azul-noche); color: #fff; position: relative; }
 :root[data-theme="dark"] .flotante.carro { background: var(--azul); }
 .flotante.carro .burbuja-flot { position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--rojo); color: #fff; font-size: 11.5px; font-weight: 800; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--bg); }
-.flotante.carro.vacio .burbuja-flot { display: none; }
+.flotante.carro.sin-items .burbuja-flot { display: none; }
 .flotante.carro.salto { animation: salto-carro .5s cubic-bezier(.2, .8, .2, 1); }
 @keyframes salto-carro { 30% { transform: scale(1.18); } 60% { transform: scale(.94); } }
 /* El aviso no debe tapar el botón del carrito: en celular y con el carrito abierto aparece arriba */
 body.bloqueado .toast { bottom: auto; top: 18px; transform: translate(-50%, calc(-100% - 60px)); }
 body.bloqueado .toast.visible { transform: translate(-50%, 0); }
 @media (max-width: 600px) { .toast { bottom: auto; top: 14px; transform: translate(-50%, calc(-100% - 60px)); max-width: calc(100% - 28px); } .toast.visible { transform: translate(-50%, 0); } }
+
+/* ── Portada: halo elegante detrás del reloj (nunca lo tapa) ── */
+.hero-halo { position: absolute; width: 590px; aspect-ratio: 1; border-radius: 50%; pointer-events: none; z-index: 0; }
+.hero-halo-luz { position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .95) 0%, rgba(214, 224, 245, .55) 45%, rgba(77, 134, 255, .10) 72%, transparent 100%);
+  animation: halo-respira 7s ease-in-out infinite; }
+.hero-halo-anillo { position: absolute; inset: 2%; border-radius: 50%; padding: 1.6px;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(160, 170, 185, .25) 60deg, rgba(77, 134, 255, .9) 110deg, #ffffff 128deg, rgba(77, 134, 255, .9) 146deg, rgba(160, 170, 185, .25) 200deg, transparent 260deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter: drop-shadow(0 0 6px rgba(77, 134, 255, .45)); animation: girar 14s linear infinite; }
+:root[data-theme="dark"] .hero-halo-luz { background: radial-gradient(closest-side, rgba(120, 160, 255, .22) 0%, rgba(77, 134, 255, .12) 50%, transparent 100%); }
+:root[data-theme="dark"] .hero-halo-anillo { filter: drop-shadow(0 0 9px rgba(77, 134, 255, .7)); }
+@keyframes halo-respira { 0%, 100% { opacity: .75; transform: scale(.97); } 50% { opacity: 1; transform: scale(1.03); } }
+.hero-reloj { position: relative; z-index: 1; }
+.hero-chip { z-index: 3; }
+.hero-precio, .hero-flecha { z-index: 4; }
+@media (max-width: 900px) { .hero-halo { width: 360px; } .hero-chip { max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-halo-luz, .hero-halo-anillo { animation: none; } }

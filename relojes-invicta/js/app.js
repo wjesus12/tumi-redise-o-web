@@ -317,7 +317,7 @@ function actualizarBurbujas() {
   const n = cantidadCarrito();
   const b = $('#burbuja-carrito');
   b.textContent = n; b.classList.toggle('visible', n > 0);
-  const fc = $('#flotante-carrito'); $('#burbuja-flot').textContent = n; fc.classList.toggle('vacio', n === 0);
+  const fc = $('#flotante-carrito'); $('#burbuja-flot').textContent = n; fc.classList.toggle('sin-items', n === 0);
   fc.setAttribute('aria-label', n ? `Abrir carrito (${n} producto${n === 1 ? '' : 's'})` : 'Abrir carrito');
   const f = $('#burbuja-favs');
   f.textContent = estado.favoritos.length; f.classList.toggle('visible', estado.favoritos.length > 0);

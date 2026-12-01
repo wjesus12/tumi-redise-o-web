@@ -22,7 +22,7 @@ const filtro = { linea: null, cat: 'todos', texto: '', orden: 'destacados', outf
 // ═════════ Inicio ═════════
 async function iniciar() {
   estado.productos = await obtenerProductos();
-  if (modoDemo()) console.info('%cNOCTIS · MODO DEMO (sin Supabase): los pedidos se guardan en este navegador.', 'color:#d4af37');
+  if (modoDemo()) console.info('%cNOCTIS · MODO DEMO (sin Supabase): los pedidos se guardan en este navegador.', 'color:#8c939d');
 
   $('#anio').textContent = new Date().getFullYear();
   const wsp = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hola Noctis, quiero información sobre un reloj Invicta ⌚')}`;
@@ -285,7 +285,7 @@ export function verDetalle(id) {
         <a class="btn btn-wsp" href="${consulta}" target="_blank" rel="noopener"><svg><use href="#i-wsp"/></svg>Consultar por WhatsApp</a>
       </div>
       <div class="nota-envio"><svg><use href="#i-camion"/></svg><span>Sepáralo con <b>${soles(CONFIG.adelanto)}</b> (S/ ${CONFIG.adelantoMultiple} desde 2 relojes). Enviamos todos los días a las ${CONFIG.horaEnvio} a tu agencia Shalom más cercana y te compartimos el tracking. Pagas el saldo al recoger.</span></div>
-      ${p.precioLista ? `<p class="nota-lista">Precio de lista: precio sugerido oficial de Invicta para este modelo (invictawatch.com), convertido a soles.</p>` : ''}
+      ${p.precioLista ? `<p class="nota-lista">Precio de lista: referencia equivalente a la mitad del precio sugerido por Invicta para este modelo (invictawatch.com), convertido a soles.</p>` : ''}
       <div class="resenas" id="resenas"></div>
     </div></div>`;
   const c = $('#detalle-contenido');

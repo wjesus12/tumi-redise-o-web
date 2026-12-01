@@ -32,17 +32,18 @@ export function media(p, o = {}) {
 }
 window.__svgReloj = (id) => { const p = producto(id); return p ? relojSVG(p.visual, { etiqueta: p.linea, mov: p.movimiento, alt: p.nombre }) : ''; };
 
-// % de descuento que ve el cliente: el de campaña (Black Friday) o, fuera de campaña, frente al precio de lista oficial de Invicta.
+// % de descuento que ve el cliente: el de campaña (Black Friday) o, fuera de campaña, frente al precio de lista (50 % del sugerido por Invicta).
 export function descuento(p) {
   const final = precio(p);
   const ref = final < p.precio ? p.precio : (p.precioLista || 0);
-  return ref > final ? Math.round((1 - final / ref) * 100) : 0;
+  const pct = ref > final ? Math.round((1 - final / ref) * 100) : 0;
+  return pct >= 10 ? pct : 0; // ahorros menores al 10 % no se destacan
 }
 
 export function preciosHTML(p) {
   const final = precio(p);
   if (final < p.precio) return `<span class="precio">${soles(final)}</span><span class="precio-antes">${soles(p.precio)}</span><span class="ahorro">Ahorras ${soles(p.precio - final)}</span>`;
-  if (p.precioLista > final) return `<span class="precio">${soles(final)}</span><span class="precio-antes" title="Precio de lista oficial de Invicta">${soles(p.precioLista)}</span><span class="ahorro ahorro-lista">-${descuento(p)}%<span class="solo-pc"> vs. precio de lista</span></span>`;
+  if (p.precioLista > final && descuento(p)) return `<span class="precio">${soles(final)}</span><span class="precio-antes" title="Precio de lista (50 % del precio sugerido por Invicta)">${soles(p.precioLista)}</span><span class="ahorro ahorro-lista">-${descuento(p)}%<span class="solo-pc"> vs. precio de lista</span></span>`;
   return `<span class="precio">${soles(final)}</span>`;
 }
 

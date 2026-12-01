@@ -294,7 +294,7 @@ async function generarImagen() {
     if (capaL?.tipo === 'prenda') ctx.drawImage(imgL, capaL.dx, 0, c.width, c.height);
   }
   ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(0, c.height - 70, c.width, 70);
-  ctx.fillStyle = '#d4af37'; ctx.font = '700 28px Manrope, sans-serif'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#c4cad2'; ctx.font = '700 28px Manrope, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText(`${CONFIG.tienda} · ${p.nombre}`, 24, c.height - 26);
   ctx.textAlign = 'right'; ctx.fillStyle = '#fff';
   ctx.fillText(soles(precio(p)), c.width - 24, c.height - 26);

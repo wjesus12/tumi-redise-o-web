@@ -1,6 +1,6 @@
 // Catálogo vigente: modelos del pedido Invicta Stores (28/11/2026).
 // Precios alineados a la competencia orix.pe (01/12/2026): mismo modelo = mismo precio; si no lo tienen, el de su modelo más parecido.
-// precioLista = precio sugerido oficial de Invicta (invictawatch.com, USD × 3.75), se muestra tachado como referencia.
+// precioLista = 50 % del precio sugerido oficial de Invicta (invictawatch.com, USD × 3.75 × 0.5): referencia más realista para Perú. Se muestra tachado.
 // precioFuente indica la referencia usada. Para cambios usa npm run agregar / quitar o el panel admin.
 export const PRODUCTOS_OFICIALES = [
  {
@@ -48,7 +48,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 50
   },
   "stock": 1,
-  "precioLista": 2229
+  "precioLista": 1119
  },
  {
   "id": "bolt-50601",
@@ -95,7 +95,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 52
   },
   "stock": 1,
-  "precioLista": 3729
+  "precioLista": 1869
  },
  {
   "id": "pro-diver-23426",
@@ -143,7 +143,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 50
   },
   "stock": 1,
-  "precioLista": 2979
+  "precioLista": 1489
  },
  {
   "id": "pro-diver-35129",
@@ -190,7 +190,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 43
   },
   "stock": 1,
-  "precioLista": 2229
+  "precioLista": 1119
  },
  {
   "id": "speedway-46849",
@@ -238,7 +238,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 42
   },
   "stock": 1,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "racing-69710",
@@ -285,7 +285,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 43
   },
   "stock": 1,
-  "precioLista": 1479
+  "precioLista": 739
  },
  {
   "id": "s1-rally-70804",
@@ -332,7 +332,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 43
   },
   "stock": 2,
-  "precioLista": 729
+  "precioLista": 369
  },
  {
   "id": "pro-diver-47165",
@@ -379,7 +379,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 43
   },
   "stock": 2,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "bolt-69797",
@@ -423,7 +423,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 52
   },
   "stock": 1,
-  "precioLista": 2609
+  "precioLista": 1299
  },
  {
   "id": "speedway-50807",
@@ -468,7 +468,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 40
   },
   "stock": 1,
-  "precioLista": 2229
+  "precioLista": 1119
  },
  {
   "id": "racing-70724",
@@ -513,7 +513,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 40
   },
   "stock": 1,
-  "precioLista": 1479
+  "precioLista": 739
  },
  {
   "id": "s1-rally-49980",
@@ -557,7 +557,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 47
   },
   "stock": 2,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "speedway-49361",
@@ -602,7 +602,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 44
   },
   "stock": 1,
-  "precioLista": 2609
+  "precioLista": 1299
  },
  {
   "id": "racing-47548",
@@ -647,7 +647,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 44
   },
   "stock": 1,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "aviator-44614",
@@ -693,7 +693,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 50
   },
   "stock": 1,
-  "precioLista": 2229
+  "precioLista": 1119
  },
  {
   "id": "speedway-70087",
@@ -738,7 +738,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 42
   },
   "stock": 1,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "racing-69707",
@@ -783,7 +783,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 43
   },
   "stock": 1,
-  "precioLista": 1479
+  "precioLista": 739
  },
  {
   "id": "racing-69739",
@@ -828,7 +828,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 44
   },
   "stock": 1,
-  "precioLista": 1479
+  "precioLista": 739
  },
  {
   "id": "racing-69775",
@@ -873,7 +873,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 40
   },
   "stock": 1,
-  "precioLista": 1109
+  "precioLista": 549
  },
  {
   "id": "racing-69738",
@@ -918,7 +918,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 44
   },
   "stock": 1,
-  "precioLista": 1479
+  "precioLista": 739
  },
  {
   "id": "racing-69736",
@@ -963,7 +963,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 44
   },
   "stock": 1,
-  "precioLista": 1479
+  "precioLista": 739
  },
  {
   "id": "racing-69676",
@@ -1008,7 +1008,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 44
   },
   "stock": 1,
-  "precioLista": 1479
+  "precioLista": 739
  },
  {
   "id": "racing-48709",
@@ -1054,7 +1054,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 48
   },
   "stock": 1,
-  "precioLista": 2229
+  "precioLista": 1119
  },
  {
   "id": "pro-diver-47222",
@@ -1099,7 +1099,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 48
   },
   "stock": 1,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "pro-diver-30112",
@@ -1144,7 +1144,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 50
   },
   "stock": 1,
-  "precioLista": 2229
+  "precioLista": 1119
  },
  {
   "id": "s1-rally-70843",
@@ -1189,7 +1189,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 43
   },
   "stock": 1,
-  "precioLista": 1109
+  "precioLista": 549
  },
  {
   "id": "racing-69667",
@@ -1234,7 +1234,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 44
   },
   "stock": 1,
-  "precioLista": 1479
+  "precioLista": 739
  },
  {
   "id": "racing-69658",
@@ -1279,7 +1279,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 44
   },
   "stock": 1,
-  "precioLista": 1479
+  "precioLista": 739
  },
  {
   "id": "s1-rally-70826",
@@ -1324,7 +1324,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 43
   },
   "stock": 1,
-  "precioLista": 729
+  "precioLista": 369
  },
  {
   "id": "s1-rally-70827",
@@ -1369,7 +1369,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 43
   },
   "stock": 1,
-  "precioLista": 729
+  "precioLista": 369
  },
  {
   "id": "s1-rally-70822",
@@ -1414,7 +1414,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 43
   },
   "stock": 1,
-  "precioLista": 729
+  "precioLista": 369
  },
  {
   "id": "speedway-50987",
@@ -1459,7 +1459,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 42
   },
   "stock": 1,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "s1-rally-69982",
@@ -1504,7 +1504,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 43
   },
   "stock": 1,
-  "precioLista": 1479
+  "precioLista": 739
  },
  {
   "id": "pro-diver-10664",
@@ -1549,7 +1549,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 38
   },
   "stock": 1,
-  "precioLista": 1479
+  "precioLista": 739
  },
  {
   "id": "aviator-48856",
@@ -1594,7 +1594,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 45
   },
   "stock": 1,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "aviator-49077",
@@ -1640,7 +1640,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 45
   },
   "stock": 1,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "pro-diver-47168",
@@ -1686,7 +1686,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 43
   },
   "stock": 1,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "speedway-48913",
@@ -1731,7 +1731,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 42
   },
   "stock": 2,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "pro-diver-47171",
@@ -1777,7 +1777,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 43
   },
   "stock": 1,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "specialty-70772",
@@ -1822,7 +1822,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 41
   },
   "stock": 1,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "objet-d-art-69452",
@@ -1867,7 +1867,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 43
   },
   "stock": 1,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "objet-d-art-49500",
@@ -1912,7 +1912,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 43
   },
   "stock": 1,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "specialty-70919",
@@ -1957,7 +1957,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 41
   },
   "stock": 1,
-  "precioLista": 1109
+  "precioLista": 549
  },
  {
   "id": "specialty-70923",
@@ -2002,7 +2002,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 40
   },
   "stock": 1,
-  "precioLista": 1109
+  "precioLista": 549
  },
  {
   "id": "specialty-43934",
@@ -2047,7 +2047,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 40
   },
   "stock": 2,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "specialty-49673",
@@ -2092,7 +2092,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 43
   },
   "stock": 1,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "specialty-47478",
@@ -2137,7 +2137,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 43
   },
   "stock": 1,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "specialty-70895",
@@ -2182,7 +2182,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 46
   },
   "stock": 1,
-  "precioLista": 729
+  "precioLista": 369
  },
  {
   "id": "angel-50111",
@@ -2227,7 +2227,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 38
   },
   "stock": 1,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "angel-50109",
@@ -2272,7 +2272,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 38
   },
   "stock": 1,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "specialty-69722",
@@ -2317,7 +2317,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 40
   },
   "stock": 1,
-  "precioLista": 1479
+  "precioLista": 739
  },
  {
   "id": "specialty-70053",
@@ -2362,7 +2362,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 40
   },
   "stock": 1,
-  "precioLista": 1479
+  "precioLista": 739
  },
  {
   "id": "specialty-70890",
@@ -2407,7 +2407,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 46
   },
   "stock": 1,
-  "precioLista": 729
+  "precioLista": 369
  },
  {
   "id": "specialty-69013",
@@ -2452,7 +2452,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 40
   },
   "stock": 1,
-  "precioLista": 1479
+  "precioLista": 739
  },
  {
   "id": "specialty-69004",
@@ -2497,7 +2497,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 40
   },
   "stock": 1,
-  "precioLista": 1479
+  "precioLista": 739
  },
  {
   "id": "specialty-69864",
@@ -2542,7 +2542,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 40
   },
   "stock": 1,
-  "precioLista": 1479
+  "precioLista": 739
  },
  {
   "id": "specialty-12847",
@@ -2587,7 +2587,7 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 45
   },
   "stock": 1,
-  "precioLista": 1859
+  "precioLista": 929
  },
  {
   "id": "specialty-69016",
@@ -2632,6 +2632,6 @@ export const PRODUCTOS_OFICIALES = [
    "tam": 40
   },
   "stock": 1,
-  "precioLista": 1479
+  "precioLista": 739
  }
 ];

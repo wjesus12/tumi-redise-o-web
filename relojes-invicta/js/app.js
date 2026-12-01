@@ -306,7 +306,7 @@ export function verDetalle(id) {
       <div class="nota-envio"><svg><use href="#i-camion"/></svg><span>Sepáralo con <b>${soles(CONFIG.adelanto)}</b> (S/ ${CONFIG.adelantoMultiple} desde 2 relojes). Enviamos todos los días a tu agencia Shalom más cercana. Pagas el saldo al recoger.</span></div>
     </div></div>`;
   const c = $('#detalle-contenido');
-  c.querySelector('[data-agregar]').onclick = () => { agregar(id); cerrar(); setTimeout(() => abrir($('#carrito')), 250); };
+  c.querySelector('[data-agregar]').onclick = () => { cerrar(); agregar(id); };
   const bp = c.querySelector('[data-probar]'); if (bp) bp.onclick = () => { cerrar(); probarReloj(id); };
   abrir($('#modal-detalle'));
 }
@@ -317,12 +317,20 @@ function actualizarBurbujas() {
   const n = cantidadCarrito();
   const b = $('#burbuja-carrito');
   b.textContent = n; b.classList.toggle('visible', n > 0);
+  const fc = $('#flotante-carrito'); $('#burbuja-flot').textContent = n; fc.classList.toggle('vacio', n === 0);
+  fc.setAttribute('aria-label', n ? `Abrir carrito (${n} producto${n === 1 ? '' : 's'})` : 'Abrir carrito');
   const f = $('#burbuja-favs');
   f.textContent = estado.favoritos.length; f.classList.toggle('visible', estado.favoritos.length > 0);
 }
 
 function iniciarCarrito() {
   $('#btn-carrito').addEventListener('click', () => { pintarCarrito(); abrir($('#carrito')); });
+  $('#flotante-carrito').addEventListener('click', () => { pintarCarrito(); abrir($('#carrito')); });
+  // Al agregar un reloj se abre el carrito lateral mostrando lo que se sumó
+  document.addEventListener('carrito:agregado', () => {
+    const f = $('#flotante-carrito'); f.classList.remove('salto'); void f.offsetWidth; f.classList.add('salto');
+    setTimeout(() => { pintarCarrito(); abrir($('#carrito')); }, 220);
+  });
   $('#carrito-items').addEventListener('click', e => {
     const fila = e.target.closest('[data-id]');
     if (!fila) return;

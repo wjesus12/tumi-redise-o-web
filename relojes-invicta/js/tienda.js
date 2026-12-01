@@ -54,6 +54,7 @@ export function agregar(id, cantidad = 1) {
   avisar();
   const p = producto(id);
   toast(`✓ ${p?.nombre || 'Reloj'} agregado al carrito`);
+  document.dispatchEvent(new CustomEvent('carrito:agregado', { detail: { id } }));
 }
 export function cambiarCantidad(id, delta) {
   const l = estado.carrito.find(x => x.id === id);

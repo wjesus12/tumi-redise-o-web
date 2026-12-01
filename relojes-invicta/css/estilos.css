@@ -125,11 +125,16 @@ section { padding: 110px 0; position: relative; }
 :root[data-theme="dark"] .logo-marca { fill: url(#plata-logo-osc); }
 .logo-texto { font-family: var(--f-logo); font-size: 21px; font-weight: 400; letter-spacing: .16em; line-height: 1; }
 .logo-texto small { display: block; font-family: var(--f-sans); font-size: 8px; font-weight: 600; letter-spacing: .5em; color: var(--oro); margin-top: 7px; }
-.nav { display: flex; gap: 34px; font-size: 11.5px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; }
-.nav a { color: var(--texto2); position: relative; padding: 6px 0; transition: color .3s; }
-.nav a::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background: var(--azul); transform: scaleX(0); transform-origin: right; transition: transform .4s; }
-.nav a:hover { color: var(--texto); }
-.nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+/* Menú: centrado, una línea por opción y destello de lujo al pasar el cursor */
+.nav { flex: 1; display: flex; justify-content: center; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.nav a { position: relative; display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 12px; white-space: nowrap; color: var(--texto2); overflow: hidden; border-radius: var(--radio); transition: color .35s, background .35s, letter-spacing .35s; }
+.nav a::before { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .0) 20%, rgba(190, 205, 255, .55) 50%, rgba(255, 255, 255, 0) 80%, transparent); transform: skewX(-20deg); opacity: 0; pointer-events: none; }
+.nav a::after { content: ''; position: absolute; left: 50%; right: 50%; bottom: 6px; height: 1.5px; background: linear-gradient(90deg, transparent, var(--azul), transparent); transition: left .45s cubic-bezier(.2, .8, .2, 1), right .45s cubic-bezier(.2, .8, .2, 1); }
+.nav a:hover { color: var(--texto); background: var(--azul-suave); text-shadow: 0 0 14px rgba(77, 134, 255, .35); }
+.nav a:hover::before { animation: destello-nav .9s ease forwards; }
+.nav a:hover::after { left: 12px; right: 12px; }
+@keyframes destello-nav { 0% { left: -60%; opacity: 0; } 15% { opacity: 1; } 100% { left: 130%; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .nav a:hover::before { animation: none; } }
 .nav a.bf { color: var(--rojo); }
 .acciones-header { display: flex; align-items: center; gap: 2px; }
 .icono-btn { position: relative; width: 44px; height: 44px; display: grid; place-items: center; transition: color .3s; }
@@ -524,7 +529,8 @@ footer a:hover { color: var(--oro); }
 /* ═══════════ Responsive ═══════════ */
 @media (max-width: 1100px) {
   .grid-productos { grid-template-columns: repeat(3, 1fr); }
-  .nav { gap: 20px; }
+  .nav { gap: 0; letter-spacing: .1em; }
+  .nav a { padding: 0 9px; }
 }
 @media (max-width: 900px) {
   section { padding: 80px 0; }
@@ -776,3 +782,23 @@ a.buscador-item { color: inherit; }
 .resena-elegir button { font-size: 26px; line-height: 1; color: var(--linea-fuerte); }
 .resena-elegir button.on { color: var(--azul); }
 @media (max-width: 600px) { .resena-campos { grid-template-columns: 1fr; } .resenas-sec { padding: 60px 0; } }
+
+/* Menú compacto (hamburguesa) cuando no entra en una línea */
+@media (max-width: 1180px) {
+  .nav { display: none; }
+  .menu-movil { display: grid; }
+  .nav.abierto { display: flex; flex-direction: column; align-items: stretch; position: absolute; top: 78px; left: 0; right: 0; background: var(--bg); padding: 16px; gap: 2px; border-bottom: 1px solid var(--linea); box-shadow: var(--sombra); }
+  .nav.abierto a { justify-content: flex-start; height: 46px; padding: 0 12px; }
+}
+
+/* Botón flotante del carrito */
+.flotante.carro { background: var(--azul-noche); color: #fff; position: relative; }
+:root[data-theme="dark"] .flotante.carro { background: var(--azul); }
+.flotante.carro .burbuja-flot { position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--rojo); color: #fff; font-size: 11.5px; font-weight: 800; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--bg); }
+.flotante.carro.vacio .burbuja-flot { display: none; }
+.flotante.carro.salto { animation: salto-carro .5s cubic-bezier(.2, .8, .2, 1); }
+@keyframes salto-carro { 30% { transform: scale(1.18); } 60% { transform: scale(.94); } }
+/* El aviso no debe tapar el botón del carrito: en celular y con el carrito abierto aparece arriba */
+body.bloqueado .toast { bottom: auto; top: 18px; transform: translate(-50%, calc(-100% - 60px)); }
+body.bloqueado .toast.visible { transform: translate(-50%, 0); }
+@media (max-width: 600px) { .toast { bottom: auto; top: 14px; transform: translate(-50%, calc(-100% - 60px)); max-width: calc(100% - 28px); } .toast.visible { transform: translate(-50%, 0); } }

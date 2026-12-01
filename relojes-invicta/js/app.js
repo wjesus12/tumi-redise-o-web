@@ -303,7 +303,7 @@ export function verDetalle(id) {
         ${puedeProbar(p.id) ? '<button class="btn btn-borde" data-probar><svg><use href="#i-espejo"/></svg>Probármelo</button>' : ''}
         <a class="btn btn-wsp" href="${consulta}" target="_blank" rel="noopener"><svg><use href="#i-wsp"/></svg>Consultar por WhatsApp</a>
       </div>
-      <div class="nota-envio"><svg><use href="#i-camion"/></svg><span>Sepáralo con <b>${soles(CONFIG.adelanto)}</b> (S/ ${CONFIG.adelantoMultiple} desde 2 relojes). Enviamos todos los días a tu agencia Shalom más cercana. Pagas el saldo al recoger.</span></div>
+      <div class="nota-envio"><svg><use href="#i-camion"/></svg><span>Sepáralo con <b>${soles(CONFIG.adelantos.lima.uno)}</b> en Lima Metropolitana o <b>${soles(CONFIG.adelantos.provincia.uno)}</b> en provincia (S/ ${CONFIG.adelantos.lima.varios} o S/ ${CONFIG.adelantos.provincia.varios} desde 2 relojes). Enviamos todos los días a tu agencia Shalom más cercana. Pagas el saldo al recoger.</span></div>
     </div></div>`;
   const c = $('#detalle-contenido');
   c.querySelector('[data-agregar]').onclick = () => { cerrar(); agregar(id); };
@@ -388,25 +388,30 @@ function pintarTotales() {
     ${t.descuentoCupon ? `<div class="cup"><span>Cupón ${esc(estado.cupon.codigo)} (${estado.cupon.porcentaje}%)</span><span>-${soles(t.descuentoCupon)}</span></div>` : ''}
     <div><span>Envío a agencia</span><span>Lo pagas al recoger</span></div>
     <div class="total"><span>Total</span><span>${soles(t.total)}</span></div>
-    <div class="adelanto"><b>Hoy solo separas con ${soles(t.adelanto)}</b>${t.unidades >= 2 ? ' (2 relojes o más)' : ''}<br>Saldo al recoger en Shalom: ${soles(t.saldo)}</div>
+    <div class="adelanto"><b>Hoy solo separas con ${soles(t.adelanto)}</b> en Lima Metropolitana o <b>${soles(calcularTotales(lineasCarrito(), estado.cupon, 'provincia').adelanto)}</b> en provincia${t.unidades >= 2 ? ' (2 relojes o más)' : ''}.<br>El saldo lo pagas al recoger en Shalom.</div>
     ${falta ? `<div style="font-size:12px;color:var(--gris)">💡 Te faltan ${soles(falta.minimo - t.subtotal)} para usar <b style="color:var(--oro)">${falta.codigo}</b> (${falta.porcentaje}% extra).</div>` : ''}`;
 }
 
 function abrirCheckout() {
   const ls = lineasCarrito();
   if (!ls.length) return;
-  const t = calcularTotales(ls, estado.cupon);
   const guardado = local.leer('at_cliente', {});
+  const zona0 = guardado.zona || 'lima';
+  const t = calcularTotales(ls, estado.cupon, zona0);
   const muneca = estado.muneca.modo === 'personalizado' ? `${estado.muneca.cm} cm` : '';
   $('#checkout-contenido').innerHTML = `<div class="checkout">
     <span class="eyebrow">Último paso</span>
     <h2 class="titulo">Separa tu reloj</h2>
-    <p style="color:var(--gris)">Registramos tu pedido y te llevamos a WhatsApp para separarlo con ${soles(t.adelanto)}.</p>
+    <p style="color:var(--gris)">Registramos tu pedido y te llevamos a WhatsApp para separarlo con <b id="ck-adelanto-txt">${soles(t.adelanto)}</b>.</p>
     <div class="checkout-grid">
       <form id="form-pedido" class="form-grid" novalidate>
         <div class="campo full"><label for="f-nombre">Nombre y apellido *</label><input id="f-nombre" name="nombre" required minlength="3" placeholder="Ej. Carlos Mendoza" value="${esc(guardado.nombre || '')}" autocomplete="name"></div>
         <div class="campo"><label for="f-tel">Celular (WhatsApp) *</label><input id="f-tel" name="telefono" required inputmode="tel" pattern="[0-9 +]{9,15}" placeholder="987 654 321" value="${esc(guardado.telefono || '')}" autocomplete="tel"></div>
         <div class="campo"><label for="f-dni">DNI (para recoger) *</label><input id="f-dni" name="dni" required inputmode="numeric" pattern="[0-9]{8}" maxlength="8" placeholder="8 dígitos" value="${esc(guardado.dni || '')}"></div>
+        <div class="campo full"><label>¿Dónde recoges tu pedido? *</label><div class="zona-opciones">
+          <label class="zona-op"><input type="radio" name="zona" value="lima" ${zona0 === 'lima' ? 'checked' : ''} required><span><b>Lima Metropolitana</b><small>Separas con S/ ${CONFIG.adelantos.lima.uno} · S/ ${CONFIG.adelantos.lima.varios} desde 2 relojes</small></span></label>
+          <label class="zona-op"><input type="radio" name="zona" value="provincia" ${zona0 === 'provincia' ? 'checked' : ''}><span><b>Provincia</b><small>Separas con S/ ${CONFIG.adelantos.provincia.uno} · S/ ${CONFIG.adelantos.provincia.varios} desde 2 relojes</small></span></label>
+        </div></div>
         <div class="campo"><label for="f-dep">Departamento *</label><select id="f-dep" name="departamento" required>${DEPARTAMENTOS.map(d => `<option ${d === (guardado.departamento || 'Lima') ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
         <div class="campo"><label for="f-prov">Provincia / ciudad *</label><input id="f-prov" name="provincia" required placeholder="Ej. Arequipa" value="${esc(guardado.provincia || '')}"></div>
         <div class="campo"><label for="f-dist">Distrito *</label><input id="f-dist" name="distrito" required placeholder="Ej. Cayma" value="${esc(guardado.distrito || '')}"></div>
@@ -428,12 +433,23 @@ function abrirCheckout() {
           ${t.descuentoBF ? `<div class="bf"><span>Ahorro Black Friday</span><span>-${soles(t.descuentoBF)}</span></div>` : ''}
           ${t.descuentoCupon ? `<div class="cup"><span>Cupón ${esc(estado.cupon.codigo)}</span><span>-${soles(t.descuentoCupon)}</span></div>` : ''}
           <div class="total"><span>Total</span><span>${soles(t.total)}</span></div>
-          <div class="adelanto"><b>Separas hoy: ${soles(t.adelanto)}</b><br>Pagas al recoger: ${soles(t.saldo)}</div>
+          <div class="adelanto" id="ck-adelanto"><b>Separas hoy: ${soles(t.adelanto)}</b><br>Pagas al recoger: ${soles(t.saldo)}</div>
         </div>
         <p class="ayuda">📦 Enviamos todos los días a las ${CONFIG.horaEnvio} a tu agencia Shalom más cercana. El tiempo de llegada depende de Shalom y te compartimos el tracking para que lo recojas con tu DNI. El costo del envío se paga al recoger.</p>
       </aside>
     </div></div>`;
   $('#form-pedido').addEventListener('submit', enviarPedido);
+  // El adelanto cambia según dónde recoge: Lima Metropolitana o provincia
+  const actualizarZona = () => {
+    const z = $('#form-pedido').querySelector('input[name="zona"]:checked')?.value || 'lima';
+    const tz = calcularTotales(lineasCarrito(), estado.cupon, z);
+    $('#ck-adelanto').innerHTML = `<b>Separas hoy: ${soles(tz.adelanto)}</b><br>Pagas al recoger: ${soles(tz.saldo)}`;
+    $('#ck-adelanto-txt').textContent = soles(tz.adelanto);
+  };
+  $('#form-pedido').addEventListener('change', e => {
+    if (e.target.name === 'zona') actualizarZona();
+    if (e.target.name === 'departamento' && e.target.value !== 'Lima' && e.target.value !== 'Callao') { const pr = $('#form-pedido').querySelector('input[name="zona"][value="provincia"]'); pr.checked = true; actualizarZona(); }
+  });
   abrir($('#modal-checkout'));
 }
 
@@ -450,14 +466,14 @@ async function enviarPedido(e) {
   const d = Object.fromEntries(new FormData(f));
   const telefono = d.telefono.replace(/\D/g, '').replace(/^51(?=9\d{8}$)/, '');
   const cliente = { nombre: d.nombre.trim(), telefono, dni: d.dni, email: d.email || null, departamento: d.departamento, provincia: d.provincia, distrito: d.distrito, acepta_marketing: !!d.marketing };
-  local.guardar('at_cliente', { ...cliente, agencia: d.agencia, sede: d.sede, marketing: !!d.marketing });
+  local.guardar('at_cliente', { ...cliente, agencia: d.agencia, sede: d.sede, marketing: !!d.marketing, zona: d.zona });
   const btn = $('#btn-enviar');
   btn.disabled = true; btn.textContent = 'Registrando pedido…';
   const lineas = lineasCarrito();
   try {
     const pedido = await crearPedido({
       cliente, lineas, cupon: estado.cupon,
-      entrega: { agencia: d.agencia, sede: d.sede, departamento: d.departamento, provincia: d.provincia, distrito: d.distrito, muneca: d.muneca },
+      entrega: { zona: d.zona === 'provincia' ? 'provincia' : 'lima', agencia: d.agencia, sede: d.sede, departamento: d.departamento, provincia: d.provincia, distrito: d.distrito, muneca: d.muneca },
       notas: d.notas,
     });
     const url = mensajeWhatsApp(pedido, lineas);

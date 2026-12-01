@@ -40,7 +40,7 @@ export async function obtenerProductos() {
 }
 
 // ── Totales (misma lógica que la función SQL crear_pedido) ──
-export function calcularTotales(lineas, cupon) {
+export function calcularTotales(lineas, cupon, zona = 'lima') {
   const bf = estadoBlackFriday().activo;
   let regular = 0, subtotal = 0, unidades = 0;
   lineas.forEach(({ producto, cantidad }) => {
@@ -52,10 +52,11 @@ export function calcularTotales(lineas, cupon) {
   let descuentoCupon = 0;
   if (cupon && subtotal >= (cupon.minimo || 0)) descuentoCupon = Math.round(subtotal * cupon.porcentaje / 100);
   const total = Math.max(0, subtotal - descuentoCupon);
-  // S/ 20 por 1 reloj · S/ 40 desde 2 relojes
-  const base = unidades >= 2 ? CONFIG.adelantoMultiple : CONFIG.adelanto;
+  // Lima Metropolitana: S/ 20 (1 reloj) · S/ 40 (2 o más) — Provincia: S/ 25 · S/ 50
+  const tabla = CONFIG.adelantos[zona === 'provincia' ? 'provincia' : 'lima'];
+  const base = unidades >= 2 ? tabla.varios : tabla.uno;
   const adelanto = total > 0 ? Math.min(base, total) : 0;
-  return { regular, descuentoBF, subtotal, descuentoCupon, total, adelanto, saldo: total - adelanto, bf, unidades };
+  return { regular, descuentoBF, subtotal, descuentoCupon, total, adelanto, saldo: total - adelanto, bf, unidades, zona };
 }
 
 // ── Cupones ──
@@ -95,7 +96,7 @@ export async function crearPedido(p) {
     return data; // { codigo, total, adelanto, saldo, ... }
   }
   // MODO DEMO
-  const t = calcularTotales(p.lineas, p.cupon);
+  const t = calcularTotales(p.lineas, p.cupon, p.entrega?.zona);
   const ahora = new Date().toISOString();
   const clientes = local.leer('at_clientes', []);
   let cli = clientes.find(c => c.telefono === p.cliente.telefono);
@@ -126,7 +127,7 @@ export function mensajeWhatsApp(pedido, lineas) {
   if (pedido.descuento_bf > 0) L.push(`Black Friday: -${CONFIG.moneda} ${pedido.descuento_bf}`);
   if (pedido.cupon) L.push(`Cupón ${pedido.cupon}: -${CONFIG.moneda} ${pedido.descuento_cupon}`);
   L.push(`*Total: ${CONFIG.moneda} ${pedido.total}*`);
-  L.push(`Separo con: ${CONFIG.moneda} ${pedido.adelanto} · Saldo al recoger: ${CONFIG.moneda} ${pedido.saldo}`);
+  L.push(`Separo con: ${CONFIG.moneda} ${pedido.adelanto} (${pedido.entrega?.zona === 'provincia' ? 'provincia' : 'Lima Metropolitana'}) · Saldo al recoger: ${CONFIG.moneda} ${pedido.saldo}`);
   L.push('');
   const e = pedido.entrega || {};
   L.push(`📦 Shalom: ${e.sede || 'sede por confirmar'}`);

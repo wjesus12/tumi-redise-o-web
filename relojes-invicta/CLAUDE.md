@@ -11,13 +11,13 @@ Respeta siempre estas reglas al modificar la tienda (`relojes-invicta/`):
 - Tarjeta del catálogo: sobre la foto solo el **% de ahorro** y, si corresponde, la disponibilidad. Nada de "Más vendido" ni "Formal".
 - Ficha del reloj: sin etiquetas negras (ni %, ni "Más vendido"); solo la disponibilidad si corresponde. Sin lista de ✔, sin opiniones y sin nota del precio de lista.
 - Precio de lista tachado: más grande, en gris, con **raya diagonal roja**. Debajo, el ahorro **en soles** ("Ahorras S/ X") en negrita y **azul noche** (no en porcentaje).
-- Envío en la ficha: "Sepáralo con S/ 20 (S/ 40 desde 2 relojes). Enviamos todos los días a tu agencia Shalom más cercana. Pagas el saldo al recoger."
+- Envío en la ficha: "Sepáralo con S/ 20 en Lima Metropolitana o S/ 25 en provincia (S/ 40 o S/ 50 desde 2 relojes). Enviamos todos los días a tu agencia Shalom más cercana. Pagas el saldo al recoger."
 - Resistencia al agua en la ficha: íconos con trazo más grueso y textos en negrita.
 - Catálogo paginado: **20 relojes por página**, controles debajo de la grilla.
 
 ## Ventas y envíos
 - WhatsApp 51942356571. Mensaje de consulta: "Hola tío Noctis, estoy interesado en adquirir el Invicta [MODELO]".
-- Separar con S/ 20 (1 reloj) o S/ 40 (2 o más). Entrega solo por agencia Shalom; envíos diarios a las 7:00 p. m.; se comparte el tracking.
+- Adelanto para separar (Yape, depósito o transferencia): **Lima Metropolitana S/ 20** (1 reloj) / **S/ 40** (2 o más); **provincia S/ 25** / **S/ 50** (2 o más). En el formulario el cliente elige dónde recoge (`CONFIG.adelantos`). Entrega solo por agencia Shalom; envíos diarios a las 7:00 p. m.; se comparte el tracking.
 - Precio: alineado a la competencia directa **orix.pe** (catálogo en orix.pe/products.json). Mismo modelo = mismo precio; si no lo tienen, el precio de su modelo más parecido (misma línea, tamaño y tipo de movimiento). Hoy sus Invicta van de S/ 159 a S/ 459 (mediana S/ 319). `precioFuente` guarda la referencia usada.
 
 ## Precio de lista y reseñas

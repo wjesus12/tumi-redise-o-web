@@ -14,7 +14,9 @@ create table if not exists ajustes (
 insert into ajustes (clave, valor) values
   ('black_friday', '{"inicio":"2026-11-26T00:00:00-05:00","fin":"2026-11-30T23:59:59-05:00"}'),
   ('adelanto', '20'),
-  ('adelanto_multiple', '40')
+  ('adelanto_multiple', '40'),
+  ('adelanto_provincia', '25'),
+  ('adelanto_multiple_provincia', '50')
 on conflict (clave) do nothing;
 
 -- ── Productos ──
@@ -184,6 +186,7 @@ declare
   v_total numeric;
   v_adelanto numeric := coalesce((select (valor #>> '{}')::numeric from ajustes where clave = 'adelanto'), 20);
   v_adelanto_multiple numeric := coalesce((select (valor #>> '{}')::numeric from ajustes where clave = 'adelanto_multiple'), 40);
+  v_provincia boolean := coalesce(p_entrega->>'zona', 'lima') = 'provincia';
   v_unidades int := 0;
   v_items jsonb := '[]'::jsonb;
   v_cupon cupones;
@@ -224,6 +227,11 @@ begin
 
   v_total := greatest(0, v_subtotal - v_desc_cupon);
   -- S/ 20 por 1 reloj · S/ 40 desde 2 relojes
+  -- Lima Metropolitana: 20 / 40 · Provincia: 25 / 50
+  if v_provincia then
+    v_adelanto := coalesce((select (valor #>> '{}')::numeric from ajustes where clave = 'adelanto_provincia'), 25);
+    v_adelanto_multiple := coalesce((select (valor #>> '{}')::numeric from ajustes where clave = 'adelanto_multiple_provincia'), 50);
+  end if;
   if v_unidades >= 2 then v_adelanto := v_adelanto_multiple; end if;
   v_adelanto := least(v_adelanto, v_total);
 

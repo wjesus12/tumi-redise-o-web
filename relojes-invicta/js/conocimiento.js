@@ -25,7 +25,7 @@ export const FAQ = [
     tema: 'pagos',
     claves: ['pago', 'pagar', 'yape', 'plin', 'tarjeta', 'transferencia', 'contraentrega', 'efectivo', 'cuotas'],
     pregunta: '¿Qué métodos de pago aceptan?',
-    respuesta: 'Separas tu pedido con un adelanto por Yape, Plin o transferencia: S/ 20 si es 1 reloj y S/ 40 si son 2 relojes o más. El resto lo pagas al recogerlo en tu agencia Shalom. Al enviar tu pedido por WhatsApp te pasamos los datos para el adelanto.',
+    respuesta: 'Separas tu pedido con un adelanto por Yape, depósito o transferencia: en Lima Metropolitana S/ 20 por 1 reloj y S/ 40 por 2 relojes o más; en provincia S/ 25 por 1 reloj y S/ 50 por 2 relojes o más. El resto lo pagas al recogerlo en tu agencia Shalom. Al enviar tu pedido por WhatsApp te pasamos los datos para el adelanto.',
   },
   {
     tema: 'cambios',
@@ -66,15 +66,15 @@ export const FAQ = [
   },
   {
     tema: 'adelanto',
-    claves: ['separar', 'adelanto', '20 soles', '40 soles', 's/ 20', 's/ 40', 'reservar', 'apartar', 'resto', 'saldo', 'dos relojes', '2 relojes'],
+    claves: ['separar', 'adelanto', '20 soles', '25 soles', '40 soles', '50 soles', 's/ 20', 's/ 25', 's/ 40', 's/ 50', 'provincia', 'reservar', 'apartar', 'resto', 'saldo', 'dos relojes', '2 relojes'],
     pregunta: '¿Cómo funciona separar mi reloj?',
-    respuesta: 'Separas con S/ 20 si llevas 1 reloj y con S/ 40 si llevas 2 relojes o más (por Yape o Plin). Enviamos todos los días a las 7:00 p. m. a tu agencia Shalom más cercana y te compartimos el tracking. El saldo lo pagas al recoger y el adelanto se descuenta del total.',
+    respuesta: 'En Lima Metropolitana separas con S/ 20 si llevas 1 reloj y con S/ 40 si llevas 2 o más; en provincia, con S/ 25 y S/ 50 (por Yape, depósito o transferencia). Enviamos todos los días a las 7:00 p. m. a tu agencia Shalom más cercana y te compartimos el tracking. El saldo lo pagas al recoger y el adelanto se descuenta del total.',
   },
   {
     tema: 'pedido',
     claves: ['pedido', 'comprar', 'como compro', 'cómo compro', 'whatsapp', 'carrito', 'reservar'],
     pregunta: '¿Cómo hago mi pedido?',
-    respuesta: 'Agrega tu reloj al carrito, aplica tu cupón, completa tus datos e indica tu agencia Shalom más cercana. Pulsa "Separar por WhatsApp": tu pedido queda registrado con un código, separas con S/ 20 (S/ 40 desde 2 relojes) y pagas el resto al recoger.',
+    respuesta: 'Agrega tu reloj al carrito, aplica tu cupón, completa tus datos e indica tu agencia Shalom más cercana. Pulsa "Separar por WhatsApp": tu pedido queda registrado con un código, separas con S/ 20 en Lima Metropolitana o S/ 25 en provincia (S/ 40 o S/ 50 desde 2 relojes) y pagas el resto al recoger.',
   },
   {
     tema: 'accesorios',

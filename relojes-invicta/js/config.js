@@ -19,8 +19,13 @@ export const CONFIG = {
   conciergeEndpoint: '/api/concierge',
 
   // Modalidad de compra: separas y pagas el resto al recoger en tu agencia Shalom
-  adelanto: 20,          // 1 reloj
-  adelantoMultiple: 40,  // 2 relojes o más
+  // Adelanto para separar (Yape, depósito o transferencia), según dónde recoge el cliente
+  adelantos: {
+    lima: { uno: 20, varios: 40 },       // Lima Metropolitana: 1 reloj · 2 relojes o más
+    provincia: { uno: 25, varios: 50 },  // Provincia: 1 reloj · 2 relojes o más
+  },
+  adelanto: 20,          // "desde" (Lima, 1 reloj) para textos generales
+  adelantoMultiple: 40,  // "desde" (Lima, 2 o más) para textos generales
   agencias: ['Shalom'],  // entrega exclusiva por Shalom
   horaEnvio: '7:00 p. m.',
   plazoEntrega: 'envío diario a las 7:00 p. m. por Shalom',

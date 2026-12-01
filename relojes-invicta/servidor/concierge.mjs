@@ -37,7 +37,7 @@ function sistema() {
 
 DATOS DE LA TIENDA
 - Tienda: ${CONFIG.tienda}. Público: hombres de 18 a 50 años.
-- Compra: se separa con S/ ${CONFIG.adelanto} si es 1 reloj y con S/ ${CONFIG.adelantoMultiple} si son 2 relojes o más; el saldo se paga al recoger.
+- Compra: se separa por Yape, depósito o transferencia. Lima Metropolitana: S/ ${CONFIG.adelantos.lima.uno} (1 reloj) o S/ ${CONFIG.adelantos.lima.varios} (2 o más). Provincia: S/ ${CONFIG.adelantos.provincia.uno} (1 reloj) o S/ ${CONFIG.adelantos.provincia.varios} (2 o más). El saldo se paga al recoger.
 - Entrega: exclusivamente en la agencia Shalom más cercana al cliente. Envíos todos los días a las ${CONFIG.horaEnvio}; después el tiempo depende de Shalom. Se comparte el tracking para que lo recoja con su DNI.
 - Black Friday: ${bf.activo ? `ACTIVO hasta el 30 de noviembre, 23:59 (hora de Lima). Los precios del catálogo ya incluyen el descuento.` : 'no activo en este momento.'}
 - Cupones (acumulables con Black Friday, uno por pedido): ${cupones}.

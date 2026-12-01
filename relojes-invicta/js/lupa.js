@@ -1,6 +1,6 @@
 // Lupa circular para ver de cerca la foto del reloj en su ficha.
 // Computadora: aparece al pasar el cursor y lo sigue. Celular: mantener presionado la foto, arrastrar y soltar.
-const AUMENTO = 2.4; // las fotos miden 800 × 1000 px: hasta ~2,5× se ven nítidas
+const AUMENTO = 1.8; // aumento de la lupa (decisión del dueño: 1,8×)
 
 export function activarLupa(cont) {
   const img = cont?.querySelector('img');

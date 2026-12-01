@@ -8,9 +8,9 @@ Tienda web para hombres de 18 a 50 años. Incluye catálogo de 58 modelos (unos 
 |---|---|
 | **Portada** | Reloj animado que marca la hora real, contador de Black Friday y beneficios. |
 | **Estilo de vida** | Estatus, Aventura, Diversión y Madurez: cada tarjeta filtra el catálogo por outfit. |
-| **Disponibilidad** | Nunca se muestra la cantidad de unidades: "Unidad única" si hay 1 unidad y el precio supera S/ 500; "Pocas unidades" en cualquier otro caso (`etiquetaStock` en `js/tienda.js`, campo `stock`). Ver `CLAUDE.md`. |
+| **Disponibilidad** | Nunca se muestra la cantidad de unidades. ~60 % de los relojes lleva etiqueta: "Pocas unidades" (menos de S/ 300) u "Oportunidad única" (más de S/ 320) (`etiquetaStock` en `js/tienda.js`). Ver `CLAUDE.md`. |
 | **Precio de lista** | Cada reloj muestra tachado su precio de lista (`precioLista` = 50 % del sugerido oficial por Invicta) y el % de ahorro. Fuera de campaña no se usa rojo. |
-| **Reseñas** | Los clientes dejan su opinión en la ficha; queda pendiente hasta aprobarla en el panel admin (pestaña Reseñas). Ejecuta `supabase/03-resenas.sql` una vez. |
+| **Reseñas** | Sección "Reseñas" al final de la página (enlace en el menú). Queda pendiente hasta aprobarla en el panel admin (pestaña Reseñas). Ejecuta `supabase/03-resenas.sql` una vez. |
 | **Lista VIP** | Botón en el pie que abre WhatsApp para unirse a la lista de difusión. |
 | **Accesorios** | Estuches DC8RT-SKCBLK y DC8BLK y winder IPM546 (`js/accesorios.js`, fotos en `img/accesorios/`), con consulta por WhatsApp. No van al probador. |
 | **Catálogo** | 58 relojes (pedido Invicta Stores del 28/11/2026) con fotos propias de fondo blanco en `img/catalogo/`, precios alineados a la competencia orix.pe (mismo modelo = mismo precio; si no, el del modelo más parecido; ver `precioFuente`) y filtros (línea, deportivo/formal, automático, ofertas), búsqueda, orden y favoritos. |

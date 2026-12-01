@@ -8,7 +8,7 @@ import {
   lineasCarrito, cantidadCarrito, alternarFavorito, toast, abrir, cerrar, bfActivo, etiquetaStock, descuento,
 } from './tienda.js';
 import { ACCESORIOS } from './accesorios.js';
-import { pintarResenas } from './resenas.js';
+import { iniciarResenas } from './resenas.js';
 import { iniciarProbador, probarReloj, puedeProbar } from './probador.js';
 import { iniciarConcierge, abrirChat } from './concierge.js';
 import { escena } from './escenas.js';
@@ -43,6 +43,7 @@ async function iniciar() {
   pintarFAQ();
   pintarAgua();
   pintarAccesorios();
+  iniciarResenas($('#resenas-tienda'));
   iniciarCarrito();
   iniciarProbador();
   iniciarConcierge();
@@ -110,8 +111,7 @@ function iniciarHero() {
     const caja = $('#hero-reloj');
     caja.innerHTML = `<img src="${f.src}" alt="${esc(p.nombre)}, reloj Invicta original">`;
     caja.animate([{ opacity: 0, transform: 'translateY(18px) scale(.95)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)' });
-    const mas = p.etiquetas?.includes('mas-vendido') ? ' · Más vendido' : '';
-    $('#hero-precio').innerHTML = `<small>${esc(p.linea)}${mas}</small><div class="nombre">${esc(p.nombre)}</div><div class="precios">${preciosHTML(p).replace(/<span class="ahorro">.*<\/span>/, '')}</div>
+    $('#hero-precio').innerHTML = `<small>${esc(p.linea)}</small><div class="nombre">${esc(p.nombre)}</div><div class="precios">${preciosHTML(p)}</div>
       <button class="btn btn-oro" style="padding:10px 16px;font-size:11px;margin-top:10px;width:100%" data-ver="${p.id}">Ver detalle</button>`;
     $('#hero-desc').textContent = descuento(p) ? `-${descuento(p)}%` : 'NEW';
     $('#hero-desc-txt').textContent = bfActivo() && p.bf ? 'BLACK FRIDAY' : 'VS. PRECIO DE LISTA';
@@ -176,6 +176,7 @@ function iniciarFiltros() {
   $('#buscar').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { filtro.texto = e.target.value.trim().toLowerCase(); pintarGrid(); }, 150); });
   $('#orden').addEventListener('change', e => { filtro.orden = e.target.value; pintarGrid(); });
   $('#rango').addEventListener('change', e => { filtro.rango = e.target.value; pintarGrid(); });
+  $('#paginacion').addEventListener('click', e => { const b = e.target.closest('[data-pag]'); if (!b || b.disabled) return; pagina = +b.dataset.pag; pintarGrid(true); });
 }
 
 const normal = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -207,13 +208,13 @@ function filtrados() {
 function tarjeta(p) {
   const fav = estado.favoritos.includes(p.id);
   const badges = [];
+  // Sobre la foto solo: % de ahorro y, si le toca, la disponibilidad ("Pocas unidades" / "Oportunidad única")
+  const stock = etiquetaStock(p);
   if (bfActivo() && p.bf) badges.push(`<span class="badge badge-bf">-${p.bf}% Black Friday</span>`);
   else if (descuento(p)) badges.push(`<span class="badge badge-dcto">-${descuento(p)}%</span>`);
-  if (p.etiquetas?.includes('mas-vendido')) badges.push('<span class="badge badge-oro">Más vendido</span>');
-  badges.push(`<span class="badge badge-ultimas">${etiquetaStock(p)}</span>`);
+  if (stock) badges.push(`<span class="badge badge-ultimas">${stock}</span>`);
   // en celular las etiquetas no van sobre la foto: se muestran en una línea discreta debajo del nombre
-  const flags = [bfActivo() && p.bf ? `-${p.bf}% Black Friday` : '', p.etiquetas?.includes('mas-vendido') ? 'Más vendido' : '', etiquetaStock(p)].filter(Boolean).join(' · ');
-  if (p.categoria === 'formal') badges.push('<span class="badge badge-navy">Formal</span>');
+  const flags = [descuento(p) ? `-${descuento(p)}%` : '', stock].filter(Boolean).join(' · ');
   return `<article class="card" data-id="${p.id}">
     <div class="card-badges">${badges.join('')}</div>
     <button class="card-fav ${fav ? 'activo' : ''}" data-fav aria-label="${fav ? 'Quitar de' : 'Agregar a'} favoritos" aria-pressed="${fav}"><svg><use href="#i-corazon"/></svg></button>
@@ -222,7 +223,7 @@ function tarjeta(p) {
       <span class="card-linea">${esc(p.linea)}</span>
       <h3 class="card-nombre">${esc(p.nombre)}</h3>
       <span class="card-meta">${p.visual.tam} mm · ${esc(p.movimiento)}${p.visual.crono ? ' · Cronógrafo' : ''}</span>
-      <span class="card-flags">${flags}</span>
+      ${flags ? `<span class="card-flags">${flags}</span>` : ''}
       <div class="precios">${preciosHTML(p)}</div>
       <div class="card-acciones">
         <button class="btn btn-oro" data-agregar><svg><use href="#i-bolsa"/></svg>Agregar</button>
@@ -232,18 +233,37 @@ function tarjeta(p) {
   </article>`;
 }
 
-function pintarGrid() {
+// Catálogo paginado: 20 relojes por página; los controles van debajo de la grilla
+const POR_PAGINA = 20;
+let pagina = 1, claveFiltro = '';
+function pintarGrid(irArriba = false) {
   const ps = filtrados();
+  const clave = JSON.stringify(filtro);
+  if (clave !== claveFiltro) { claveFiltro = clave; pagina = 1; }
+  const paginas = Math.max(1, Math.ceil(ps.length / POR_PAGINA));
+  pagina = Math.min(pagina, paginas);
+  const desde = (pagina - 1) * POR_PAGINA, visibles = ps.slice(desde, desde + POR_PAGINA);
   const g = $('#grid-productos');
-  g.innerHTML = ps.length ? ps.map(tarjeta).join('') : `<div class="vacio">${filtro.soloFavs ? 'Aún no guardas favoritos. Toca el ♥ de un reloj.' : 'No encontramos relojes con ese filtro.'}<br><button class="btn btn-borde" style="margin-top:16px" id="limpiar">Ver todos</button></div>`;
+  g.innerHTML = ps.length ? visibles.map(tarjeta).join('') : `<div class="vacio">${filtro.soloFavs ? 'Aún no guardas favoritos. Toca el ♥ de un reloj.' : 'No encontramos relojes con ese filtro.'}<br><button class="btn btn-borde" style="margin-top:16px" id="limpiar">Ver todos</button></div>`;
   const partes = [];
   if (filtro.linea) partes.push(filtro.linea);
   if (filtro.outfit) partes.push(`ideales para look ${filtro.outfit}`);
   if (filtro.soloFavs) partes.push('favoritos');
   if (filtro.agua) partes.push(`resistentes a ${filtro.agua} m o más`);
-  $('#resultados-info').innerHTML = `${ps.length} reloj${ps.length === 1 ? '' : 'es'}${partes.length ? ' · ' + esc(partes.join(' · ')) + ' · <a href="#catalogo" id="quitar-filtros" style="color:var(--oro)">quitar filtros</a>' : ''}`;
+  pintarPaginas(paginas);
+  if (irArriba) $('#catalogo .filtros').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const rango = paginas > 1 ? `Mostrando ${desde + 1}–${desde + visibles.length} de ` : '';
+  $('#resultados-info').innerHTML = `${rango}${ps.length} reloj${ps.length === 1 ? '' : 'es'}${partes.length ? ' · ' + esc(partes.join(' · ')) + ' · <a href="#catalogo" id="quitar-filtros" style="color:var(--oro)">quitar filtros</a>' : ''}`;
   $('#limpiar')?.addEventListener('click', limpiarFiltros);
   $('#quitar-filtros')?.addEventListener('click', limpiarFiltros);
+}
+function pintarPaginas(paginas) {
+  const nav = $('#paginacion');
+  if (paginas <= 1) { nav.innerHTML = ''; nav.hidden = true; return; }
+  nav.hidden = false;
+  const nums = Array.from({ length: paginas }, (_, i) => i + 1)
+    .map(n => `<button class="pag-num ${n === pagina ? 'activo' : ''}" data-pag="${n}" aria-label="Página ${n}" ${n === pagina ? 'aria-current="page"' : ''}>${n}</button>`).join('');
+  nav.innerHTML = `<button class="pag-flecha" data-pag="${pagina - 1}" ${pagina === 1 ? 'disabled' : ''} aria-label="Página anterior">‹ <span>Anterior</span></button>${nums}<button class="pag-flecha" data-pag="${pagina + 1}" ${pagina === paginas ? 'disabled' : ''} aria-label="Página siguiente"><span>Siguiente</span> ›</button>`;
 }
 function limpiarFiltros() {
   Object.assign(filtro, { linea: null, cat: 'todos', texto: '', outfit: null, soloFavs: false, agua: 0 });
@@ -273,10 +293,9 @@ export function verDetalle(id) {
     <div class="detalle-info">
       <span class="card-linea">${esc(p.linea)} · ${p.categoria === 'formal' ? 'Formal' : 'Deportivo'}</span>
       <h2 class="card-nombre">${esc(p.nombre)}</h2>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">${bfActivo() && p.bf ? `<span class="badge badge-bf">-${p.bf}% Black Friday</span>` : (descuento(p) ? `<span class="badge badge-dcto">-${descuento(p)}% vs. precio de lista</span>` : '')}<span class="badge badge-ultimas">${etiquetaStock(p)}</span>${p.etiquetas?.includes('mas-vendido') ? '<span class="badge badge-oro">Más vendido</span>' : ''}</div>
+      ${bfActivo() && p.bf || etiquetaStock(p) ? `<div style="display:flex;gap:6px;flex-wrap:wrap">${bfActivo() && p.bf ? `<span class="badge badge-bf">-${p.bf}% Black Friday</span>` : ''}${etiquetaStock(p) ? `<span class="badge badge-ultimas">${etiquetaStock(p)}</span>` : ''}</div>` : ''}
       <div class="precios" style="margin-top:14px">${preciosHTML(p)}</div>
       <p class="desc">${esc(p.descripcion)}</p>
-      <ul class="puntos">${puntosClave(p).map(t => `<li>${t}</li>`).join('')}</ul>
       <div class="specs">${specs}</div>
       ${aguaFicha(p)}
       <div class="detalle-acciones">
@@ -284,31 +303,14 @@ export function verDetalle(id) {
         ${puedeProbar(p.id) ? '<button class="btn btn-borde" data-probar><svg><use href="#i-espejo"/></svg>Probármelo</button>' : ''}
         <a class="btn btn-wsp" href="${consulta}" target="_blank" rel="noopener"><svg><use href="#i-wsp"/></svg>Consultar por WhatsApp</a>
       </div>
-      <div class="nota-envio"><svg><use href="#i-camion"/></svg><span>Sepáralo con <b>${soles(CONFIG.adelanto)}</b> (S/ ${CONFIG.adelantoMultiple} desde 2 relojes). Enviamos todos los días a las ${CONFIG.horaEnvio} a tu agencia Shalom más cercana y te compartimos el tracking. Pagas el saldo al recoger.</span></div>
-      ${p.precioLista ? `<p class="nota-lista">Precio de lista: referencia equivalente a la mitad del precio sugerido por Invicta para este modelo (invictawatch.com), convertido a soles.</p>` : ''}
-      <div class="resenas" id="resenas"></div>
+      <div class="nota-envio"><svg><use href="#i-camion"/></svg><span>Sepáralo con <b>${soles(CONFIG.adelanto)}</b> (S/ ${CONFIG.adelantoMultiple} desde 2 relojes). Enviamos todos los días a tu agencia Shalom más cercana. Pagas el saldo al recoger.</span></div>
     </div></div>`;
   const c = $('#detalle-contenido');
   c.querySelector('[data-agregar]').onclick = () => { agregar(id); cerrar(); setTimeout(() => abrir($('#carrito')), 250); };
   const bp = c.querySelector('[data-probar]'); if (bp) bp.onclick = () => { cerrar(); probarReloj(id); };
   abrir($('#modal-detalle'));
-  pintarResenas(p, $('#resenas'));
 }
 
-// Puntos clave de la ficha (estilo lista ✔): solo datos reales del modelo y de la tienda
-function puntosClave(p) {
-  const m = metrosDe(p);
-  const usos = m >= 200 ? 'apto para buceo con tanque' : m >= 100 ? 'apto para natación y deportes acuáticos' : m >= 50 ? 'apto para ducha y natación en superficie' : 'resiste salpicaduras y lluvia';
-  const ocasion = { casual: 'casual', deportivo: 'deporte', aventura: 'aventura', elegante: 'ocasiones elegantes', formal: 'traje', semiformal: 'oficina' };
-  return [
-    `<b>Original y nuevo</b>, con su caja Invicta, manual y garantía de tienda de 12 meses.`,
-    `<b>${esc(p.linea)} ${esc(p.ref)}</b>: caja de ${p.visual.tam} mm, movimiento ${esc(p.movimiento.toLowerCase())}${p.visual.crono ? ' con cronógrafo' : ''}.`,
-    m ? `<b>Resistencia al agua ${m} m</b>: ${usos}.` : '',
-    `<b>Ideal para</b> ${(p.outfits || []).map(o => ocasion[o] || o).join(', ')}.`,
-    p.visual.correa === 'brazalete' ? `<b>Ajuste del brazalete gratis</b> antes del envío: solo dinos la medida de tu muñeca.` : '',
-    `<b>Sepáralo con ${soles(CONFIG.adelanto)}</b> y recógelo en tu agencia Shalom más cercana.`,
-  ].filter(Boolean);
-}
 
 // ═════════ Carrito y checkout ═════════
 function actualizarBurbujas() {

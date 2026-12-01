@@ -3,7 +3,7 @@
 -- (Supabase → Table Editor → resenas, o desde el panel admin).
 create table if not exists resenas (
   id bigint generated always as identity primary key,
-  producto_id text not null references productos(id) on delete cascade,
+  producto_id text references productos(id) on delete set null, -- opcional: reloj que compró
   nombre text not null check (char_length(nombre) between 2 and 40),
   estrellas int not null check (estrellas between 1 and 5),
   comentario text not null check (char_length(comentario) between 10 and 500),
@@ -17,3 +17,6 @@ drop policy if exists "cualquiera envia resena pendiente" on resenas;
 create policy "cualquiera envia resena pendiente" on resenas for insert with check (aprobada = false);
 drop policy if exists "resenas admin" on resenas;
 create policy "resenas admin" on resenas for all using (es_admin()) with check (es_admin());
+
+-- Si ya habías creado la tabla antes, permite reseñas generales (sin reloj):
+alter table resenas alter column producto_id drop not null;

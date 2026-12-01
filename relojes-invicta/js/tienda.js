@@ -42,8 +42,8 @@ export function descuento(p) {
 
 export function preciosHTML(p) {
   const final = precio(p);
-  if (final < p.precio) return `<span class="precio">${soles(final)}</span><span class="precio-antes">${soles(p.precio)}</span><span class="ahorro">Ahorras ${soles(p.precio - final)}</span>`;
-  if (p.precioLista > final && descuento(p)) return `<span class="precio">${soles(final)}</span><span class="precio-antes" title="Precio de lista (50 % del precio sugerido por Invicta)">${soles(p.precioLista)}</span><span class="ahorro ahorro-lista">-${descuento(p)}%<span class="solo-pc"> vs. precio de lista</span></span>`;
+  const antes = final < p.precio ? p.precio : (p.precioLista > final && descuento(p) ? p.precioLista : 0);
+  if (antes) return `<span class="precio">${soles(final)}</span><s class="precio-antes" title="Precio de lista">${soles(antes)}</s><span class="ahorro ahorro-monto">Ahorras ${soles(antes - final)}</span>`;
   return `<span class="precio">${soles(final)}</span>`;
 }
 
@@ -104,6 +104,12 @@ export function cerrar() {
   document.body.classList.remove('bloqueado');
 }
 
-// Regla de stock (nunca mostrar cantidades): "Unidad única" solo si queda 1 unidad y el precio regular supera S/ 500;
-// en cualquier otro caso (más de 1 unidad o precio de S/ 500 o menos) siempre "Pocas unidades".
-export const etiquetaStock = (p) => (p.stock === 1 && p.precio > 500 ? 'Unidad única' : 'Pocas unidades');
+// Etiqueta de disponibilidad (nunca se muestran cantidades). Solo ~60 % de los relojes la llevan, elegidos de forma
+// fija por su referencia (más probable en los económicos). Menos de S/ 300 → "Pocas unidades"; más de S/ 320 →
+// "Oportunidad única"; entre S/ 300 y S/ 320 no lleva etiqueta.
+const huella = (s) => { let x = 2166136261; for (const c of String(s)) { x ^= c.charCodeAt(0); x = Math.imul(x, 16777619) >>> 0; } return x; };
+export function etiquetaStock(p) {
+  const pr = p.precio;
+  if (huella(p.ref) % 100 >= (pr < 300 ? 70 : 45)) return '';
+  return pr < 300 ? 'Pocas unidades' : pr > 320 ? 'Oportunidad única' : '';
+}

@@ -4,9 +4,16 @@ Respeta siempre estas reglas al modificar la tienda (`relojes-invicta/`):
 
 ## Disponibilidad / stock
 - **Nunca** mostrar la cantidad de unidades (ni "1 unidad" ni "2 unidades") en la web ni en el asistente.
-- "**Unidad única**": solo si hay exactamente 1 unidad **y** el precio regular supera S/ 500.
-- "**Pocas unidades**": en todos los demás casos (más de 1 unidad, o precio de S/ 500 o menos).
-- Implementado en `etiquetaStock()` (`js/tienda.js`); las unidades se guardan en el campo interno `stock` de `js/productos.js`.
+- Precio **menor a S/ 300** → "**Pocas unidades**"; precio **mayor a S/ 320** → "**Oportunidad única**"; entre S/ 300 y S/ 320 → sin etiqueta.
+- La etiqueta va solo en **~60 %** de los relojes, elegidos de forma fija por su referencia (más probable en los económicos). Implementado en `etiquetaStock()` (`js/tienda.js`).
+
+## Etiquetas y precio en tarjetas y ficha
+- Tarjeta del catálogo: sobre la foto solo el **% de ahorro** y, si corresponde, la disponibilidad. Nada de "Más vendido" ni "Formal".
+- Ficha del reloj: sin etiquetas negras (ni %, ni "Más vendido"); solo la disponibilidad si corresponde. Sin lista de ✔, sin opiniones y sin nota del precio de lista.
+- Precio de lista tachado: más grande, en gris, con **raya diagonal roja**. Debajo, el ahorro **en soles** ("Ahorras S/ X") en negrita y **azul noche** (no en porcentaje).
+- Envío en la ficha: "Sepáralo con S/ 20 (S/ 40 desde 2 relojes). Enviamos todos los días a tu agencia Shalom más cercana. Pagas el saldo al recoger."
+- Resistencia al agua en la ficha: íconos con trazo más grueso y textos en negrita.
+- Catálogo paginado: **20 relojes por página**, controles debajo de la grilla.
 
 ## Ventas y envíos
 - WhatsApp 51942356571. Mensaje de consulta: "Hola tío Noctis, estoy interesado en adquirir el Invicta [MODELO]".
@@ -15,14 +22,14 @@ Respeta siempre estas reglas al modificar la tienda (`relojes-invicta/`):
 
 ## Precio de lista y reseñas
 - `precioLista` = **50 %** del precio sugerido oficial de Invicta (invictawatch.com, USD × 3.75 × 0.5), decisión del dueño para una referencia realista en Perú; se muestra tachado con el % de ahorro y la ficha explica cómo se calcula. Nunca inventar un "antes".
-- Reseñas solo reales: se envían como pendientes y se publican al aprobarlas en el panel admin (pestaña Reseñas). Nunca crear reseñas ficticias.
+- Reseñas solo reales, en la **sección "Reseñas"** al final de la página (enlace en el menú). Se envían como pendientes y se publican al aprobarlas en el panel admin (pestaña Reseñas). Nunca crear reseñas ficticias.
 
 ## Marca NOCTIS (insumo en `marca/`)
 - Nombre: **NOCTIS** · lema **BEYOND LIMITS**. Antes se llamaba Aurum Tempo.
 - Logo oficial y variantes del dueño en `marca/`: `noctis-logo-principal-fondo-blanco.webp` (N metálica con destello azul), `noctis-variantes-1.webp` y `noctis-variantes-2.webp` (versiones en plata, azul, contorno, horizontales e íconos cuadrados/circulares).
 - En la web se usa la versión **plana sin destellos**: monograma N vectorial (`marca/noctis-monograma-n.svg`, también en línea en `index.html`/`admin.html` con degradado plateado) + "NOCTIS" en tipografía Michroma + "BEYOND LIMITS". Favicon: N plateada sobre negro (`img/favicon.svg`).
 - Las versiones con destello azul quedan para redes sociales, empaques o campañas, no para la web.
-- Paleta por prioridad: **1) negro + plateado**, 2) blanco, 3) azul como acento (enlaces de ahorro, ✔, foco). El rojo solo para Black Friday. Ya no se usa dorado.
+- Paleta por prioridad: **1) negro + plateado**, 2) blanco, 3) azul con protagonismo (subtítulos, ahorro, % de descuento, paginación, íconos de agua, foco). El rojo solo para Black Friday. Ya no se usa dorado.
 
 ## Diseño
 - En celular las etiquetas no van sobre la foto del reloj (se muestran en una línea bajo el nombre).

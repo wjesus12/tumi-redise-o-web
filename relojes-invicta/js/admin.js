@@ -262,7 +262,7 @@ iniciar();
 
 // ═════════ Reseñas: se publican solo las que apruebas ═════════
 function resenas() {
-  const nombre = (id) => (datos.productos.find(p => p.id === id) || {}).nombre || id;
+  const nombre = (id) => id ? ((datos.productos.find(p => p.id === id) || {}).nombre || id) : '— (general)';
   const lista = datos.resenas || [];
   $('#vista').innerHTML = `<p class="sub">Las opiniones que envían los clientes llegan aquí. Solo se muestran en la web las que apruebas.</p>
     ${lista.length ? `<div class="tabla-wrap"><table><thead><tr><th>Fecha</th><th>Reloj</th><th>Cliente</th><th>★</th><th>Comentario</th><th>Estado</th><th></th></tr></thead><tbody>

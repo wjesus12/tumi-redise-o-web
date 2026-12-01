@@ -253,7 +253,7 @@ function pintarGrid(irArriba = false) {
   pintarPaginas(paginas);
   if (irArriba) $('#catalogo .filtros').scrollIntoView({ behavior: 'smooth', block: 'start' });
   const rango = paginas > 1 ? `Mostrando ${desde + 1}–${desde + visibles.length} de ` : '';
-  $('#resultados-info').innerHTML = `${rango}${ps.length} reloj${ps.length === 1 ? '' : 'es'}${partes.length ? ' · ' + esc(partes.join(' · ')) + ' · <a href="#catalogo" id="quitar-filtros" style="color:var(--oro)">quitar filtros</a>' : ''}`;
+  $('#resultados-info').innerHTML = `${rango}${ps.length} reloj${ps.length === 1 ? '' : 'es'}${partes.length ? ' · ' + esc(partes.join(' · ')) + ' <a href="#catalogo" id="quitar-filtros" class="btn-quitar-filtros">× Quitar filtros</a>' : ''}`;
   $('#limpiar')?.addEventListener('click', limpiarFiltros);
   $('#quitar-filtros')?.addEventListener('click', limpiarFiltros);
 }

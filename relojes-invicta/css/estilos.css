@@ -838,3 +838,8 @@ body.bloqueado .toast.visible { transform: translate(-50%, 0); }
 .concierge-promo .titulo em { background: linear-gradient(100deg, #8c939d, #e8ebef 45%, #ffffff 52%, #b8bec7 64%, #8c939d); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (prefers-reduced-motion: reduce) { .titulo em, .hero h1 .linea-oro { animation: none; } }
 :root[data-theme="dark"] .titulo em { background: var(--plata); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; }
+
+/* Botón "Quitar filtros": borde negro, fondo blanco, texto en negrita */
+.btn-quitar-filtros { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; padding: 5px 12px; border: 1.5px solid #0d0d0e; background: #fff; color: #0d0d0e; font-weight: 800; font-size: 11.5px; letter-spacing: .06em; border-radius: var(--radio); transition: background .2s, color .2s; vertical-align: middle; }
+.btn-quitar-filtros:hover { background: #0d0d0e; color: #fff; }
+:root[data-theme="dark"] .btn-quitar-filtros { border-color: #fff; }

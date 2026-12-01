@@ -832,3 +832,9 @@ body.bloqueado .toast.visible { transform: translate(-50%, 0); }
 .campo .zona-op, .campo .zona-op b, .campo .zona-op small { text-transform: none; letter-spacing: normal; }
 .campo .zona-op b { font-size: 14px; font-weight: 700; color: var(--texto); }
 .campo .zona-op small { font-weight: 400; }
+
+/* ── Brillo plateado lento (mismo efecto del título de la portada) en los subtítulos en cursiva ── */
+.titulo em { display: inline-block; padding: 0 .12em .06em 0; background: linear-gradient(100deg, #2f343a, #5a616b 38%, #9aa2ad 52%, #5a616b 66%, #2f343a); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: brillo 7s linear infinite; }
+.concierge-promo .titulo em { background: linear-gradient(100deg, #8c939d, #e8ebef 45%, #ffffff 52%, #b8bec7 64%, #8c939d); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-reduced-motion: reduce) { .titulo em, .hero h1 .linea-oro { animation: none; } }
+:root[data-theme="dark"] .titulo em { background: var(--plata); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; }

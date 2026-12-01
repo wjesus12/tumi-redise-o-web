@@ -8,7 +8,8 @@
     "agregar": "python3 herramientas/agregar_modelo.py",
     "quitar": "python3 herramientas/agregar_modelo.py --quitar",
     "modelos-invicta": "python3 herramientas/actualizar_modelos_invicta.py",
-    "build": "node herramientas/construir.mjs"
+    "build": "node herramientas/construir.mjs",
+    "sql": "node herramientas/generar-semilla.mjs && node herramientas/unir-sql.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0"

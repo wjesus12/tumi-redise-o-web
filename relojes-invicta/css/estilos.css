@@ -888,3 +888,12 @@ body.bloqueado .toast.visible { transform: translate(-50%, 0); }
 .aviso-1h { background: var(--azul-suave); border: 1px solid var(--azul); padding: 14px 16px; border-radius: var(--radio); margin: 14px auto; max-width: 520px; }
 .pago-etq-cci, .pago-metodo:nth-child(2) .pago-etq { background: #0b3f8f; }
 .pago-cci { font-size: 15px; letter-spacing: .02em; word-break: break-all; }
+
+/* Logos oficiales de pago */
+.pago-logo { grid-row: 1 / 3; width: 44px; height: 44px; border-radius: 10px; display: block; }
+.pago-logo-bcp { width: 64px; height: 36px; border-radius: 4px; }
+.pago-logo-cci { grid-row: 1 / 3; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.pago-logo-cci em { font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .14em; color: #064b8e; }
+:root[data-theme="dark"] .pago-logo-cci em { color: #9db8ff; }
+.pago-metodo { min-height: 66px; }
+.pago-regla { font-size: 12.5px; color: var(--texto2); margin-top: -4px; }

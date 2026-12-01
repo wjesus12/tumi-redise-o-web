@@ -5,9 +5,10 @@ import { iniciarTicTac } from './reloj-svg.js';
 import { obtenerProductos, calcularTotales, validarCupon, crearPedido, mensajeWhatsApp, local } from './datos.js';
 import {
   estado, alCambiar, $, $$, esc, producto, media, preciosHTML, precio, agregar, cambiarCantidad, quitar, vaciar,
-  lineasCarrito, cantidadCarrito, alternarFavorito, toast, abrir, cerrar, bfActivo, etiquetaStock,
+  lineasCarrito, cantidadCarrito, alternarFavorito, toast, abrir, cerrar, bfActivo, etiquetaStock, descuento,
 } from './tienda.js';
 import { ACCESORIOS } from './accesorios.js';
+import { pintarResenas } from './resenas.js';
 import { iniciarProbador, probarReloj, puedeProbar } from './probador.js';
 import { iniciarConcierge, abrirChat } from './concierge.js';
 import { escena } from './escenas.js';
@@ -29,6 +30,8 @@ async function iniciar() {
   $('#link-wsp-footer').href = wsp;
   $('#link-ig').href = CONFIG.instagram;
   $('#link-tt').href = CONFIG.tiktok;
+  $('#link-vip').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hola tio Aurum, quiero unirme a la lista VIP de relojes Invicta')}`;
+  datosEstructurados();
 
   iniciarCuenta();
   iniciarHero();
@@ -57,6 +60,8 @@ async function iniciar() {
   $('#btn-menu').addEventListener('click', () => $('#nav').classList.toggle('abierto'));
   $$('#nav a').forEach(a => a.addEventListener('click', () => $('#nav').classList.remove('abierto')));
   $('#velo').addEventListener('click', cerrar);
+  // tocar fuera del recuadro (en la zona oscura) cierra la ficha
+  $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) cerrar(); }));
   $$('[data-cerrar]').forEach(b => b.addEventListener('click', cerrar));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
   $$('[data-filtro-outfit]').forEach(a => a.addEventListener('click', () => { filtro.outfit = a.dataset.filtroOutfit; filtro.linea = null; pintarLineas(); pintarGrid(); }));
@@ -73,7 +78,9 @@ function iniciarCuenta() {
   const pad = (n) => String(n).padStart(2, '0');
   const tick = () => {
     const bf = estadoBlackFriday();
-    if (bf.fase === 'terminado') { $('#barra-bf').hidden = true; $('#cuenta-hero').hidden = true; $('#hero-fase').textContent = 'COLECCIÓN'; return; }
+    if (bf.fase === 'terminado') { $('#barra-bf').hidden = true; $('#cuenta-hero').hidden = true; document.documentElement.classList.add('sin-campana');
+      $('#nav-campana').textContent = 'Ofertas'; $('#cta-campana').textContent = 'Ver catálogo'; $('#pie-campana').textContent = 'Ofertas';
+      $('#hero-fase').textContent = 'COLECCIÓN'; $('#hero-etq').textContent = `Relojes Invicta originales desde ${soles(Math.min(...estado.productos.map(precio)))}`; return; }
     const ms = Math.max(0, bf.hasta - Date.now());
     const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
     $('#mini-cuenta').innerHTML = `<span>${pad(d)}d</span><span>${pad(h)}h</span><span>${pad(m)}m</span><span>${pad(s)}s</span>`;
@@ -106,12 +113,19 @@ function iniciarHero() {
     const mas = p.etiquetas?.includes('mas-vendido') ? ' · Más vendido' : '';
     $('#hero-precio').innerHTML = `<small>${esc(p.linea)}${mas}</small><div class="nombre">${esc(p.nombre)}</div><div class="precios">${preciosHTML(p).replace(/<span class="ahorro">.*<\/span>/, '')}</div>
       <button class="btn btn-oro" style="padding:10px 16px;font-size:11px;margin-top:10px;width:100%" data-ver="${p.id}">Ver detalle</button>`;
-    $('#hero-desc').textContent = bfActivo() && p.bf ? `-${p.bf}%` : 'NEW';
+    $('#hero-desc').textContent = descuento(p) ? `-${descuento(p)}%` : 'NEW';
+    $('#hero-desc-txt').textContent = bfActivo() && p.bf ? 'BLACK FRIDAY' : 'VS. PRECIO DE LISTA';
     $$('button', sel).forEach((b, n) => b.classList.toggle('activo', n === k));
   };
   sel.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { mostrar(+b.dataset.k); reiniciar(); } });
   $('#hero-precio').addEventListener('click', e => { const b = e.target.closest('[data-ver]'); if (b) verDetalle(b.dataset.ver); });
   const reiniciar = () => { clearInterval(timer); timer = setInterval(() => mostrar((i + 1) % fotos.length), 5000); };
+  const mover = (d) => { mostrar((i + d + fotos.length) % fotos.length); reiniciar(); };
+  $('#hero-ant').addEventListener('click', () => mover(-1));
+  $('#hero-sig').addEventListener('click', () => mover(1));
+  let x0 = null; // deslizar con el dedo en el celular
+  $('#hero-escena').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  $('#hero-escena').addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) mover(dx < 0 ? 1 : -1); x0 = null; });
   mostrar(0); reiniciar();
 }
 
@@ -126,7 +140,7 @@ function iniciarVida() {
 }
 
 function iniciarCinta() {
-  const frases = ['Black Friday hasta 40% OFF', 'Separa desde S/ 20', 'Envíos diarios por Shalom', 'Relojes Invicta originales', 'Cupones acumulables', 'Pruébatelo en el probador virtual'];
+  const frases = [bfActivo() ? 'Black Friday hasta 40% OFF' : 'Invicta originales a precio justo', 'Separa desde S/ 20', 'Envíos diarios por Shalom', 'Relojes Invicta originales', 'Cupones acumulables', 'Pruébatelo en el probador virtual'];
   $('#cinta').innerHTML = [...frases, ...frases].map(f => `<span>${f}</span>`).join('');
 }
 
@@ -161,6 +175,7 @@ function iniciarFiltros() {
   let t;
   $('#buscar').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { filtro.texto = e.target.value.trim().toLowerCase(); pintarGrid(); }, 150); });
   $('#orden').addEventListener('change', e => { filtro.orden = e.target.value; pintarGrid(); });
+  $('#rango').addEventListener('change', e => { filtro.rango = e.target.value; pintarGrid(); });
 }
 
 const normal = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -173,7 +188,8 @@ function filtrados() {
   if (filtro.outfit) ps = ps.filter(p => p.outfits?.includes(filtro.outfit));
   if (filtro.cat === 'deportivo' || filtro.cat === 'formal') ps = ps.filter(p => p.categoria === filtro.cat);
   if (filtro.cat === 'Automático') ps = ps.filter(p => p.movimiento === 'Automático');
-  if (filtro.cat === 'ofertas') ps = ps.filter(p => bfActivo() && p.bf >= 30);
+  if (filtro.cat === 'mas-vendido') ps = ps.filter(p => p.etiquetas?.includes('mas-vendido'));
+  if (filtro.rango) { const [a, b] = filtro.rango.split('-').map(Number); ps = ps.filter(p => precio(p) >= a && precio(p) <= b); }
   if (filtro.agua) ps = ps.filter(p => metrosDe(p) >= filtro.agua);
   if (filtro.texto) {
     const orden = buscar(filtro.texto, ps).map(p => p.id);
@@ -182,7 +198,7 @@ function filtrados() {
   const o = filtro.orden;
   if (o === 'precio-asc') ps.sort((a, b) => precio(a) - precio(b));
   if (o === 'precio-desc') ps.sort((a, b) => precio(b) - precio(a));
-  if (o === 'descuento') ps.sort((a, b) => (b.bf || 0) - (a.bf || 0));
+  if (o === 'descuento') ps.sort((a, b) => descuento(b) - descuento(a));
   if (o === 'tam') ps.sort((a, b) => b.visual.tam - a.visual.tam);
   if (o === 'destacados' && !filtro.texto) ps.sort((a, b) => (b.etiquetas?.includes('mas-vendido') ? 1 : 0) - (a.etiquetas?.includes('mas-vendido') ? 1 : 0));
   return ps;
@@ -192,8 +208,11 @@ function tarjeta(p) {
   const fav = estado.favoritos.includes(p.id);
   const badges = [];
   if (bfActivo() && p.bf) badges.push(`<span class="badge badge-bf">-${p.bf}% Black Friday</span>`);
+  else if (descuento(p)) badges.push(`<span class="badge badge-dcto">-${descuento(p)}%</span>`);
   if (p.etiquetas?.includes('mas-vendido')) badges.push('<span class="badge badge-oro">Más vendido</span>');
   badges.push(`<span class="badge badge-ultimas">${etiquetaStock(p)}</span>`);
+  // en celular las etiquetas no van sobre la foto: se muestran en una línea discreta debajo del nombre
+  const flags = [bfActivo() && p.bf ? `-${p.bf}% Black Friday` : '', p.etiquetas?.includes('mas-vendido') ? 'Más vendido' : '', etiquetaStock(p)].filter(Boolean).join(' · ');
   if (p.categoria === 'formal') badges.push('<span class="badge badge-navy">Formal</span>');
   return `<article class="card" data-id="${p.id}">
     <div class="card-badges">${badges.join('')}</div>
@@ -203,6 +222,7 @@ function tarjeta(p) {
       <span class="card-linea">${esc(p.linea)}</span>
       <h3 class="card-nombre">${esc(p.nombre)}</h3>
       <span class="card-meta">${p.visual.tam} mm · ${esc(p.movimiento)}${p.visual.crono ? ' · Cronógrafo' : ''}</span>
+      <span class="card-flags">${flags}</span>
       <div class="precios">${preciosHTML(p)}</div>
       <div class="card-acciones">
         <button class="btn btn-oro" data-agregar><svg><use href="#i-bolsa"/></svg>Agregar</button>
@@ -253,9 +273,10 @@ export function verDetalle(id) {
     <div class="detalle-info">
       <span class="card-linea">${esc(p.linea)} · ${p.categoria === 'formal' ? 'Formal' : 'Deportivo'}</span>
       <h2 class="card-nombre">${esc(p.nombre)}</h2>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">${bfActivo() && p.bf ? `<span class="badge badge-bf">-${p.bf}% Black Friday</span>` : ''}<span class="badge badge-ultimas">${etiquetaStock(p)}</span>${p.etiquetas?.includes('mas-vendido') ? '<span class="badge badge-oro">Más vendido</span>' : ''}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${bfActivo() && p.bf ? `<span class="badge badge-bf">-${p.bf}% Black Friday</span>` : (descuento(p) ? `<span class="badge badge-dcto">-${descuento(p)}% vs. precio de lista</span>` : '')}<span class="badge badge-ultimas">${etiquetaStock(p)}</span>${p.etiquetas?.includes('mas-vendido') ? '<span class="badge badge-oro">Más vendido</span>' : ''}</div>
       <div class="precios" style="margin-top:14px">${preciosHTML(p)}</div>
       <p class="desc">${esc(p.descripcion)}</p>
+      <ul class="puntos">${puntosClave(p).map(t => `<li>${t}</li>`).join('')}</ul>
       <div class="specs">${specs}</div>
       ${aguaFicha(p)}
       <div class="detalle-acciones">
@@ -264,11 +285,29 @@ export function verDetalle(id) {
         <a class="btn btn-wsp" href="${consulta}" target="_blank" rel="noopener"><svg><use href="#i-wsp"/></svg>Consultar por WhatsApp</a>
       </div>
       <div class="nota-envio"><svg><use href="#i-camion"/></svg><span>Sepáralo con <b>${soles(CONFIG.adelanto)}</b> (S/ ${CONFIG.adelantoMultiple} desde 2 relojes). Enviamos todos los días a las ${CONFIG.horaEnvio} a tu agencia Shalom más cercana y te compartimos el tracking. Pagas el saldo al recoger.</span></div>
+      ${p.precioLista ? `<p class="nota-lista">Precio de lista: precio sugerido oficial de Invicta para este modelo (invictawatch.com), convertido a soles.</p>` : ''}
+      <div class="resenas" id="resenas"></div>
     </div></div>`;
   const c = $('#detalle-contenido');
   c.querySelector('[data-agregar]').onclick = () => { agregar(id); cerrar(); setTimeout(() => abrir($('#carrito')), 250); };
   const bp = c.querySelector('[data-probar]'); if (bp) bp.onclick = () => { cerrar(); probarReloj(id); };
   abrir($('#modal-detalle'));
+  pintarResenas(p, $('#resenas'));
+}
+
+// Puntos clave de la ficha (estilo lista ✔): solo datos reales del modelo y de la tienda
+function puntosClave(p) {
+  const m = metrosDe(p);
+  const usos = m >= 200 ? 'apto para buceo con tanque' : m >= 100 ? 'apto para natación y deportes acuáticos' : m >= 50 ? 'apto para ducha y natación en superficie' : 'resiste salpicaduras y lluvia';
+  const ocasion = { casual: 'casual', deportivo: 'deporte', aventura: 'aventura', elegante: 'ocasiones elegantes', formal: 'traje', semiformal: 'oficina' };
+  return [
+    `<b>Original y nuevo</b>, con su caja Invicta, manual y garantía de tienda de 12 meses.`,
+    `<b>${esc(p.linea)} ${esc(p.ref)}</b>: caja de ${p.visual.tam} mm, movimiento ${esc(p.movimiento.toLowerCase())}${p.visual.crono ? ' con cronógrafo' : ''}.`,
+    m ? `<b>Resistencia al agua ${m} m</b>: ${usos}.` : '',
+    `<b>Ideal para</b> ${(p.outfits || []).map(o => ocasion[o] || o).join(', ')}.`,
+    p.visual.correa === 'brazalete' ? `<b>Ajuste del brazalete gratis</b> antes del envío: solo dinos la medida de tu muñeca.` : '',
+    `<b>Sepáralo con ${soles(CONFIG.adelanto)}</b> y recógelo en tu agencia Shalom más cercana.`,
+  ].filter(Boolean);
 }
 
 // ═════════ Carrito y checkout ═════════
@@ -498,4 +537,22 @@ function pintarAccesorios() {
       <div class="acc-pie"><b>${soles(a.precio)}</b><a class="btn btn-wsp" href="${wsp}" target="_blank" rel="noopener">Consultar por WhatsApp</a></div></div>
     </article>`;
   }).join('');
+}
+
+// Datos estructurados para Google (precio, disponibilidad y marca de cada reloj)
+function datosEstructurados() {
+  const url = location.origin + location.pathname;
+  const lista = {
+    '@context': 'https://schema.org', '@type': 'ItemList',
+    itemListElement: estado.productos.map((p, i) => ({
+      '@type': 'ListItem', position: i + 1,
+      item: {
+        '@type': 'Product', name: `Reloj Invicta ${p.nombre}`, sku: p.ref, brand: { '@type': 'Brand', name: 'Invicta' },
+        image: new URL(p.imagen, url).href, description: p.descripcion,
+        offers: { '@type': 'Offer', priceCurrency: 'PEN', price: precio(p), availability: 'https://schema.org/InStock', url: `${url}#catalogo` },
+      },
+    })),
+  };
+  const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(lista);
+  document.head.appendChild(s);
 }

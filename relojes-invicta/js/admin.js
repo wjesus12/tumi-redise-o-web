@@ -54,6 +54,8 @@ async function cargar() {
       sb.from('productos').select('*').order('orden'),
       sb.from('cupones').select('*').order('porcentaje'),
     ]);
+    const rs = await sb.from('resenas').select('*').order('creado', { ascending: false }).limit(500);
+    datos.resenas = rs.data || [];
     datos.pedidos = (p.data || []).map(x => ({ ...x, cliente: x.clientes }));
     datos.clientes = c.data || [];
     datos.productos = pr.data || [];
@@ -68,6 +70,7 @@ async function cargar() {
   });
   const aj = local.leer('at_productos_admin', {});
   datos.productos = PRODUCTOS.map(p => ({ ...p, activo: true, ...(aj[p.id] || {}) }));
+  datos.resenas = local.leer('aurum-resenas', []).map((x, i) => ({ id: i, aprobada: false, ...x }));
   datos.cupones = local.leer('at_cupones_admin', null) || CUPONES.map(c => ({ ...c, activo: true, usos: datos.pedidos.filter(p => p.cupon === c.codigo).length }));
 }
 
@@ -86,7 +89,7 @@ async function guardar(tabla, clave, id, cambios) {
 
 // ═════════ Vistas ═════════
 function pintar() {
-  const tabs = { resumen: 'Resumen', pedidos: `Pedidos (${datos.pedidos.length})`, clientes: `Clientes (${datos.clientes.length})`, productos: 'Productos', cupones: 'Cupones' };
+  const tabs = { resumen: 'Resumen', pedidos: `Pedidos (${datos.pedidos.length})`, clientes: `Clientes (${datos.clientes.length})`, productos: 'Productos', cupones: 'Cupones', resenas: `Reseñas (${(datos.resenas || []).filter(x => !x.aprobada).length} por revisar)` };
   $('#app').innerHTML = `
     ${modoDemo() ? '<div class="aviso">🧪 <b>Modo demo:</b> estás viendo los pedidos hechos desde este navegador. Conecta Supabase en <code>js/config.js</code> para tener pedidos reales y acceso con contraseña.</div>' : ''}
     <div class="adm-tabs">${Object.entries(tabs).map(([k, v]) => `<button data-tab="${k}" class="${k === pestana ? 'activo' : ''}">${v}</button>`).join('')}
@@ -97,7 +100,7 @@ function pintar() {
     if (b) { pestana = b.dataset.tab; busqueda = ''; pintar(); }
     if (e.target.id === 'recargar') { await cargar(); pintar(); toast('Datos actualizados'); }
   };
-  ({ resumen, pedidos, clientes, productos, cupones })[pestana]();
+  ({ resumen, pedidos, clientes, productos, cupones, resenas })[pestana]();
 }
 
 function resumen() {
@@ -256,3 +259,28 @@ function csv(nombre, cab, filas) {
 }
 
 iniciar();
+
+// ═════════ Reseñas: se publican solo las que apruebas ═════════
+function resenas() {
+  const nombre = (id) => (datos.productos.find(p => p.id === id) || {}).nombre || id;
+  const lista = datos.resenas || [];
+  $('#vista').innerHTML = `<p class="sub">Las opiniones que envían los clientes llegan aquí. Solo se muestran en la web las que apruebas.</p>
+    ${lista.length ? `<div class="tabla-wrap"><table><thead><tr><th>Fecha</th><th>Reloj</th><th>Cliente</th><th>★</th><th>Comentario</th><th>Estado</th><th></th></tr></thead><tbody>
+    ${lista.map(x => `<tr data-id="${x.id}"><td>${new Date(x.creado).toLocaleDateString('es-PE')}</td><td>${esc(nombre(x.producto_id))}</td><td>${esc(x.nombre)}</td><td>${x.estrellas}</td><td style="max-width:360px">${esc(x.comentario)}</td>
+      <td>${x.aprobada ? '✅ Publicada' : '⏳ Por revisar'}</td>
+      <td style="white-space:nowrap"><button class="mini-btn" data-acc="${x.aprobada ? 'ocultar' : 'aprobar'}">${x.aprobada ? 'Ocultar' : 'Aprobar'}</button> <button class="mini-btn" data-acc="borrar">Borrar</button></td></tr>`).join('')}
+    </tbody></table></div>` : '<p class="sub">Aún no hay reseñas.</p>'}`;
+  $('#vista').onclick = async (e) => {
+    const b = e.target.closest('[data-acc]'); if (!b) return;
+    const id = +b.closest('tr').dataset.id, acc = b.dataset.acc;
+    if (sb) {
+      const q = acc === 'borrar' ? sb.from('resenas').delete().eq('id', id) : sb.from('resenas').update({ aprobada: acc === 'aprobar' }).eq('id', id);
+      const { error } = await q; if (error) return toast('Error: ' + error.message);
+    } else {
+      const ls = local.leer('aurum-resenas', []);
+      if (acc === 'borrar') ls.splice(id, 1); else ls[id].aprobada = acc === 'aprobar';
+      local.guardar('aurum-resenas', ls);
+    }
+    toast('Guardado ✓'); await cargar(); pintar();
+  };
+}

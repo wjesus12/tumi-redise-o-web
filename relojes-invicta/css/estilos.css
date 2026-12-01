@@ -682,3 +682,61 @@ a.buscador-item { color: inherit; }
 .acc-pie b { font-size: 20px; }
 .acc-pie .btn { padding: 12px 14px; font-size: 11px; }
 @media (max-width: 860px) { .acc-grid { grid-template-columns: minmax(0, 1fr); } .acc-media { height: 220px; } }
+
+/* ── Portada: flechas para cambiar de reloj ── */
+.hero-flecha { position: absolute; top: 46%; z-index: 4; width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--linea-fuerte); background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(4px); border-radius: var(--radio); transition: background .25s, color .25s, border-color .25s; }
+.hero-flecha svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hero-flecha:hover { background: var(--texto); color: var(--bg); border-color: var(--texto); }
+.hero-flecha.ant { left: 0; }
+.hero-flecha.sig { right: 0; }
+@media (max-width: 600px) { .hero-flecha { width: 38px; height: 38px; } }
+
+/* ── Fichas: la X siempre visible aunque bajes ── */
+.modal .modal-caja > .modal-cerrar { position: sticky; top: 12px; margin: 12px 12px -54px auto; display: grid; box-shadow: var(--sombra); }
+
+/* ── Descuento frente al precio de lista ── */
+.badge-dcto { background: var(--texto); color: var(--bg); }
+.nota-lista { font-size: 11.5px; color: var(--texto3); margin-top: 10px; }
+
+/* ── Etiquetas en celular: fuera de la foto, en una línea discreta ── */
+.card-flags { display: none; }
+@media (max-width: 600px) {
+  .card-badges { display: none; }
+  .card-flags { display: block; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--oro-oscuro, var(--oro)); margin-top: 2px; }
+}
+
+/* ── Puntos clave ✔ ── */
+.puntos { list-style: none; margin: 16px 0 4px; padding: 0; display: grid; gap: 8px; }
+.puntos li { position: relative; padding-left: 24px; font-size: 13.5px; line-height: 1.5; color: var(--texto2); }
+.puntos li::before { content: '✔'; position: absolute; left: 0; top: 0; color: var(--oro); font-size: 13px; }
+.puntos b { color: var(--texto); font-weight: 600; }
+
+/* ── Reseñas ── */
+.resenas { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--linea); }
+.resenas-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.resenas-cab h4 { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; font-weight: 600; }
+.resenas-prom, .resena-est { color: var(--oro); letter-spacing: .08em; font-size: 13px; }
+.resena { padding: 12px 0; border-bottom: 1px solid var(--linea); font-size: 13.5px; }
+.resena b { margin-left: 8px; }
+.resena p { margin-top: 4px; color: var(--texto2); line-height: 1.5; }
+.resena.pendiente { opacity: .7; }
+.resenas-vacio { font-size: 13.5px; color: var(--texto2); }
+.resena-form { margin-top: 12px; }
+.resena-form summary { cursor: pointer; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--oro); }
+.resena-form form { display: grid; gap: 10px; margin-top: 12px; }
+.resena-form input, .resena-form textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--linea-fuerte); background: var(--bg); color: var(--texto); font: inherit; font-size: 14px; border-radius: var(--radio); }
+.resena-elegir { display: flex; gap: 4px; }
+.resena-elegir button { font-size: 24px; line-height: 1; color: var(--linea-fuerte); }
+.resena-elegir button.on { color: var(--oro); }
+
+/* ── Lista VIP ── */
+.vip { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 22px 0; border-bottom: 1px solid var(--linea); margin-bottom: 28px; }
+.vip p { font-size: 14px; color: var(--texto2); max-width: 560px; }
+.vip b { color: var(--texto); }
+
+/* ── Fuera de campaña: el rojo queda reservado para Black Friday ── */
+.ahorro-lista { color: var(--oro); }
+.sin-campana .hero-etiqueta b, .sin-campana .hero-chip { background: var(--texto); color: var(--bg); }
+.sin-campana .hero-chip small { color: var(--oro); }
+.sin-campana .nav a.bf { color: inherit; }
+@media (max-width: 600px) { .solo-pc { display: none; } }

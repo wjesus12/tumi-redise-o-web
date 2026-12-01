@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AURUM TEMPO · Relojes Invicta originales en Perú | Black Friday</title>
-  <meta name="description" content="Relojes Invicta originales para hombre: Pro Diver, Bolt, Speedway, Racing, S1 Rally y más. Black Friday hasta 40% de descuento. Separa desde S/ 20 y recoge en tu agencia Shalom.">
+  <title>AURUM TEMPO · Relojes Invicta originales en Perú</title>
+  <meta name="description" content="Relojes Invicta originales para hombre: Pro Diver, Bolt, Speedway, Racing, S1 Rally y más. Originales, con garantía y muy por debajo del precio de lista. Separa desde S/ 20 y recoge en tu agencia Shalom.">
   <meta name="theme-color" content="#ffffff">
   <script>try{if(localStorage.getItem("at_tema")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
-  <meta property="og:title" content="AURUM TEMPO · Black Friday hasta 40%">
+  <meta property="og:title" content="AURUM TEMPO · Relojes Invicta originales en Perú">
   <meta property="og:description" content="Relojes Invicta originales. Pruébatelos en nuestro probador virtual y sepáralos con S/ 20.">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,7 +53,7 @@
       <span class="logo-texto">AURUM TEMPO<small>RELOJES INVICTA · PERÚ</small></span>
     </a>
     <nav class="nav" id="nav">
-      <a href="#catalogo" class="bf">Black Friday</a>
+      <a href="#catalogo" class="bf" id="nav-campana">Black Friday</a>
       <a href="#catalogo">Catálogo</a>
       <a href="#probador">Probador</a>
       <a href="#como-comprar">Cómo comprar</a>
@@ -76,11 +76,11 @@
   <section class="hero">
     <div class="contenedor hero-grid">
       <div class="aparecer">
-        <span class="hero-etiqueta"><b id="hero-fase">BLACK FRIDAY</b> Hasta 40% OFF en relojes Invicta</span>
+        <span class="hero-etiqueta"><b id="hero-fase">BLACK FRIDAY</b> <span id="hero-etq">Hasta 40% OFF en relojes Invicta</span></span>
         <h1 class="titulo">El tiempo<br>es de los<span class="linea-oro">que se atreven</span></h1>
         <p class="hero-sub">Relojes Invicta originales para hombres que marcan su propio ritmo. Pruébatelos en nuestro probador virtual, sepáralos desde <strong>S/ 20</strong> y recógelos en tu agencia Shalom más cercana.</p>
         <div class="hero-ctas">
-          <a href="#catalogo" class="btn btn-negro">Ver ofertas Black Friday</a>
+          <a href="#catalogo" class="btn btn-negro" id="cta-campana">Ver ofertas Black Friday</a>
           <a href="#probador" class="btn btn-borde"><svg><use href="#i-espejo"/></svg>Probador virtual</a>
         </div>
         <div class="cuenta-hero" id="cuenta-hero" aria-live="off">
@@ -93,7 +93,9 @@
       </div>
       <div class="hero-escena" id="hero-escena" data-wow>
         <div class="hero-aro"></div>
-        <div class="hero-chip" style="--r:-8deg"><b id="hero-desc">-30%</b><small>BLACK FRIDAY</small></div>
+        <div class="hero-chip" style="--r:-8deg"><b id="hero-desc">-30%</b><small id="hero-desc-txt">BLACK FRIDAY</small></div>
+        <button class="hero-flecha ant" id="hero-ant" aria-label="Reloj anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="hero-flecha sig" id="hero-sig" aria-label="Reloj siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
         <div class="hero-reloj wow-obj" id="hero-reloj"></div>
         <div class="hero-precio" id="hero-precio"></div>
         <div class="hero-selector" id="hero-selector"></div>
@@ -132,8 +134,8 @@
   <section id="catalogo">
     <div class="contenedor">
       <div class="sec-cabecera aparecer">
-        <div><span class="eyebrow">Colección Black Friday</span><h2 class="titulo">Muchos relojes,<br><em>un solo protagonista</em></h2></div>
-        <p>Descuentos ya aplicados. Suma tu cupón en el carrito: <strong>BIENVENIDA10</strong>, <strong>TIEMPO15</strong> o <strong>LUJO20</strong>.</p>
+        <div><span class="eyebrow">Colección Invicta</span><h2 class="titulo">Muchos relojes,<br><em>un solo protagonista</em></h2></div>
+        <p>Originales, con garantía y a precio justo. Suma tu cupón en el carrito: <strong>BIENVENIDA10</strong>, <strong>TIEMPO15</strong> o <strong>LUJO20</strong>.</p>
       </div>
       <div class="lineas" id="lineas" role="tablist" aria-label="Líneas"></div>
       <div class="filtros" id="filtros">
@@ -142,7 +144,7 @@
           <button class="chip" data-cat="deportivo">Deportivos</button>
           <button class="chip" data-cat="formal">Formales</button>
           <button class="chip" data-cat="Automático">Automáticos</button>
-          <button class="chip" data-cat="ofertas">-30% o más</button>
+          <button class="chip" data-cat="mas-vendido">Más vendidos</button>
         </div>
         <label class="campo-busqueda"><svg><use href="#i-buscar"/></svg><span class="sr">Buscar</span><input id="buscar" type="search" placeholder="Modelo o referencia: Bolt, 28003, dorado…"></label>
         <select class="sel" id="orden" aria-label="Ordenar">
@@ -151,6 +153,13 @@
           <option value="precio-desc">Precio: mayor a menor</option>
           <option value="descuento">Mayor descuento</option>
           <option value="tam">Tamaño de caja</option>
+        </select>
+        <select class="sel" id="rango" aria-label="Rango de precio">
+          <option value="">Todos los precios</option>
+          <option value="0-280">Hasta S/ 280</option>
+          <option value="281-330">S/ 281 – 330</option>
+          <option value="331-400">S/ 331 – 400</option>
+          <option value="401-9999">Más de S/ 400</option>
         </select>
       </div>
       <p class="resultados-info" id="resultados-info"></p>
@@ -289,13 +298,14 @@
 
 <footer>
   <div class="contenedor">
+    <div class="vip"><p><b>Lista VIP por WhatsApp.</b> Recibe primero los modelos nuevos, las últimas unidades y los descuentos exclusivos.</p><a class="btn btn-wsp" id="link-vip" target="_blank" rel="noopener"><svg><use href="#i-wsp"/></svg>Unirme a la lista VIP</a></div>
     <div class="footer-grid">
       <div>
         <a href="#inicio" class="logo" style="margin-bottom:14px"><span class="logo-texto">AURUM TEMPO<small>RELOJES INVICTA · PERÚ</small></span></a>
         <p style="color:var(--gris);font-size:14px;max-width:320px">Boutique online de relojes Invicta originales para hombres que marcan su propio ritmo.</p>
         <div class="pagos"><span>YAPE</span><span>PLIN</span><span>TRANSFERENCIA</span></div>
       </div>
-      <div><h4>Tienda</h4><ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#probador">Probador virtual</a></li><li><a href="#catalogo">Black Friday</a></li></ul></div>
+      <div><h4>Tienda</h4><ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#probador">Probador virtual</a></li><li><a href="#catalogo" id="pie-campana">Black Friday</a></li></ul></div>
       <div><h4>Ayuda</h4><ul><li><a href="#como-comprar">Cómo comprar</a></li><li><a href="#concierge">Preguntas frecuentes</a></li><li><a href="#" id="link-wsp-footer">WhatsApp</a></li></ul></div>
       <div><h4>Síguenos</h4><ul><li><a href="#" id="link-ig" target="_blank" rel="noopener">Instagram</a></li><li><a href="#" id="link-tt" target="_blank" rel="noopener">TikTok</a></li><li><a href="admin.html">Acceso administrador</a></li></ul></div>
     </div>

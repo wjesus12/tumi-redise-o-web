@@ -6,7 +6,7 @@ import { estado, $, esc, precio, bfActivo } from './tienda.js';
 const historial = []; // {role:'user'|'assistant', content}
 let iaDisponible = true;
 
-const SUGERENCIAS = ['¿Cómo separo mi reloj?', 'Deportivo hasta S/ 400', '¿Hasta cuándo es el Black Friday?', '¿Son originales?', 'Reloj para traje', '¿Automático o cuarzo?'];
+const SUGERENCIAS = ['¿Cómo separo mi reloj?', 'Deportivo hasta S/ 400', '¿Cuánto cuesta separar?', '¿Son originales?', 'Reloj para traje', '¿Automático o cuarzo?'];
 
 export function iniciarConcierge() {
   $('#abrir-chat').addEventListener('click', () => alternar());

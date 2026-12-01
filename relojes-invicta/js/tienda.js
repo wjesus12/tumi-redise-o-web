@@ -32,10 +32,18 @@ export function media(p, o = {}) {
 }
 window.__svgReloj = (id) => { const p = producto(id); return p ? relojSVG(p.visual, { etiqueta: p.linea, mov: p.movimiento, alt: p.nombre }) : ''; };
 
+// % de descuento que ve el cliente: el de campaña (Black Friday) o, fuera de campaña, frente al precio de lista oficial de Invicta.
+export function descuento(p) {
+  const final = precio(p);
+  const ref = final < p.precio ? p.precio : (p.precioLista || 0);
+  return ref > final ? Math.round((1 - final / ref) * 100) : 0;
+}
+
 export function preciosHTML(p) {
   const final = precio(p);
-  const hay = final < p.precio;
-  return `<span class="precio">${soles(final)}</span>${hay ? `<span class="precio-antes">${soles(p.precio)}</span><span class="ahorro">Ahorras ${soles(p.precio - final)}</span>` : ''}`;
+  if (final < p.precio) return `<span class="precio">${soles(final)}</span><span class="precio-antes">${soles(p.precio)}</span><span class="ahorro">Ahorras ${soles(p.precio - final)}</span>`;
+  if (p.precioLista > final) return `<span class="precio">${soles(final)}</span><span class="precio-antes" title="Precio de lista oficial de Invicta">${soles(p.precioLista)}</span><span class="ahorro ahorro-lista">-${descuento(p)}%<span class="solo-pc"> vs. precio de lista</span></span>`;
+  return `<span class="precio">${soles(final)}</span>`;
 }
 
 // ── Carrito ──

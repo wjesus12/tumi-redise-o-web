@@ -56,13 +56,13 @@ export const FAQ = [
     tema: 'cupones',
     claves: ['cupon', 'cupón', 'descuento', 'codigo', 'código', 'promocion', 'promoción', 'oferta'],
     pregunta: '¿Tienen códigos de descuento?',
-    respuesta: 'Sí. Por Black Friday (hasta el lunes 30 de noviembre) todos los relojes tienen entre 15% y 40% de descuento automático, sin cupón. Además puedes sumar un cupón: BIENVENIDA10 (10% extra), TIEMPO15 (15% extra desde S/ 600) o LUJO20 (20% extra desde S/ 1,000). Se aplica un cupón por pedido.',
+    respuesta: 'Sí. Nuestros precios ya están muy por debajo del precio de lista oficial de Invicta y además puedes sumar un cupón: BIENVENIDA10 (10% extra), TIEMPO15 (15% extra desde S/ 600) o LUJO20 (20% extra desde S/ 1,000). Se aplica un cupón por pedido.',
   },
   {
-    tema: 'blackfriday',
-    claves: ['black', 'friday', 'cyber', 'oferta', 'rebaja', 'hasta cuando', 'hasta cuándo', 'precio'],
-    pregunta: '¿Hasta cuándo es el Black Friday?',
-    respuesta: 'Nuestro Black Friday va hasta el lunes 30 de noviembre a las 23:59 (hora de Lima). Los descuentos de 15% a 40% ya están aplicados en cada reloj y puedes sumar un cupón.',
+    tema: 'precio-lista',
+    claves: ['precio de lista', 'tachado', 'antes', 'black', 'friday', 'cyber', 'oferta', 'rebaja', 'barato', 'precio', 'descuento real'],
+    pregunta: '¿Qué es el precio tachado?',
+    respuesta: 'Es el precio de lista oficial que Invicta sugiere para ese modelo (invictawatch.com), convertido a soles. Nosotros vendemos el mismo reloj original muy por debajo de ese precio, y además puedes sumar un cupón. El Black Friday terminó el 30 de noviembre; las próximas campañas las avisamos primero a la lista VIP por WhatsApp.',
   },
   {
     tema: 'adelanto',

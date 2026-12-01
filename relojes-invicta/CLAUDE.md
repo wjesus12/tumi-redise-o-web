@@ -13,7 +13,13 @@ Respeta siempre estas reglas al modificar la tienda (`relojes-invicta/`):
 - Separar con S/ 20 (1 reloj) o S/ 40 (2 o más). Entrega solo por agencia Shalom; envíos diarios a las 7:00 p. m.; se comparte el tracking.
 - Precio: alineado a la competencia directa **orix.pe** (catálogo en orix.pe/products.json). Mismo modelo = mismo precio; si no lo tienen, el precio de su modelo más parecido (misma línea, tamaño y tipo de movimiento). Hoy sus Invicta van de S/ 159 a S/ 459 (mediana S/ 319). `precioFuente` guarda la referencia usada.
 
+## Precio de lista y reseñas
+- `precioLista` = precio sugerido oficial de Invicta (invictawatch.com, USD × 3.75); se muestra tachado con el % de ahorro. Nunca inventar un "antes".
+- Reseñas solo reales: se envían como pendientes y se publican al aprobarlas en el panel admin (pestaña Reseñas). Nunca crear reseñas ficticias.
+
 ## Diseño
+- En celular las etiquetas no van sobre la foto del reloj (se muestran en una línea bajo el nombre).
+- Las fichas se cierran con la X (siempre visible), con Escape o tocando fuera del recuadro.
 - Blanco minimalista con modo oscuro; esquinas de 2px; Bebas Neue + Manrope (acentos Cormorant).
 - Negro + oro champagne; el rojo solo para Black Friday. Sin brillo/humo dorado sobre los relojes.
 

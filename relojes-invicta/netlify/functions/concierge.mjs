@@ -26,6 +26,7 @@ function sistema() {
     const final = precioFinal(p, bf.activo);
     return `- ${p.nombre} | línea ${p.linea} | ${p.categoria} | ${p.visual.tam} mm | ${p.movimiento}${p.visual.crono ? ' | cronógrafo' : ''} | `
       + (final < p.precio ? `S/ ${final} (antes S/ ${p.precio}, -${p.bf}%)` : `S/ ${p.precio}`)
+      + (p.precioLista ? ` (precio de lista oficial Invicta S/ ${p.precioLista})` : '')
       + (p.etiquetas?.length ? ` | ${p.etiquetas.join(', ')}` : '')
       + (p.agua ? ` | resistencia al agua ${p.agua}` : '')
       + ` | disponibilidad: ${p.stock === 1 && p.precio > 500 ? 'unidad única' : 'pocas unidades'}`

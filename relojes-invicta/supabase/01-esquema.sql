@@ -24,7 +24,7 @@ create table if not exists productos (
   id text primary key,
   nombre text not null,
   linea text not null,
-  categoria text not null check (categoria in ('deportivo', 'formal')),
+  categoria text not null check (categoria in ('deportivo', 'formal', 'accesorio')),
   movimiento text not null,
   ref text default '',
   precio numeric(10,2) not null check (precio > 0),
@@ -41,6 +41,10 @@ create table if not exists productos (
   orden int not null default 0,
   actualizado timestamptz not null default now()
 );
+
+-- Si la tabla ya existía: permitir accesorios en el catálogo
+alter table productos drop constraint if exists productos_categoria_check;
+alter table productos add constraint productos_categoria_check check (categoria in ('deportivo', 'formal', 'accesorio'));
 
 -- ── Cupones ──
 create table if not exists cupones (
@@ -207,7 +211,7 @@ begin
     select * into pr from productos where id = it->>'id' and activo;
     if not found then raise exception 'Producto no disponible: %', it->>'id'; end if;
     v_cant := greatest(1, least(5, coalesce((it->>'cantidad')::int, 1)));
-    v_unidades := v_unidades + v_cant;
+    if pr.categoria <> 'accesorio' then v_unidades := v_unidades + v_cant; end if; -- el adelanto se cuenta por relojes
     v_unit := case when v_bf and pr.bf > 0 then round(pr.precio * (1 - pr.bf / 100.0)) else pr.precio end;
     v_regular := v_regular + pr.precio * v_cant;
     v_subtotal := v_subtotal + v_unit * v_cant;

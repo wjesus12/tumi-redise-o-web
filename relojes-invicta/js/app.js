@@ -367,7 +367,7 @@ function pintarCarrito() {
   }
   cont.innerHTML = ls.map(({ producto: p, cantidad }) => `<div class="item-carrito" data-id="${p.id}">
       <div class="mini">${media(p)}</div>
-      <div><b>${esc(p.nombre)}</b><small>${esc(p.linea)} · ${p.visual.tam} mm</small>
+      <div><b>${esc(p.nombre)}</b><small>${p.categoria === 'accesorio' ? `Accesorio · ${esc(p.ref)}` : `${esc(p.linea)} · ${p.visual.tam} mm`}</small>
         <div class="cantidad"><button data-menos aria-label="Quitar uno">−</button><span>${cantidad}</span><button data-mas aria-label="Agregar uno">+</button></div></div>
       <div style="text-align:right"><div class="precio" style="font-size:22px">${soles(precio(p) * cantidad)}</div>${precio(p) < p.precio ? `<div class="precio-antes" style="font-size:12px">${soles(p.precio * cantidad)}</div>` : ''}<button class="quitar" data-quitar>Quitar</button></div>
     </div>`).join('');
@@ -560,9 +560,11 @@ function pintarAccesorios() {
     return `<article class="acc-card aparecer">
       <div class="acc-media"><img src="${a.imagen}" alt="${esc(a.nombre)}" loading="lazy"></div>
       <div class="acc-cuerpo"><span class="card-linea">Accesorio · ${esc(a.ref)}</span><h3>${esc(a.nombre)}</h3><p>${esc(a.descripcion)}</p>
-      <div class="acc-pie"><b>${soles(a.precio)}</b><a class="btn btn-wsp" href="${wsp}" target="_blank" rel="noopener">Consultar por WhatsApp</a></div></div>
+      <div class="precios acc-precios">${preciosHTML(a)}</div>
+      <div class="acc-pie"><button class="btn btn-oro" data-agregar-acc="${a.id}"><svg><use href="#i-bolsa"/></svg>Agregar al carrito</button><a class="btn btn-borde acc-wsp" href="${wsp}" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp"><svg><use href="#i-wsp"/></svg></a></div></div>
     </article>`;
   }).join('');
+  g.onclick = e => { const b = e.target.closest('[data-agregar-acc]'); if (b) agregar(b.dataset.agregarAcc); };
 }
 
 // Datos estructurados para Google (precio, disponibilidad y marca de cada reloj)

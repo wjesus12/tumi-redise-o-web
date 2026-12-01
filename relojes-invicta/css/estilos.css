@@ -851,3 +851,9 @@ body.bloqueado .toast.visible { transform: translate(-50%, 0); }
   filter: drop-shadow(0 0 8px rgba(230, 236, 245, .55)); }
 :root[data-theme="dark"] .hero-reloj img { filter: drop-shadow(0 40px 50px rgba(0, 4, 16, .85)) drop-shadow(0 0 60px rgba(220, 228, 240, .10)); }
 :root[data-theme="dark"] .concierge-promo, :root[data-theme="dark"] .chat-cab { background: #0b1630; }
+
+/* Accesorios: precio con tachado y botón de carrito */
+.acc-precios { margin-top: 6px; }
+.acc-pie .btn-oro { flex: 1; }
+.acc-wsp { width: 46px; align-self: stretch; height: auto; padding: 0 !important; display: grid; place-items: center; color: var(--wsp); border-color: var(--wsp); }
+.acc-wsp svg { width: 20px; height: 20px; }

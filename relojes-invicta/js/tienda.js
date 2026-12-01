@@ -3,6 +3,7 @@ import { relojSVG } from './reloj-svg.js';
 import { local } from './datos.js';
 import { estadoBlackFriday, soles } from './config.js';
 import { precioFinal } from './catalogo.js';
+import { ACCESORIOS } from './accesorios.js';
 
 export const estado = {
   productos: [],
@@ -19,7 +20,8 @@ const avisar = () => { local.guardar('at_carrito', estado.carrito); local.guarda
 export const $ = (s, c = document) => c.querySelector(s);
 export const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 export const esc = (t) => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export const producto = (id) => estado.productos.find(p => p.id === id);
+// Busca en el catálogo de relojes y, si no está, en los accesorios (que también van al carrito)
+export const producto = (id) => estado.productos.find(p => p.id === id) || ACCESORIOS.find(a => a.id === id);
 export const bfActivo = () => estadoBlackFriday().activo;
 export const precio = (p) => precioFinal(p, bfActivo());
 

@@ -31,7 +31,7 @@ export async function obtenerProductos() {
     const { data, error } = await sb.from('productos').select('*').eq('activo', true).order('orden');
     if (!error && data?.length) {
       const base = Object.fromEntries(PRODUCTOS.map(p => [p.id, p]));
-      return data.map(r => ({ ...(base[r.id] || {}), ...r, specs: r.specs || base[r.id]?.specs, visual: r.visual || base[r.id]?.visual }));
+      return data.filter(r => r.categoria !== 'accesorio').map(r => ({ ...(base[r.id] || {}), ...r, specs: r.specs || base[r.id]?.specs, visual: r.visual || base[r.id]?.visual }));
     }
     console.warn('Supabase: usando catálogo local', error?.message);
   }
@@ -44,7 +44,7 @@ export function calcularTotales(lineas, cupon, zona = 'lima') {
   const bf = estadoBlackFriday().activo;
   let regular = 0, subtotal = 0, unidades = 0;
   lineas.forEach(({ producto, cantidad }) => {
-    unidades += cantidad;
+    if (producto.categoria !== 'accesorio') unidades += cantidad; // el adelanto se cuenta por relojes
     regular += producto.precio * cantidad;
     subtotal += precioFinal(producto, bf) * cantidad;
   });

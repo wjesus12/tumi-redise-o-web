@@ -80,19 +80,13 @@ export const FAQ = [
     tema: 'accesorios',
     claves: ['accesorio', 'estuche', 'maletin', 'maletín', 'caja para relojes', 'winder', 'rotor', 'guardar relojes', 'coleccion', 'colección'],
     pregunta: '¿Venden accesorios?',
-    respuesta: 'Sí. Tenemos el Estuche Dive Impact para 8 relojes Racing Team (S/ 329), el Estuche Dive Impact para 8 relojes negro (S/ 299) y un Winder para 1 reloj automático (S/ 199), que lo mantiene en marcha cuando no lo usas. Los encuentras en la sección Accesorios y los consultas por WhatsApp.',
+    respuesta: 'Sí. Tenemos el Estuche Dive Impact para 8 relojes Racing Team (S/ 299), el Estuche Dive Impact para 8 relojes negro (S/ 259) y un Winder para 1 reloj automático (S/ 169), que lo mantiene en marcha cuando no lo usas. Los encuentras en la sección Accesorios y puedes agregarlos al carrito junto con tu reloj.',
   },
   {
     tema: 'unisex',
     claves: ['mujer', 'dama', 'novia', 'esposa', 'unisex', 'para ella', 'femenino'],
     pregunta: '¿Tienen relojes para mujer?',
     respuesta: 'Nuestro catálogo es principalmente masculino, pero tenemos modelos unisex de 38–40 mm, como el Angel Ephemera en oro y oro rosa y el Racing Corallix, ideales para regalar.',
-  },
-  {
-    tema: 'regalo',
-    claves: ['regalo', 'envolver', 'empaque', 'dedicatoria', 'sorpresa', 'aniversario', 'cumpleaños'],
-    pregunta: '¿Envuelven para regalo?',
-    respuesta: 'Sí, empaque de regalo premium sin costo y tarjeta con dedicatoria. Indícalo en las notas de tu pedido.',
   },
   {
     tema: 'tienda',

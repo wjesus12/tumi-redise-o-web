@@ -16,7 +16,7 @@ export const CONFIG = {
   supabaseAnonKey: '',
 
   // Asistente IA (función Netlify). Si no responde, el Concierge usa las FAQ locales.
-  conciergeEndpoint: '/.netlify/functions/concierge',
+  conciergeEndpoint: '/api/concierge',
 
   // Modalidad de compra: separas y pagas el resto al recoger en tu agencia Shalom
   adelanto: 20,          // 1 reloj

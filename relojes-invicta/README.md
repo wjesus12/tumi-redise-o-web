@@ -135,3 +135,8 @@ La lupa del menú reconoce modelos, líneas y referencias aunque estén incomple
 ## Probador: looks
 
 Estándar (muñeca sola), Formal · camisa, Formal · terno, Casual · polo, Invierno · chompa y Tattoo. Las prendas y el tatuaje son fotos reales generadas sobre la misma muñeca (`img/looks/`), con 6 colores por prenda. Con prenda, el puño se ubica justo antes de la caja del reloj para que se vea completo; con muñeca sola o tatuaje, el reloj va sobre la piel. Datos en `js/looks.js`.
+
+## Publicación en Cloudflare Pages
+- Proyecto conectado a GitHub. Directorio raíz: `relojes-invicta` · Comando de compilación: `npm run build` · Carpeta de salida: `dist`.
+- El asistente IA responde en `/api/concierge` (`functions/api/concierge.js`, lógica en `servidor/concierge.mjs`). Variable secreta: `ANTHROPIC_API_KEY`.
+- Cabeceras de seguridad en `_headers`. Netlify queda como respaldo (`netlify/functions/concierge.mjs`).

@@ -7,7 +7,8 @@
     "semilla": "node herramientas/generar-semilla.mjs",
     "agregar": "python3 herramientas/agregar_modelo.py",
     "quitar": "python3 herramientas/agregar_modelo.py --quitar",
-    "modelos-invicta": "python3 herramientas/actualizar_modelos_invicta.py"
+    "modelos-invicta": "python3 herramientas/actualizar_modelos_invicta.py",
+    "build": "node herramientas/construir.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0"

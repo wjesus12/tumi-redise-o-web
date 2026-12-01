@@ -24,7 +24,7 @@ Respeta siempre estas reglas al modificar la tienda (`relojes-invicta/`):
 - Supabase: proyecto **noctis-tienda** (São Paulo), `https://ahtjfzvjydyglmqumxzn.supabase.co`, clave pública en `js/config.js`. Instalador: `supabase/instalar-todo.sql` (`npm run sql`).
 - Pago del adelanto (se muestra en el formulario, `CONFIG.pago`): **Yape 942356571**; **BCP cuenta en soles 19139976864068**; **CCI 00219113997686406857**.
 - El cliente llena sus datos, paga y **sube su comprobante (JPG/PNG/PDF, máx. 5 MB)** a la carpeta privada `comprobantes/<código>/`. Mensaje final: "Revisaremos tu pago y nos comunicaremos contigo para confirmar tu pedido en el transcurso de 1 hora".
-- Aviso automático al dueño por WhatsApp con CallMeBot (`functions/api/aviso.js`, secretos `CALLMEBOT_APIKEY` y `CALLMEBOT_PHONE` en Cloudflare); se envía una sola vez por pedido.
+- Aviso automático al dueño (`functions/api/aviso.js`), una sola vez por pedido: por **Telegram** (secretos `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` en Cloudflare) y, cuando CallMeBot tenga cupo, también por WhatsApp (`CALLMEBOT_APIKEY`, `CALLMEBOT_PHONE`). CallMeBot estaba lleno al configurarlo (dic. 2026).
 - Códigos de pedido `NX-####`. El panel admin muestra "🧾 Ver comprobante" (enlace temporal de 5 min).
 
 ## Precio de lista y reseñas

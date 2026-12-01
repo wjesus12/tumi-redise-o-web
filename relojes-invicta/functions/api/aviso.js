@@ -1,6 +1,7 @@
-// Aviso automático al dueño por WhatsApp (CallMeBot) cuando un cliente sube su comprobante.
+// Aviso automático al dueño cuando un cliente sube su comprobante: por Telegram y/o WhatsApp (CallMeBot).
 // Variables en Cloudflare → noctisperu → Settings → Variables and Secrets:
-//   CALLMEBOT_APIKEY (secreto, la da CallMeBot) · CALLMEBOT_PHONE (ej. 51942356571)
+//   Telegram: TELEGRAM_BOT_TOKEN (secreto, lo da @BotFather) · TELEGRAM_CHAT_ID (tu id de chat)
+//   WhatsApp (opcional): CALLMEBOT_APIKEY (secreto) · CALLMEBOT_PHONE (ej. 51942356571)
 // Supabase entrega los datos del pedido UNA sola vez (datos_aviso), así no se repiten avisos.
 import { CONFIG } from '../../js/config.js';
 
@@ -9,7 +10,9 @@ const json = (cuerpo, estado = 200) => new Response(JSON.stringify(cuerpo), {
 });
 
 export async function onRequestPost({ request, env }) {
-  if (!env.CALLMEBOT_APIKEY || !env.CALLMEBOT_PHONE) return json({ ok: false, motivo: 'aviso no configurado' }, 501);
+  const telegram = env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID;
+  const whatsapp = env.CALLMEBOT_APIKEY && env.CALLMEBOT_PHONE;
+  if (!telegram && !whatsapp) return json({ ok: false, motivo: 'aviso no configurado' }, 501);
   let codigo;
   try { codigo = String((await request.json()).codigo || '').trim(); } catch { return json({ ok: false }, 400); }
   if (!/^[A-Z]{2}-\d{3,9}$/.test(codigo)) return json({ ok: false }, 400);
@@ -31,7 +34,13 @@ export async function onRequestPost({ request, env }) {
     'Revisa el comprobante en el panel y confírmale en el transcurso de 1 hora.',
   ].filter(Boolean).join('\n');
 
-  const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(env.CALLMEBOT_PHONE)}&text=${encodeURIComponent(texto)}&apikey=${encodeURIComponent(env.CALLMEBOT_APIKEY)}`;
-  const enviado = await fetch(url).then(x => x.ok).catch(() => false);
-  return json({ ok: enviado });
+  const envios = [];
+  if (telegram) envios.push(fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: texto }),
+  }).then(x => x.ok).catch(() => false));
+  if (whatsapp) envios.push(fetch(`https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(env.CALLMEBOT_PHONE)}&text=${encodeURIComponent(texto)}&apikey=${encodeURIComponent(env.CALLMEBOT_APIKEY)}`)
+    .then(x => x.ok).catch(() => false));
+  const resultados = await Promise.all(envios);
+  return json({ ok: resultados.some(Boolean) });
 }

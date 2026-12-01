@@ -34,7 +34,7 @@ Respeta siempre estas reglas al modificar la tienda (`relojes-invicta/`):
 ## Diseño
 - En celular las etiquetas no van sobre la foto del reloj (se muestran en una línea bajo el nombre).
 - Las fichas se cierran con la X (siempre visible), con Escape o tocando fuera del recuadro.
-- Blanco minimalista con modo oscuro; esquinas de 2px; Bebas Neue + Manrope (acentos Cormorant).
+- Blanco minimalista con modo oscuro en **marino grisáceo** (fondo `#101A2E`, secciones `#16223A`, bordes `#29364F`); halo de la portada plateado en modo oscuro y azul en modo claro; esquinas de 2px; Bebas Neue + Manrope (acentos Cormorant).
 - Negro + plateado (variable CSS `--oro` = plateado por compatibilidad), blanco y acento azul `--azul`; el rojo solo para Black Friday. Sin brillos ni humo sobre los relojes.
 
 ## Probador

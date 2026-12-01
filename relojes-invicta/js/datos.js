@@ -119,7 +119,7 @@ export async function crearPedido(p) {
 
 export function mensajeWhatsApp(pedido, lineas) {
   const L = [];
-  L.push(`Hola AURUM TEMPO 👋 Quiero separar mi pedido *${pedido.codigo}*`);
+  L.push(`Hola Noctis 👋 Quiero separar mi pedido *${pedido.codigo}*`);
   L.push('');
   lineas.forEach(l => L.push(`• ${l.cantidad} × ${l.producto.nombre} (${l.producto.linea})`));
   L.push('');

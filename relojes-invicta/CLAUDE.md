@@ -1,4 +1,4 @@
-# Reglas de negocio de AURUM TEMPO (memoria del proyecto)
+# Reglas de negocio de NOCTIS (antes Aurum Tempo) (memoria del proyecto)
 
 Respeta siempre estas reglas al modificar la tienda (`relojes-invicta/`):
 
@@ -9,7 +9,7 @@ Respeta siempre estas reglas al modificar la tienda (`relojes-invicta/`):
 - Implementado en `etiquetaStock()` (`js/tienda.js`); las unidades se guardan en el campo interno `stock` de `js/productos.js`.
 
 ## Ventas y envíos
-- WhatsApp 51942356571. Mensaje de consulta: "Hola tio Aurum, estoy interesado en adquirir el Invicta [MODELO]".
+- WhatsApp 51942356571. Mensaje de consulta: "Hola tío Noctis, estoy interesado en adquirir el Invicta [MODELO]".
 - Separar con S/ 20 (1 reloj) o S/ 40 (2 o más). Entrega solo por agencia Shalom; envíos diarios a las 7:00 p. m.; se comparte el tracking.
 - Precio: alineado a la competencia directa **orix.pe** (catálogo en orix.pe/products.json). Mismo modelo = mismo precio; si no lo tienen, el precio de su modelo más parecido (misma línea, tamaño y tipo de movimiento). Hoy sus Invicta van de S/ 159 a S/ 459 (mediana S/ 319). `precioFuente` guarda la referencia usada.
 
@@ -26,3 +26,9 @@ Respeta siempre estas reglas al modificar la tienda (`relojes-invicta/`):
 ## Probador
 - Solo relojes con foto frontal oficial, centrados, completos, sin transparencias y nunca tapados por la manga.
 - Cambiar de look no cambia el reloj. Los consejos no mencionan medidas.
+
+## Pendientes (recordar al usuario)
+- **Miniproyecto asistente**: el asistente funciona hoy solo con preguntas frecuentes (sin clave de Anthropic, decisión del usuario). Pendiente: llenarlo de preguntas y respuestas clave para que quede bien informado y, si el usuario quiere, activar la IA más adelante (secreto `ANTHROPIC_API_KEY` en Cloudflare Pages).
+- Logo nuevo para la marca **Noctis** (las 4 propuestas anteriores eran para Aurum Tempo).
+- Enlaces reales de Instagram y TikTok.
+- Dominio propio en Cloudflare (hoy: noctisperu.pages.dev).

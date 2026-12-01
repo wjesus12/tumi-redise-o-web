@@ -1,5 +1,5 @@
 -- ═══════════════════════════════════════════════════════════════
---  AURUM TEMPO · Esquema Supabase (PostgreSQL)
+--  NOCTIS · Esquema Supabase (PostgreSQL)
 --  Ejecuta este archivo completo en: Supabase → SQL Editor → New query
 --  Después ejecuta 02-semilla.sql (productos y cupones).
 -- ═══════════════════════════════════════════════════════════════

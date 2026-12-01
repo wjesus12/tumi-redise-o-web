@@ -1,4 +1,4 @@
-# AURUM TEMPO · Catálogo de relojes Invicta con pedidos por WhatsApp
+# NOCTIS · Catálogo de relojes Invicta con pedidos por WhatsApp
 
 Tienda web para hombres de 18 a 50 años. Incluye catálogo de 58 modelos (unos 70 % deportivos) más accesorios, Black Friday automático, cupones acumulables, carrito, registro de pedidos, CRM de clientes, probador virtual y Concierge con IA.
 
@@ -84,7 +84,7 @@ Los 30 modelos (`js/productos.js`) se tomaron de invicta.com.pe el 26/11/2026, c
 
 ## Aviso legal
 
-El pie de página indica que AURUM TEMPO es un distribuidor independiente, no afiliado a Invicta Watch Group. Las fotos y textos oficiales tienen derechos de autor: úsalos con autorización del distribuidor o reemplázalos por fotos propias cuando tengas stock.
+El pie de página indica que NOCTIS es un distribuidor independiente, no afiliado a Invicta Watch Group. Las fotos y textos oficiales tienen derechos de autor: úsalos con autorización del distribuidor o reemplázalos por fotos propias cuando tengas stock.
 
 ## Estructura
 

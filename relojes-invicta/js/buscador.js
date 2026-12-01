@@ -16,7 +16,7 @@ function cargarGlobales() {
     .catch(() => { globales = []; });
   return cargando;
 }
-const consultaWsp = (m) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Hola tio Aurum, estoy interesado en adquirir el Invicta ${m.nombre}`)}`;
+const consultaWsp = (m) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Hola tío Noctis, estoy interesado en adquirir el Invicta ${m.nombre}`)}`;
 
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').trim();
 const VACIAS = new Set(['reloj', 'relojes', 'relog', 'reloges', 'relojito', 'invicta', 'de', 'del', 'el', 'la', 'los', 'las', 'un', 'una', 'modelo', 'ref', 'referencia', 'para', 'hombre', 'con', 'y', 'quiero', 'busco']);

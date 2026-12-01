@@ -22,15 +22,15 @@ const filtro = { linea: null, cat: 'todos', texto: '', orden: 'destacados', outf
 // ═════════ Inicio ═════════
 async function iniciar() {
   estado.productos = await obtenerProductos();
-  if (modoDemo()) console.info('%cAURUM TEMPO · MODO DEMO (sin Supabase): los pedidos se guardan en este navegador.', 'color:#d4af37');
+  if (modoDemo()) console.info('%cNOCTIS · MODO DEMO (sin Supabase): los pedidos se guardan en este navegador.', 'color:#d4af37');
 
   $('#anio').textContent = new Date().getFullYear();
-  const wsp = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hola AURUM TEMPO, quiero información sobre un reloj Invicta ⌚')}`;
+  const wsp = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hola Noctis, quiero información sobre un reloj Invicta ⌚')}`;
   $('#flotante-wsp').href = wsp;
   $('#link-wsp-footer').href = wsp;
   $('#link-ig').href = CONFIG.instagram;
   $('#link-tt').href = CONFIG.tiktok;
-  $('#link-vip').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hola tio Aurum, quiero unirme a la lista VIP de relojes Invicta')}`;
+  $('#link-vip').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hola tío Noctis, quiero unirme a la lista VIP de relojes Invicta')}`;
   datosEstructurados();
 
   iniciarCuenta();
@@ -267,7 +267,7 @@ export function verDetalle(id) {
   const p = producto(id);
   if (!p) return;
   const specs = Object.entries(p.specs || {}).map(([k, v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('');
-  const consulta = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Hola tio Aurum, estoy interesado en adquirir el Invicta ${p.nombre}`)}`;
+  const consulta = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Hola tío Noctis, estoy interesado en adquirir el Invicta ${p.nombre}`)}`;
   $('#detalle-contenido').innerHTML = `<div class="detalle">
     <div class="detalle-media" data-wow>${media(p)}<span class="hora-real">${p.imagen ? 'Foto oficial del modelo' : 'Marcando la hora real de Lima'}</span></div>
     <div class="detalle-info">
@@ -530,7 +530,7 @@ iniciar();
 function pintarAccesorios() {
   const g = $('#acc-grid'); if (!g) return;
   g.innerHTML = ACCESORIOS.map(a => {
-    const wsp = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Hola tio Aurum, estoy interesado en adquirir el accesorio Invicta ${a.nombre} (${a.ref})`)}`;
+    const wsp = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Hola tío Noctis, estoy interesado en adquirir el accesorio Invicta ${a.nombre} (${a.ref})`)}`;
     return `<article class="acc-card aparecer">
       <div class="acc-media"><img src="${a.imagen}" alt="${esc(a.nombre)}" loading="lazy"></div>
       <div class="acc-cuerpo"><span class="card-linea">Accesorio · ${esc(a.ref)}</span><h3>${esc(a.nombre)}</h3><p>${esc(a.descripcion)}</p>

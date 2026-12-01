@@ -2,7 +2,7 @@
 //  CONFIGURACIÓN DE LA TIENDA — edita solo este archivo
 // ─────────────────────────────────────────────────────────────
 export const CONFIG = {
-  tienda: 'AURUM TEMPO',
+  tienda: 'NOCTIS',
   eslogan: 'Relojes Invicta para hombres que marcan el ritmo',
 
   // WhatsApp de ventas: código de país + número, sin "+" ni espacios.

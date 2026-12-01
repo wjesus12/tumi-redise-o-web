@@ -80,7 +80,7 @@ export const FAQ = [
     tema: 'accesorios',
     claves: ['accesorio', 'estuche', 'maletin', 'maletín', 'caja para relojes', 'winder', 'rotor', 'guardar relojes', 'coleccion', 'colección'],
     pregunta: '¿Venden accesorios?',
-    respuesta: 'Sí. Tenemos el Estuche Dive Impact para 8 relojes Racing Team (S/ 299), el Estuche Dive Impact para 8 relojes negro (S/ 250) y un Winder para 1 reloj automático (S/ 249), que lo mantiene en marcha cuando no lo usas. Los encuentras en la sección Accesorios y los consultas por WhatsApp.',
+    respuesta: 'Sí. Tenemos el Estuche Dive Impact para 8 relojes Racing Team (S/ 329), el Estuche Dive Impact para 8 relojes negro (S/ 299) y un Winder para 1 reloj automático (S/ 199), que lo mantiene en marcha cuando no lo usas. Los encuentras en la sección Accesorios y los consultas por WhatsApp.',
   },
   {
     tema: 'unisex',

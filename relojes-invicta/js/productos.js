@@ -1,6 +1,6 @@
 // Catálogo vigente: modelos del pedido Invicta Stores (28/11/2026).
-// precio = precio oficial de invicta.com.pe; precioFuente "estimado" = no está en la web peruana (costo × 3.75 × 4).
-// Fotos de catálogo propias (fondo blanco) en img/catalogo/. Para cambios usa npm run agregar / quitar o el panel admin.
+// Precios alineados a la competencia orix.pe (01/12/2026): mismo modelo = mismo precio; si no lo tienen, el de su modelo más parecido.
+// precioFuente indica la referencia usada. Para cambios usa npm run agregar / quitar o el panel admin.
 export const PRODUCTOS_OFICIALES = [
  {
   "id": "pro-diver-28003",
@@ -9,7 +9,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "28003",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 349,
+  "precio": 289,
   "bf": 25,
   "etiquetas": [
    "mas-vendido"
@@ -34,7 +34,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "28003"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · Orix Pro Diver Impact 44524/46035 S/ 289",
   "visual": {
    "caja": "acero",
    "esfera": "#123a7a",
@@ -55,7 +55,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "50601",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 599,
+  "precio": 359,
   "bf": 35,
   "etiquetas": [
    "mas-vendido"
@@ -80,7 +80,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable, silicone",
    "Referencia": "50601"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Bolt Nexus X 50582 S/ 359",
   "visual": {
    "caja": "acero",
    "esfera": "#d9dde2",
@@ -101,7 +101,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "23426",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 825,
+  "precio": 395,
   "bf": 25,
   "etiquetas": [
    "mas-vendido"
@@ -127,7 +127,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable, silicone",
    "Referencia": "23426"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · igual: Orix 23426 S/ 395",
   "visual": {
    "caja": "oro",
    "esfera": "#123a7a",
@@ -148,7 +148,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "35129",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 449,
+  "precio": 279,
   "bf": 25,
   "etiquetas": [
    "mas-vendido"
@@ -173,7 +173,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "35129"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Pro Diver 43 mm acero 44706 S/ 279",
   "visual": {
    "caja": "acero",
    "esfera": "#0d0d10",
@@ -194,7 +194,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "46849",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 349,
+  "precio": 289,
   "bf": 25,
   "etiquetas": [
    "mas-vendido"
@@ -220,7 +220,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "46849"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · Orix Speedway Vantage 43 mm S/ 289",
   "visual": {
    "caja": "oro",
    "esfera": "#0d0d10",
@@ -241,7 +241,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "69710",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 449,
+  "precio": 289,
   "bf": 20,
   "etiquetas": [
    "mas-vendido"
@@ -266,7 +266,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "69710"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Racing 44 mm 69734/69736/69740 S/ 289",
   "visual": {
    "caja": "acero",
    "esfera": "#d9dde2",
@@ -287,7 +287,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "70804",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 399,
+  "precio": 349,
   "bf": 20,
   "etiquetas": [
    "mas-vendido"
@@ -312,7 +312,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silica gel",
    "Referencia": "70804"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix S1 Rally 42 mm 70146/70147 S/ 349",
   "visual": {
    "caja": "acero",
    "esfera": "#0d0d10",
@@ -333,7 +333,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "47165",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 500,
+  "precio": 279,
   "bf": 30,
   "etiquetas": [
    "mas-vendido"
@@ -358,7 +358,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "47165"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · Orix Pro Diver 43 mm acero 44706 S/ 279",
   "visual": {
    "caja": "acero",
    "esfera": "#0d0d10",
@@ -379,7 +379,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "69797",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 599,
+  "precio": 359,
   "bf": 40,
   "etiquetas": [],
   "descripcion": "El icónico cable trenzado de la línea Bolt: una escultura de acero para quien no pasa desapercibido. Esfera plateado, caja de 52 mm y resistencia al agua de 30 m.",
@@ -401,7 +401,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "69797"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Bolt Nexus X 50582 S/ 359",
   "visual": {
    "caja": "acero",
    "esfera": "#d9dde2",
@@ -422,7 +422,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "50807",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 549,
+  "precio": 329,
   "bf": 30,
   "etiquetas": [],
   "descripcion": "Inspirado en las pistas: taquímetro, subesferas y espíritu de alta velocidad. Esfera negro, rojo, verde, caja de 40 mm y resistencia al agua de 100 m.",
@@ -445,7 +445,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Leather, nylon",
    "Referencia": "50807"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · cronógrafo Speedway, entre Vantage S/ 289 y Nacrite S/ 395",
   "visual": {
    "caja": "acero",
    "esfera": "#0d0d10",
@@ -466,7 +466,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "70724",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 449,
+  "precio": 289,
   "bf": 30,
   "etiquetas": [],
   "descripcion": "Diseño de competición con colores de pista: deportivo, liviano y con actitud. Esfera azul, caja de 40 mm y resistencia al agua de 30 m.",
@@ -489,7 +489,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silica gel",
    "Referencia": "70724"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Racing 44 mm S/ 289",
   "visual": {
    "caja": "acero",
    "esfera": "#123a7a",
@@ -510,7 +510,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "49980",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 449,
+  "precio": 369,
   "bf": 35,
   "etiquetas": [],
   "descripcion": "Espíritu de rally: caja escultórica, actitud deportiva y diseño que se roba las miradas. Esfera verde, transparent, caja de 47 mm y resistencia al agua de 30 m.",
@@ -532,7 +532,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "49980"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix S1 Rally Kinesia 45483 S/ 369",
   "visual": {
    "caja": "acero",
    "esfera": "#2f4a2a",
@@ -553,7 +553,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "49361",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 850,
+  "precio": 329,
   "bf": 15,
   "etiquetas": [],
   "descripcion": "Inspirado en las pistas: taquímetro, subesferas y espíritu de alta velocidad. Esfera negro, caja de 44 mm y resistencia al agua de 50 m.",
@@ -576,7 +576,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "49361"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · Orix Speedway GearShift 49363 S/ 329",
   "visual": {
    "caja": "acero",
    "esfera": "#0d0d10",
@@ -597,7 +597,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "47548",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 600,
+  "precio": 329,
   "bf": 40,
   "etiquetas": [],
   "descripcion": "Diseño de competición con colores de pista: deportivo, liviano y con actitud. Esfera azul, caja de 44 mm y resistencia al agua de 50 m.",
@@ -620,7 +620,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "47548"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · Orix Speedway GearShift 49363 S/ 329 (acero 44 mm)",
   "visual": {
    "caja": "acero",
    "esfera": "#123a7a",
@@ -641,7 +641,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "44614",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 449,
+  "precio": 295,
   "bf": 30,
   "etiquetas": [],
   "descripcion": "Inspirado en la aviación: lectura clara, carácter piloto y robustez para el día a día. Esfera rojo, oro, caja de 50 mm y resistencia al agua de 100 m.",
@@ -665,7 +665,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "44614"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Aviator Skyshock 39297/33038 S/ 295",
   "visual": {
    "caja": "oro",
    "esfera": "#8b1520",
@@ -686,7 +686,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "70087",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 449,
+  "precio": 289,
   "bf": 30,
   "etiquetas": [],
   "descripcion": "Inspirado en las pistas: taquímetro, subesferas y espíritu de alta velocidad. Esfera azul, caja de 42 mm y resistencia al agua de 30 m.",
@@ -709,7 +709,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "70087"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Speedway Vantage S/ 289",
   "visual": {
    "caja": "acero",
    "esfera": "#123a7a",
@@ -730,7 +730,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "69707",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 1100,
+  "precio": 289,
   "bf": 35,
   "etiquetas": [],
   "descripcion": "Diseño de competición con colores de pista: deportivo, liviano y con actitud. Esfera plateado, caja de 43.2 mm y resistencia al agua de 50 m.",
@@ -753,7 +753,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "69707"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · Orix Racing 44 mm 69734/69736/69740 S/ 289",
   "visual": {
    "caja": "acero",
    "esfera": "#d9dde2",
@@ -774,7 +774,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "69739",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 449,
+  "precio": 289,
   "bf": 15,
   "etiquetas": [],
   "descripcion": "Diseño de competición con colores de pista: deportivo, liviano y con actitud. Esfera plateado, caja de 44.3 mm y resistencia al agua de 50 m.",
@@ -797,7 +797,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "69739"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Racing 44 mm 69734/69736/69740 S/ 289",
   "visual": {
    "caja": "acero",
    "esfera": "#d9dde2",
@@ -818,7 +818,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "69775",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 449,
+  "precio": 269,
   "bf": 40,
   "etiquetas": [],
   "descripcion": "Diseño de competición con colores de pista: deportivo, liviano y con actitud. Esfera antique matte, caja de 39.5 mm y resistencia al agua de 50 m.",
@@ -841,7 +841,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "69775"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Racing 40 mm unisex, debajo de Racing 44 mm S/ 289",
   "visual": {
    "caja": "acero",
    "esfera": "#111316",
@@ -862,7 +862,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "69738",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 449,
+  "precio": 289,
   "bf": 25,
   "etiquetas": [],
   "descripcion": "Diseño de competición con colores de pista: deportivo, liviano y con actitud. Esfera plateado, caja de 44.3 mm y resistencia al agua de 50 m.",
@@ -885,7 +885,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "69738"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Racing 44 mm 69734/69736/69740 S/ 289",
   "visual": {
    "caja": "acero",
    "esfera": "#d9dde2",
@@ -906,7 +906,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "69736",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 449,
+  "precio": 289,
   "bf": 30,
   "etiquetas": [],
   "descripcion": "Diseño de competición con colores de pista: deportivo, liviano y con actitud. Esfera plateado, caja de 44.3 mm y resistencia al agua de 50 m.",
@@ -929,7 +929,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "69736"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · igual: Orix 69736 S/ 289",
   "visual": {
    "caja": "negro",
    "esfera": "#d9dde2",
@@ -950,7 +950,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "69676",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 449,
+  "precio": 289,
   "bf": 25,
   "etiquetas": [],
   "descripcion": "Diseño de competición con colores de pista: deportivo, liviano y con actitud. Esfera plateado, caja de 43.5 mm y resistencia al agua de 50 m.",
@@ -973,7 +973,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "69676"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Racing 44 mm 69734/69736/69740 S/ 289",
   "visual": {
    "caja": "acero",
    "esfera": "#d9dde2",
@@ -994,7 +994,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "48709",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 1749,
+  "precio": 349,
   "bf": 20,
   "etiquetas": [],
   "descripcion": "Diseño de competición con colores de pista: deportivo, liviano y con actitud. Esfera azul, gris, caja de 48.5 mm y resistencia al agua de 30 m.",
@@ -1018,7 +1018,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "48709"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · Orix Racing Cyclone 48714/48719/48720 S/ 349",
   "visual": {
    "caja": "oro",
    "esfera": "#123a7a",
@@ -1039,7 +1039,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "47222",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 500,
+  "precio": 289,
   "bf": 35,
   "etiquetas": [],
   "descripcion": "El buceador que hizo legendaria a Invicta: bisel giratorio, lectura nítida y presencia absoluta en la muñeca. Esfera azul, caja de 48 mm y resistencia al agua de 30 m.",
@@ -1062,7 +1062,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "47222"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · Orix Pro Diver 48 mm 49835 S/ 289",
   "visual": {
    "caja": "acero",
    "esfera": "#123a7a",
@@ -1083,7 +1083,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "30112",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 630,
+  "precio": 289,
   "bf": 15,
   "etiquetas": [],
   "descripcion": "El buceador que hizo legendaria a Invicta: bisel giratorio, lectura nítida y presencia absoluta en la muñeca. Esfera gris, caja de 50 mm y resistencia al agua de 100 m.",
@@ -1106,7 +1106,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "30112"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · Orix Pro Diver Impact 44524 S/ 289",
   "visual": {
    "caja": "acero",
    "esfera": "#3a3d42",
@@ -1127,7 +1127,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "70843",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 449,
+  "precio": 349,
   "bf": 40,
   "etiquetas": [],
   "descripcion": "Espíritu de rally: caja escultórica, actitud deportiva y diseño que se roba las miradas. Esfera negro, caja de 43 mm y resistencia al agua de 30 m.",
@@ -1150,7 +1150,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "70843"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix S1 Rally 42 mm 70146/70147 S/ 349",
   "visual": {
    "caja": "acero",
    "esfera": "#0d0d10",
@@ -1171,7 +1171,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "69667",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 449,
+  "precio": 289,
   "bf": 25,
   "etiquetas": [],
   "descripcion": "Diseño de competición con colores de pista: deportivo, liviano y con actitud. Esfera plateado, caja de 43.5 mm y resistencia al agua de 50 m.",
@@ -1194,7 +1194,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "69667"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Racing 44 mm 69734/69736/69740 S/ 289",
   "visual": {
    "caja": "acero",
    "esfera": "#d9dde2",
@@ -1215,7 +1215,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "69658",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 449,
+  "precio": 289,
   "bf": 30,
   "etiquetas": [],
   "descripcion": "Diseño de competición con colores de pista: deportivo, liviano y con actitud. Esfera plateado, caja de 43.5 mm y resistencia al agua de 50 m.",
@@ -1238,7 +1238,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "69658"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Racing 44 mm 69734/69736/69740 S/ 289",
   "visual": {
    "caja": "negro",
    "esfera": "#d9dde2",
@@ -1259,7 +1259,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "70826",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 399,
+  "precio": 349,
   "bf": 35,
   "etiquetas": [],
   "descripcion": "Espíritu de rally: caja escultórica, actitud deportiva y diseño que se roba las miradas. Esfera verde, caja de 43 mm y resistencia al agua de 30 m.",
@@ -1282,7 +1282,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silica gel",
    "Referencia": "70826"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix S1 Rally 42 mm 70146/70147 S/ 349",
   "visual": {
    "caja": "acero",
    "esfera": "#2f4a2a",
@@ -1303,7 +1303,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "70827",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 399,
+  "precio": 349,
   "bf": 40,
   "etiquetas": [],
   "descripcion": "Espíritu de rally: caja escultórica, actitud deportiva y diseño que se roba las miradas. Esfera blanco, caja de 43 mm y resistencia al agua de 30 m.",
@@ -1326,7 +1326,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silica gel",
    "Referencia": "70827"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix S1 Rally 42 mm 70146/70147 S/ 349",
   "visual": {
    "caja": "acero",
    "esfera": "#eeeae2",
@@ -1347,7 +1347,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "70822",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 399,
+  "precio": 349,
   "bf": 25,
   "etiquetas": [],
   "descripcion": "Espíritu de rally: caja escultórica, actitud deportiva y diseño que se roba las miradas. Esfera negro, caja de 43 mm y resistencia al agua de 30 m.",
@@ -1370,7 +1370,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silica gel",
    "Referencia": "70822"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix S1 Rally 42 mm 70146/70147 S/ 349",
   "visual": {
    "caja": "negro",
    "esfera": "#0d0d10",
@@ -1391,7 +1391,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "50987",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 399,
+  "precio": 289,
   "bf": 20,
   "etiquetas": [],
   "descripcion": "Inspirado en las pistas: taquímetro, subesferas y espíritu de alta velocidad. Esfera gradient, verde, dark verde, caja de 42 mm y resistencia al agua de 30 m.",
@@ -1414,7 +1414,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "50987"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Speedway Vantage S/ 289",
   "visual": {
    "caja": "acero",
    "esfera": "#2f4a2a",
@@ -1435,7 +1435,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "69982",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 399,
+  "precio": 349,
   "bf": 35,
   "etiquetas": [],
   "descripcion": "Espíritu de rally: caja escultórica, actitud deportiva y diseño que se roba las miradas. Esfera negro, caja de 43 mm y resistencia al agua de 30 m.",
@@ -1458,7 +1458,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "69982"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix S1 Rally 42 mm 70146/70147 S/ 349",
   "visual": {
    "caja": "negro",
    "esfera": "#0d0d10",
@@ -1479,7 +1479,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "10664",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 399,
+  "precio": 269,
   "bf": 15,
   "etiquetas": [],
   "descripcion": "El buceador que hizo legendaria a Invicta: bisel giratorio, lectura nítida y presencia absoluta en la muñeca. Esfera azul, caja de 37.5 mm y resistencia al agua de 200 m.",
@@ -1502,7 +1502,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "10664"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Pro Diver Aurenova 40 mm S/ 269",
   "visual": {
    "caja": "acero",
    "esfera": "#123a7a",
@@ -1523,7 +1523,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "48856",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 299,
+  "precio": 295,
   "bf": 40,
   "etiquetas": [],
   "descripcion": "Inspirado en la aviación: lectura clara, carácter piloto y robustez para el día a día. Esfera light azul, caja de 45 mm y resistencia al agua de 100 m.",
@@ -1546,7 +1546,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "48856"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · Orix Aviator Skyshock S/ 295",
   "visual": {
    "caja": "acero",
    "esfera": "#123a7a",
@@ -1567,7 +1567,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "49077",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 349,
+  "precio": 295,
   "bf": 25,
   "etiquetas": [],
   "descripcion": "Inspirado en la aviación: lectura clara, carácter piloto y robustez para el día a día. Esfera verde, caja de 45 mm y resistencia al agua de 100 m.",
@@ -1591,7 +1591,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "49077"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · Orix Aviator Skyshock S/ 295",
   "visual": {
    "caja": "oro",
    "esfera": "#2f4a2a",
@@ -1612,7 +1612,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "47168",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 399,
+  "precio": 289,
   "bf": 30,
   "etiquetas": [],
   "descripcion": "El buceador que hizo legendaria a Invicta: bisel giratorio, lectura nítida y presencia absoluta en la muñeca. Esfera negro, caja de 43 mm y resistencia al agua de 100 m.",
@@ -1636,7 +1636,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "47168"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Pro Diver 43 mm dorado 47178 S/ 289",
   "visual": {
    "caja": "oro",
    "esfera": "#0d0d10",
@@ -1657,7 +1657,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "48913",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 349,
+  "precio": 289,
   "bf": 25,
   "etiquetas": [],
   "descripcion": "Inspirado en las pistas: taquímetro, subesferas y espíritu de alta velocidad. Esfera light azul, caja de 42 mm y resistencia al agua de 30 m.",
@@ -1680,7 +1680,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "48913"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · Orix Speedway Vantage S/ 289",
   "visual": {
    "caja": "acero",
    "esfera": "#123a7a",
@@ -1701,7 +1701,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "47171",
   "categoria": "deportivo",
   "movimiento": "Cuarzo",
-  "precio": 299,
+  "precio": 289,
   "bf": 30,
   "etiquetas": [],
   "descripcion": "El buceador que hizo legendaria a Invicta: bisel giratorio, lectura nítida y presencia absoluta en la muñeca. Esfera charcoal, caja de 43 mm y resistencia al agua de 100 m.",
@@ -1725,7 +1725,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "47171"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · Orix Pro Diver 43 mm dorado 47178 S/ 289",
   "visual": {
    "caja": "oro",
    "esfera": "#111316",
@@ -1746,7 +1746,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "70772",
   "categoria": "formal",
   "movimiento": "Automático",
-  "precio": 599,
+  "precio": 449,
   "bf": 30,
   "etiquetas": [],
   "descripcion": "Elegancia clásica para el traje y las grandes ocasiones, sin perder carácter. Esfera azul, caja de 41.3 mm y resistencia al agua de 30 m.",
@@ -1769,7 +1769,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "70772"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · automático: Orix Pro Diver Forge automático S/ 449",
   "visual": {
    "caja": "acero",
    "esfera": "#123a7a",
@@ -1790,7 +1790,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "69452",
   "categoria": "formal",
   "movimiento": "Automático",
-  "precio": 599,
+  "precio": 449,
   "bf": 20,
   "etiquetas": [],
   "descripcion": "Esfera esqueleto que deja ver el corazón mecánico: una pieza de arte en tu muñeca. Esfera negro, caja de 43 mm y resistencia al agua de 30 m.",
@@ -1813,7 +1813,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "69452"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · automático esqueleto: Orix automático S/ 449",
   "visual": {
    "caja": "acero",
    "esfera": "#0d0d10",
@@ -1834,7 +1834,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "49500",
   "categoria": "formal",
   "movimiento": "Automático",
-  "precio": 925,
+  "precio": 449,
   "bf": 15,
   "etiquetas": [],
   "descripcion": "Esfera esqueleto que deja ver el corazón mecánico: una pieza de arte en tu muñeca. Esfera negro, caja de 43 mm y resistencia al agua de 30 m.",
@@ -1857,7 +1857,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "49500"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · automático esqueleto: Orix automático S/ 449",
   "visual": {
    "caja": "acero",
    "esfera": "#0d0d10",
@@ -1878,7 +1878,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "70919",
   "categoria": "formal",
   "movimiento": "Cuarzo",
-  "precio": 449,
+  "precio": 269,
   "bf": 25,
   "etiquetas": [],
   "descripcion": "Elegancia clásica para el traje y las grandes ocasiones, sin perder carácter. Esfera plateado, caja de 41 mm y resistencia al agua de 30 m.",
@@ -1901,7 +1901,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "70919"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Specialty 40 mm 49346 S/ 269",
   "visual": {
    "caja": "acero",
    "esfera": "#d9dde2",
@@ -1922,7 +1922,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "70923",
   "categoria": "formal",
   "movimiento": "Cuarzo",
-  "precio": 449,
+  "precio": 269,
   "bf": 20,
   "etiquetas": [],
   "descripcion": "Elegancia clásica para el traje y las grandes ocasiones, sin perder carácter. Esfera azul, caja de 40 mm y resistencia al agua de 30 m.",
@@ -1945,7 +1945,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "70923"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Specialty 40 mm 49346 S/ 269",
   "visual": {
    "caja": "oro",
    "esfera": "#123a7a",
@@ -1966,7 +1966,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "43934",
   "categoria": "formal",
   "movimiento": "Cuarzo",
-  "precio": 449,
+  "precio": 269,
   "bf": 30,
   "etiquetas": [],
   "descripcion": "Elegancia clásica para el traje y las grandes ocasiones, sin perder carácter. Esfera negro, caja de 40 mm y resistencia al agua de 50 m.",
@@ -1989,7 +1989,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "43934"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Specialty 40 mm 49346 S/ 269",
   "visual": {
    "caja": "acero",
    "esfera": "#0d0d10",
@@ -2010,7 +2010,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "49673",
   "categoria": "formal",
   "movimiento": "Cuarzo",
-  "precio": 449,
+  "precio": 289,
   "bf": 25,
   "etiquetas": [],
   "descripcion": "Elegancia clásica para el traje y las grandes ocasiones, sin perder carácter. Esfera azul, caja de 43 mm y resistencia al agua de 50 m.",
@@ -2033,7 +2033,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "49673"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Specialty Westbridge/Striad 43 mm S/ 289",
   "visual": {
    "caja": "acero",
    "esfera": "#123a7a",
@@ -2054,7 +2054,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "47478",
   "categoria": "formal",
   "movimiento": "Cuarzo",
-  "precio": 499,
+  "precio": 289,
   "bf": 30,
   "etiquetas": [],
   "descripcion": "Elegancia clásica para el traje y las grandes ocasiones, sin perder carácter. Esfera negro, caja de 43 mm y resistencia al agua de 50 m.",
@@ -2077,7 +2077,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "47478"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · Orix Specialty 43 mm S/ 289",
   "visual": {
    "caja": "acero",
    "esfera": "#0d0d10",
@@ -2098,7 +2098,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "70895",
   "categoria": "formal",
   "movimiento": "Cuarzo",
-  "precio": 399,
+  "precio": 249,
   "bf": 15,
   "etiquetas": [],
   "descripcion": "Elegancia clásica para el traje y las grandes ocasiones, sin perder carácter. Esfera azul, caja de 46 mm y resistencia al agua de 30 m.",
@@ -2121,7 +2121,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "70895"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Specialty 47 mm 69792 S/ 229–269",
   "visual": {
    "caja": "acero",
    "esfera": "#123a7a",
@@ -2142,7 +2142,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "50111",
   "categoria": "formal",
   "movimiento": "Cuarzo",
-  "precio": 675,
+  "precio": 269,
   "bf": 30,
   "etiquetas": [],
   "descripcion": "Brillo y delicadeza en tono joya: elegante, versátil y perfecto para regalar. Esfera oro rosa, caja de 38 mm y resistencia al agua de 50 m. Modelo unisex de 38 mm.",
@@ -2165,7 +2165,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "50111"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · Orix reloj dama Wildflower/Stratford S/ 239–289",
   "visual": {
    "caja": "rosa",
    "esfera": "#d9c48f",
@@ -2186,7 +2186,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "50109",
   "categoria": "formal",
   "movimiento": "Cuarzo",
-  "precio": 399,
+  "precio": 269,
   "bf": 25,
   "etiquetas": [],
   "descripcion": "Brillo y delicadeza en tono joya: elegante, versátil y perfecto para regalar. Esfera oro, caja de 38 mm y resistencia al agua de 50 m. Modelo unisex de 38 mm.",
@@ -2209,7 +2209,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "50109"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix reloj dama S/ 239–289",
   "visual": {
    "caja": "oro",
    "esfera": "#d9c48f",
@@ -2230,7 +2230,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "69722",
   "categoria": "formal",
   "movimiento": "Cuarzo",
-  "precio": 399,
+  "precio": 269,
   "bf": 30,
   "etiquetas": [],
   "descripcion": "Elegancia clásica para el traje y las grandes ocasiones, sin perder carácter. Esfera verde, caja de 40 mm y resistencia al agua de 50 m.",
@@ -2253,7 +2253,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "69722"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Specialty 40 mm 49346 S/ 269",
   "visual": {
    "caja": "oro",
    "esfera": "#2f4a2a",
@@ -2274,7 +2274,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "70053",
   "categoria": "formal",
   "movimiento": "Cuarzo",
-  "precio": 399,
+  "precio": 269,
   "bf": 25,
   "etiquetas": [],
   "descripcion": "Elegancia clásica para el traje y las grandes ocasiones, sin perder carácter. Esfera negro, caja de 40 mm y resistencia al agua de 30 m.",
@@ -2297,7 +2297,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "70053"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Specialty 40 mm 49346 S/ 269",
   "visual": {
    "caja": "negro",
    "esfera": "#0d0d10",
@@ -2318,7 +2318,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "70890",
   "categoria": "formal",
   "movimiento": "Cuarzo",
-  "precio": 349,
+  "precio": 249,
   "bf": 30,
   "etiquetas": [],
   "descripcion": "Elegancia clásica para el traje y las grandes ocasiones, sin perder carácter. Esfera negro, caja de 46 mm y resistencia al agua de 30 m.",
@@ -2341,7 +2341,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "70890"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Specialty 47 mm 69792 S/ 229–269",
   "visual": {
    "caja": "negro",
    "esfera": "#0d0d10",
@@ -2362,7 +2362,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "69013",
   "categoria": "formal",
   "movimiento": "Cuarzo",
-  "precio": 525,
+  "precio": 269,
   "bf": 20,
   "etiquetas": [],
   "descripcion": "Elegancia clásica para el traje y las grandes ocasiones, sin perder carácter. Esfera blanco, caja de 40 mm y resistencia al agua de 30 m.",
@@ -2385,7 +2385,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "69013"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · Orix Specialty 40 mm 49346 S/ 269",
   "visual": {
    "caja": "acero",
    "esfera": "#eeeae2",
@@ -2406,7 +2406,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "69004",
   "categoria": "formal",
   "movimiento": "Cuarzo",
-  "precio": 525,
+  "precio": 269,
   "bf": 35,
   "etiquetas": [],
   "descripcion": "Elegancia clásica para el traje y las grandes ocasiones, sin perder carácter. Esfera verde, oro, caja de 40 mm y resistencia al agua de 30 m.",
@@ -2429,7 +2429,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "69004"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · Orix Specialty 40 mm 49346 S/ 269",
   "visual": {
    "caja": "oro",
    "esfera": "#2f4a2a",
@@ -2450,7 +2450,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "69864",
   "categoria": "formal",
   "movimiento": "Cuarzo",
-  "precio": 349,
+  "precio": 269,
   "bf": 15,
   "etiquetas": [],
   "descripcion": "Elegancia clásica para el traje y las grandes ocasiones, sin perder carácter. Esfera negro, caja de 40 mm y resistencia al agua de 30 m.",
@@ -2473,7 +2473,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "69864"
   },
-  "precioFuente": "estimado",
+  "precioFuente": "orix.pe · Orix Specialty 40 mm 49346 S/ 269",
   "visual": {
    "caja": "oro",
    "esfera": "#0d0d10",
@@ -2494,7 +2494,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "12847",
   "categoria": "formal",
   "movimiento": "Cuarzo",
-  "precio": 450,
+  "precio": 289,
   "bf": 40,
   "etiquetas": [],
   "descripcion": "Elegancia clásica para el traje y las grandes ocasiones, sin perder carácter. Esfera azul, blanco, caja de 45 mm y resistencia al agua de 100 m.",
@@ -2517,7 +2517,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Silicona",
    "Referencia": "12847"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · Orix Specialty 43 mm S/ 289",
   "visual": {
    "caja": "acero",
    "esfera": "#123a7a",
@@ -2538,7 +2538,7 @@ export const PRODUCTOS_OFICIALES = [
   "ref": "69016",
   "categoria": "formal",
   "movimiento": "Cuarzo",
-  "precio": 525,
+  "precio": 269,
   "bf": 25,
   "etiquetas": [],
   "descripcion": "Elegancia clásica para el traje y las grandes ocasiones, sin perder carácter. Esfera verde, caja de 40 mm y resistencia al agua de 30 m.",
@@ -2561,7 +2561,7 @@ export const PRODUCTOS_OFICIALES = [
    "Correa": "Acero inoxidable",
    "Referencia": "69016"
   },
-  "precioFuente": "invicta.com.pe",
+  "precioFuente": "orix.pe · Orix Specialty 40 mm 49346 S/ 269",
   "visual": {
    "caja": "acero",
    "esfera": "#2f4a2a",

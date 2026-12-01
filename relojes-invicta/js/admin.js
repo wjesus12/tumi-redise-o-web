@@ -151,7 +151,7 @@ function pedidos() {
         <td><b>${esc(p.codigo)}</b><div class="sub">${fecha(p.creado)}</div></td>
         <td>${esc(p.cliente?.nombre)}<div class="sub">${esc(p.cliente?.telefono)}</div></td>
         <td>${(p.items || []).map(i => `${i.cantidad}× ${esc(i.nombre)}`).join('<br>')}${p.notas ? `<div class="sub">📝 ${esc(p.notas)}</div>` : ''}</td>
-        <td><b>${soles(p.total)}</b><div class="sub">${p.cupon ? `Cupón ${esc(p.cupon)} · ` : ''}Adelanto ${soles(p.adelanto)} · Saldo ${soles(p.saldo)}</div></td>
+        <td><b>${soles(p.total)}</b><div class="sub">${p.cupon ? `Cupón ${esc(p.cupon)} · ` : ''}Adelanto ${soles(p.adelanto)}${p.entrega?.zona === 'provincia' ? ' (provincia)' : ''} · Saldo ${soles(p.saldo)}</div>${p.comprobante ? `<button class="mini-btn" data-comp="${esc(p.comprobante)}">🧾 Ver comprobante</button>` : '<div class="sub" style="color:var(--rojo)">Sin comprobante</div>'}</td>
         <td>${esc(p.entrega?.agencia)}<div class="sub">${esc([p.entrega?.sede, p.entrega?.distrito, p.entrega?.provincia, p.entrega?.departamento].filter(Boolean).join(', '))}${p.entrega?.muneca ? ` · ⌚ ${esc(p.entrega.muneca)}` : ''}</div></td>
         <td><select class="sel-estado" data-codigo="${esc(p.codigo)}" data-id="${esc(p.id || p.codigo)}">${Object.entries(ESTADOS).map(([k, v]) => `<option value="${k}" ${k === p.estado ? 'selected' : ''}>${v}</option>`).join('')}</select></td>
         <td><a class="mini-btn wsp" target="_blank" rel="noopener" href="${wspCliente(p.cliente?.telefono, `Hola ${p.cliente?.nombre?.split(' ')[0] || ''}, te escribimos de ${CONFIG.tienda} por tu pedido ${p.codigo}. `)}">WhatsApp</a></td>
@@ -284,3 +284,11 @@ function resenas() {
     toast('Guardado ✓'); await cargar(); pintar();
   };
 }
+
+// Comprobante de pago: enlace temporal (5 minutos) a la carpeta privada
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-comp]'); if (!b || !sb) return;
+  const { data, error } = await sb.storage.from('comprobantes').createSignedUrl(b.dataset.comp, 300);
+  if (error) return toast('No se pudo abrir el comprobante: ' + error.message);
+  window.open(data.signedUrl, '_blank', 'noopener');
+});

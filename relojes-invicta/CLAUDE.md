@@ -20,6 +20,13 @@ Respeta siempre estas reglas al modificar la tienda (`relojes-invicta/`):
 - Adelanto para separar (Yape, depósito o transferencia): **Lima Metropolitana S/ 20** (1 reloj) / **S/ 40** (2 o más); **provincia S/ 25** / **S/ 50** (2 o más). En el formulario el cliente elige dónde recoge (`CONFIG.adelantos`). Entrega solo por agencia Shalom; envíos diarios a las 7:00 p. m.; se comparte el tracking.
 - Precio: alineado a la competencia directa **orix.pe** (catálogo en orix.pe/products.json). Mismo modelo = mismo precio; si no lo tienen, el precio de su modelo más parecido (misma línea, tamaño y tipo de movimiento). Hoy sus Invicta van de S/ 159 a S/ 459 (mediana S/ 319). `precioFuente` guarda la referencia usada.
 
+## Separación con comprobante (Supabase)
+- Supabase: proyecto **noctis-tienda** (São Paulo), `https://ahtjfzvjydyglmqumxzn.supabase.co`, clave pública en `js/config.js`. Instalador: `supabase/instalar-todo.sql` (`npm run sql`).
+- Pago del adelanto (se muestra en el formulario, `CONFIG.pago`): **Yape 942356571**; **BCP cuenta en soles 19139976864068**; **CCI 00219113997686406857**.
+- El cliente llena sus datos, paga y **sube su comprobante (JPG/PNG/PDF, máx. 5 MB)** a la carpeta privada `comprobantes/<código>/`. Mensaje final: "Revisaremos tu pago y nos comunicaremos contigo para confirmar tu pedido en el transcurso de 1 hora".
+- Aviso automático al dueño por WhatsApp con CallMeBot (`functions/api/aviso.js`, secretos `CALLMEBOT_APIKEY` y `CALLMEBOT_PHONE` en Cloudflare); se envía una sola vez por pedido.
+- Códigos de pedido `NX-####`. El panel admin muestra "🧾 Ver comprobante" (enlace temporal de 5 min).
+
 ## Precio de lista y reseñas
 - `precioLista` = **50 %** del precio sugerido oficial de Invicta (invictawatch.com, USD × 3.75 × 0.5), decisión del dueño para una referencia realista en Perú; se muestra tachado con el % de ahorro y la ficha explica cómo se calcula. Nunca inventar un "antes".
 - Reseñas solo reales, en la **sección "Reseñas"** al final de la página (enlace en el menú). Se envían como pendientes y se publican al aprobarlas en el panel admin (pestaña Reseñas). Nunca crear reseñas ficticias.

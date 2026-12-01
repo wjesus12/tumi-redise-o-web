@@ -18,6 +18,21 @@ export async function supabase() {
   return _sb;
 }
 
+// ── Comprobante de pago: se sube a la carpeta privada y se asocia al pedido ──
+export async function subirComprobante(codigo, archivo) {
+  const sb = await supabase().catch(() => null);
+  if (!sb) return { ok: true, demo: true };
+  const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'application/pdf': 'pdf' }[archivo.type] || 'bin';
+  const ruta = `${codigo}/comprobante-${Date.now()}.${ext}`;
+  const { error } = await sb.storage.from('comprobantes').upload(ruta, archivo, { contentType: archivo.type, upsert: false });
+  if (error) throw new Error(error.message);
+  const { data, error: e2 } = await sb.rpc('adjuntar_comprobante', { p_codigo: codigo, p_ruta: ruta });
+  if (e2) throw new Error(e2.message);
+  // Aviso automático al dueño por WhatsApp (si no está configurado, no pasa nada)
+  fetch(CONFIG.avisoEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo }) }).catch(() => {});
+  return { ok: !!data };
+}
+
 // ── Almacenamiento local seguro ──
 export const local = {
   leer(clave, defecto) { try { const v = localStorage.getItem(clave); return v ? JSON.parse(v) : defecto; } catch { return defecto; } },

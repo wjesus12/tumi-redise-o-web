@@ -12,8 +12,9 @@ export const CONFIG = {
   locale: 'es-PE',
 
   // Supabase (Project Settings → API). Vacío = MODO DEMO (pedidos en el navegador)
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  // Clave PÚBLICA (publishable): puede ir en la web; la seguridad la dan las reglas RLS de la base.
+  supabaseUrl: 'https://ahtjfzvjydyglmqumxzn.supabase.co',
+  supabaseAnonKey: 'sb_publishable_WqNNYBrDOAs3-Z-aCwrM3Q_VRU521dh',
 
   // Asistente IA (función Netlify). Si no responde, el Concierge usa las FAQ locales.
   conciergeEndpoint: '/api/concierge',
@@ -26,6 +27,13 @@ export const CONFIG = {
   },
   adelanto: 20,          // "desde" (Lima, 1 reloj) para textos generales
   adelantoMultiple: 40,  // "desde" (Lima, 2 o más) para textos generales
+  // Datos para pagar el adelanto (se muestran en el formulario de separación)
+  pago: {
+    yape: '942356571',
+    titularYape: '',          // ej. 'Wilmer P.' (opcional)
+    banco: { nombre: 'BCP', tipo: 'Cuenta en soles', cuenta: '19139976864068', cci: '00219113997686406857', titular: '' },
+  },
+  avisoEndpoint: '/api/aviso', // aviso automático por WhatsApp al dueño (Cloudflare + CallMeBot)
   agencias: ['Shalom'],  // entrega exclusiva por Shalom
   horaEnvio: '7:00 p. m.',
   plazoEntrega: 'envío diario a las 7:00 p. m. por Shalom',

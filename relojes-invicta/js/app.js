@@ -2,7 +2,7 @@ import { CONFIG, estadoBlackFriday, soles, modoDemo } from './config.js';
 import { LINEAS, CUPONES } from './catalogo.js';
 import { FAQ } from './conocimiento.js';
 import { iniciarTicTac } from './reloj-svg.js';
-import { obtenerProductos, calcularTotales, validarCupon, crearPedido, mensajeWhatsApp, local } from './datos.js';
+import { obtenerProductos, calcularTotales, validarCupon, crearPedido, mensajeWhatsApp, local, subirComprobante } from './datos.js';
 import {
   estado, alCambiar, $, $$, esc, producto, media, preciosHTML, precio, agregar, cambiarCantidad, quitar, vaciar,
   lineasCarrito, cantidadCarrito, alternarFavorito, toast, abrir, cerrar, bfActivo, etiquetaStock, descuento,
@@ -415,7 +415,7 @@ function abrirCheckout() {
   $('#checkout-contenido').innerHTML = `<div class="checkout">
     <span class="eyebrow">Último paso</span>
     <h2 class="titulo">Separa tu reloj</h2>
-    <p style="color:var(--gris)">Registramos tu pedido y te llevamos a WhatsApp para separarlo con <b id="ck-adelanto-txt">${soles(t.adelanto)}</b>.</p>
+    <p style="color:var(--gris)">Completa tus datos, paga el adelanto de <b id="ck-adelanto-txt">${soles(t.adelanto)}</b> y sube tu comprobante para separar tu reloj.</p>
     <div class="checkout-grid">
       <form id="form-pedido" class="form-grid" novalidate>
         <div class="campo full"><label for="f-nombre">Nombre y apellido *</label><input id="f-nombre" name="nombre" required minlength="3" placeholder="Ej. Carlos Mendoza" value="${esc(guardado.nombre || '')}" autocomplete="name"></div>
@@ -433,11 +433,21 @@ function abrirCheckout() {
         <div class="campo full"><label for="f-sede">Agencia Shalom más cercana *</label><input id="f-sede" name="sede" required placeholder="Ej. Shalom Av. Ejército 123, Arequipa" value="${esc(guardado.sede || '')}"></div>
         <div class="campo"><label for="f-email">Correo (opcional)</label><input id="f-email" name="email" type="email" placeholder="tu@correo.com" value="${esc(guardado.email || '')}" autocomplete="email"></div>
         <div class="campo"><label for="f-muneca">Medida de muñeca</label><input id="f-muneca" name="muneca" placeholder="Ej. 18 cm (para ajustar)" value="${esc(muneca)}"></div>
-        <div class="campo full"><label for="f-notas">Notas</label><textarea id="f-notas" name="notas" rows="2" placeholder="¿Es para regalo? ¿Alguna indicación?"></textarea></div>
+        <div class="campo full"><label for="f-notas">Notas</label><textarea id="f-notas" name="notas" rows="2" placeholder="¿Alguna indicación?"></textarea></div>
+        <div class="pago-caja full">
+          <h4>Paga tu adelanto de <b id="ck-adelanto-pago">${soles(t.adelanto)}</b></h4>
+          <div class="pago-metodos">
+            <div class="pago-metodo"><span class="pago-etq">Yape</span><b class="pago-num">${esc(CONFIG.pago.yape.replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3'))}</b>${CONFIG.pago.titularYape ? `<small>${esc(CONFIG.pago.titularYape)}</small>` : ''}<button type="button" class="pago-copiar" data-copiar="${esc(CONFIG.pago.yape)}">Copiar</button></div>
+            ${CONFIG.pago.banco ? `<div class="pago-metodo"><span class="pago-etq">${esc(CONFIG.pago.banco.nombre)}</span><b class="pago-num">${esc(CONFIG.pago.banco.cuenta)}</b><small>${esc(CONFIG.pago.banco.tipo || '')}${CONFIG.pago.banco.titular ? ` · ${esc(CONFIG.pago.banco.titular)}` : ''}</small><button type="button" class="pago-copiar" data-copiar="${esc(CONFIG.pago.banco.cuenta)}">Copiar</button></div>
+            <div class="pago-metodo"><span class="pago-etq pago-etq-cci">CCI</span><b class="pago-num pago-cci">${esc(CONFIG.pago.banco.cci)}</b><small>Interbancaria (desde otros bancos)</small><button type="button" class="pago-copiar" data-copiar="${esc(CONFIG.pago.banco.cci)}">Copiar</button></div>` : ''}
+          </div>
+          <label class="subir-comp" for="f-comp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M5 15v4h14v-4"/></svg><span id="f-comp-txt"><b>Sube tu comprobante *</b><small>Captura de Yape o voucher · JPG, PNG o PDF (máx. 5 MB)</small></span></label>
+          <input id="f-comp" name="comprobante" type="file" accept="image/jpeg,image/png,application/pdf" required class="sr">
+        </div>
         <label class="check"><input type="checkbox" name="marketing" ${guardado.marketing !== false ? 'checked' : ''}> Quiero recibir ofertas exclusivas por WhatsApp.</label>
         <label class="check"><input type="checkbox" name="acepto" required> Acepto que se registren mis datos para gestionar mi pedido.</label>
         <div class="msg error full" id="form-error" style="grid-column:1/-1"></div>
-        <button class="btn btn-wsp btn-bloque" style="grid-column:1/-1" id="btn-enviar"><svg><use href="#i-wsp"/></svg>Registrar y separar por WhatsApp</button>
+        <button class="btn btn-oro btn-bloque" style="grid-column:1/-1" id="btn-enviar">Separar mi pedido</button>
       </form>
       <aside class="resumen-pedido">
         <h4>Tu pedido</h4>
@@ -452,12 +462,23 @@ function abrirCheckout() {
       </aside>
     </div></div>`;
   $('#form-pedido').addEventListener('submit', enviarPedido);
+  $('#form-pedido').addEventListener('click', e => {
+    const b = e.target.closest('[data-copiar]'); if (!b) return;
+    navigator.clipboard?.writeText(b.dataset.copiar).then(() => { b.textContent = '¡Copiado!'; setTimeout(() => (b.textContent = 'Copiar'), 1500); });
+  });
+  $('#f-comp').addEventListener('change', e => {
+    const a = e.target.files[0]; const txt = $('#f-comp-txt'); const err = $('#form-error');
+    if (!a) return;
+    if (!['image/jpeg', 'image/png', 'application/pdf'].includes(a.type)) { e.target.value = ''; err.textContent = 'El comprobante debe ser JPG, PNG o PDF.'; return; }
+    if (a.size > 5 * 1024 * 1024) { e.target.value = ''; err.textContent = 'El comprobante pesa más de 5 MB.'; return; }
+    err.textContent = ''; txt.innerHTML = `<b>✓ ${esc(a.name)}</b><small>Toca para cambiar el archivo</small>`; txt.closest('.subir-comp').classList.add('listo');
+  });
   // El adelanto cambia según dónde recoge: Lima Metropolitana o provincia
   const actualizarZona = () => {
     const z = $('#form-pedido').querySelector('input[name="zona"]:checked')?.value || 'lima';
     const tz = calcularTotales(lineasCarrito(), estado.cupon, z);
     $('#ck-adelanto').innerHTML = `<b>Separas hoy: ${soles(tz.adelanto)}</b><br>Pagas al recoger: ${soles(tz.saldo)}`;
-    $('#ck-adelanto-txt').textContent = soles(tz.adelanto);
+    $('#ck-adelanto-txt').textContent = soles(tz.adelanto); $('#ck-adelanto-pago').textContent = soles(tz.adelanto);
   };
   $('#form-pedido').addEventListener('change', e => {
     if (e.target.name === 'zona') actualizarZona();
@@ -472,7 +493,7 @@ async function enviarPedido(e) {
   const err = $('#form-error');
   if (!f.checkValidity()) {
     const malo = f.querySelector(':invalid');
-    err.textContent = malo?.name === 'acepto' ? 'Necesitamos tu autorización para registrar el pedido.' : `Revisa el campo "${malo?.closest('.campo')?.querySelector('label')?.textContent.replace(' *', '') || 'obligatorio'}".`;
+    err.textContent = malo?.name === 'acepto' ? 'Necesitamos tu autorización para registrar el pedido.' : malo?.name === 'comprobante' ? 'Sube la captura o el voucher de tu pago para separar tu pedido.' : `Revisa el campo "${malo?.closest('.campo')?.querySelector('label')?.textContent.replace(' *', '') || 'obligatorio'}".`;
     malo?.focus();
     return;
   }
@@ -482,6 +503,7 @@ async function enviarPedido(e) {
   local.guardar('at_cliente', { ...cliente, agencia: d.agencia, sede: d.sede, marketing: !!d.marketing, zona: d.zona });
   const btn = $('#btn-enviar');
   btn.disabled = true; btn.textContent = 'Registrando pedido…';
+  const archivo = f.querySelector('#f-comp').files[0];
   const lineas = lineasCarrito();
   try {
     const pedido = await crearPedido({
@@ -489,22 +511,28 @@ async function enviarPedido(e) {
       entrega: { zona: d.zona === 'provincia' ? 'provincia' : 'lima', agencia: d.agencia, sede: d.sede, departamento: d.departamento, provincia: d.provincia, distrito: d.distrito, muneca: d.muneca },
       notas: d.notas,
     });
+    btn.textContent = 'Subiendo comprobante…';
+    let subido = true;
+    try { await subirComprobante(pedido.codigo, archivo); } catch (ex) { console.error(ex); subido = false; }
     const url = mensajeWhatsApp(pedido, lineas);
     vaciar();
     $('#cupon-input').value = ''; $('#cupon-msg').textContent = '';
     $('#checkout-contenido').innerHTML = `<div class="exito">
       <div class="check-oro"><svg width="44" height="44"><use href="#i-check"/></svg></div>
-      <span class="eyebrow">Pedido registrado</span>
+      <span class="eyebrow">Pedido separado</span>
       <h2 class="titulo">¡Ya casi es tuyo!</h2>
       <div class="codigo">${esc(pedido.codigo)}</div>
-      <p>Envíanos el mensaje por WhatsApp para separar tu reloj con <b>${soles(pedido.adelanto)}</b>. Lo enviamos a las ${CONFIG.horaEnvio} a <b>Shalom ${esc(d.sede)}</b> y te compartimos el tracking. Saldo al recoger: <b>${soles(pedido.saldo)}</b>.</p>
-      <a class="btn btn-wsp" href="${url}" target="_blank" rel="noopener" id="ir-wsp"><svg><use href="#i-wsp"/></svg>Enviar pedido por WhatsApp</a>
+      ${subido ? `<p class="aviso-1h">Revisaremos tu pago y nos comunicaremos contigo para <b>confirmar tu pedido en el transcurso de 1 hora</b>.</p>
+      <p>Adelanto: <b>${soles(pedido.adelanto)}</b> · Saldo al recoger en <b>Shalom ${esc(d.sede)}</b>: <b>${soles(pedido.saldo)}</b>. Enviamos todos los días a las ${CONFIG.horaEnvio} y te compartimos el tracking.</p>
+      <a class="btn btn-borde" href="${url}" target="_blank" rel="noopener" id="ir-wsp"><svg><use href="#i-wsp"/></svg>¿Dudas? Escríbenos por WhatsApp</a>`
+      : `<p class="aviso-1h">Tu pedido quedó registrado, pero <b>no pudimos subir tu comprobante</b>. Envíanoslo por WhatsApp junto con tu código y lo confirmamos en el transcurso de 1 hora.</p>
+      <a class="btn btn-wsp" href="${url}" target="_blank" rel="noopener" id="ir-wsp"><svg><use href="#i-wsp"/></svg>Enviar comprobante por WhatsApp</a>`}
       ${modoDemo() ? '<p class="ayuda" style="margin-top:16px">Modo demo: este pedido quedó guardado en tu navegador. Míralo en <a href="admin.html" style="color:var(--oro)">el panel de administración</a>.</p>' : ''}
     </div>`;
   } catch (ex) {
     console.error(ex);
     err.textContent = 'No pudimos registrar el pedido. Inténtalo de nuevo o escríbenos por WhatsApp.';
-    btn.disabled = false; btn.innerHTML = '<svg><use href="#i-wsp"/></svg>Registrar y separar por WhatsApp';
+    btn.disabled = false; btn.textContent = 'Separar mi pedido';
   }
 }
 

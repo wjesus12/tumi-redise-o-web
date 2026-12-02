@@ -67,6 +67,16 @@ export default {
    "Base de cálculo de la garantía: 'total' (total de la factura) o 'neto' (después de detracción). PENDIENTE DE CONFIRMAR."
   ],
   [
+   "credito_dias",
+   "7",
+   "Días de crédito de las facturas: la fecha esperada de pago se calcula como fecha de emisión + estos días."
+  ],
+  [
+   "interes_prestamo_anual",
+   "12",
+   "Interés anual por defecto de los préstamos o aportes de capital (interés simple por días)."
+  ],
+  [
    "dias_alerta_cobro",
    "30",
    "Días después de la emisión para alertar una factura no cobrada."
@@ -144,6 +154,11 @@ export default {
    "Instalaciones eléctricas",
    "Instalaciones sanitarias",
    "Equipamiento y mobiliario",
+   "Supervisión de obra",
+   "Supervisión de arquitectura",
+   "Supervisión de ingeniería",
+   "Administración de obra",
+   "Alimentación y gastos generales de obra",
    "Mano de obra",
    "Materiales generales",
    "Alquiler de equipos",

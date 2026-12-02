@@ -322,7 +322,7 @@ function tablaFacturas(lista) {
     columnas: [
       { label: 'Factura', render: f => `<b>${esc(f.serie_numero)}</b><br><small class="muted">${esc(f.concepto)}${f.descripcion ? ' · ' + esc(f.descripcion) : ''}</small>` },
       { label: 'Obra', render: f => `<a href="#/obras/${esc(f.obra_id)}">${esc(tituloDe('Obras', f.obra_id))}</a>` },
-      { label: 'Emisión', render: f => fecha(f.fecha_emision) },
+      { label: 'Emisión', render: f => `${fecha(f.fecha_emision)}${f.fecha_deposito ? `<br><small class="txt-ok">depósito ${fecha(f.fecha_deposito)}</small>` : f.fecha_vencimiento ? `<br><small class="muted">vence ${fecha(f.fecha_vencimiento)}</small>` : ''}` },
       { label: 'Total', key: 'total', num: true, render: f => soles(f.total) },
       { label: 'Neto', key: 'neto_esperado', num: true, render: f => { if (!R.facturaValida(f)) return `${soles(f.neto_esperado)}<br><small class="muted">por validar</small>`; const e = R.estadoFactura(f, S.data.Cobros); return `${soles(f.neto_esperado)}<br>${e.neto_pendiente > 0 ? `<small class="txt-warn">falta ${soles(e.neto_pendiente)}</small>` : '<small class="txt-ok">recibido</small>'}`; } },
       { label: 'Detracción', num: true, render: f => { if (!R.facturaValida(f)) return soles(f.monto_detraccion); const e = R.estadoFactura(f, S.data.Cobros); return `${soles(f.monto_detraccion)}<br>${e.detraccion_pendiente > 0 ? '<small class="txt-warn">por verificar</small>' : '<small class="txt-ok">depositada</small>'}`; } },
@@ -443,9 +443,26 @@ export function vistaCaja(c) {
   c.innerHTML = cabecera('Caja chica', 'Entrega → gastos con comprobante → rendición. El saldo sin sustentar queda a la vista hasta que se rinda.',
     btnNuevo('CajaChica', 'Entregar caja chica')) +
     `<section class="tiles">${tile('Cajas abiertas', String(abiertas.length))}${tile('Saldo por rendir', soles(saldoTotal), '', saldoTotal > 0 ? 'warn' : 'ok')}</section>
+    <div class="card" id="tresp"><div class="card-cab"><h2>Por responsable</h2></div></div>
     <div class="card" id="tcc"></div>`;
+  const porResp = {};
+  cajas.forEach(x => {
+    const k = x.responsable || 'Sin responsable';
+    const g = porResp[k] = porResp[k] || { resp: k, n: 0, entregado: 0, rendido: 0, abiertas: 0 };
+    g.n++; g.entregado += R.num(x.monto_entregado); g.rendido += rend[x.id] || 0; if (x.estado !== 'Rendida') g.abiertas++;
+  });
+  c.querySelector('#tresp').append(tabla({
+    filas: Object.values(porResp).sort((a, b) => b.entregado - a.entregado), vacio: 'Sin entregas.',
+    columnas: [
+      { label: 'Responsable', render: g => `<b>${esc(g.resp)}</b>` },
+      { label: 'Entregas', num: true, render: g => `${g.n}${g.abiertas ? ` <small class="muted">(${g.abiertas} abiertas)</small>` : ''}` },
+      { label: 'Entregado', num: true, render: g => soles(g.entregado) },
+      { label: 'Rendido', num: true, render: g => soles(g.rendido) },
+      { label: 'Saldo por rendir', num: true, render: g => { const s = g.entregado - g.rendido; return `<b class="${s > 0 ? 'txt-warn' : 'txt-ok'}">${soles(s)}</b>`; } }
+    ]
+  }));
   c.querySelector('#tcc').append(tabla({
-    filas: cajas, vacio: 'No hay entregas de caja chica. Las del Excel anterior quedaron como gastos sin comprobante.',
+    filas: cajas, vacio: 'No hay entregas de caja chica todavía.',
     columnas: [
       { label: 'Entrega', render: x => fecha(x.fecha_entrega) },
       { label: 'Responsable', render: x => `<b>${esc(x.responsable)}</b>` },
@@ -494,7 +511,7 @@ export function vistaPlanilla(c, q, sub) {
   if (tab === 'trabajadores') t.append(tabla({
     filas: filas('Trabajadores'), vacio: 'Registra a tus trabajadores para pagar su planilla desde aquí.',
     columnas: [
-      { label: 'Nombre', render: x => `<b>${esc(x.nombre)}</b><br><small class="muted">${esc(x.dni || '')}</small>` },
+      { label: 'Nombre', render: x => `<b>${esc(x.nombre)}</b>${x.alias && x.alias !== x.nombre ? ` <small class="muted">(${esc(x.alias)})</small>` : ''}<br>${x.dni ? `<small class="muted">DNI ${esc(x.dni)}</small>` : x.cargo === 'Cuadrilla' ? '<small class="muted">Grupo de trabajadores</small>' : '<small class="txt-warn">Falta nombre completo y DNI</small>'}` },
       { label: 'Cargo', render: x => esc(x.cargo || '') },
       { label: 'Modalidad', render: x => esc(x.modalidad) },
       { label: 'Jornal / sueldo', num: true, render: x => soles(x.tarifa) },
@@ -523,6 +540,35 @@ export function vistaPlanilla(c, q, sub) {
       ]
     }));
   }
+}
+
+/* ============================= FINANCIAMIENTO ============================= */
+
+export function vistaFinanciamiento(c) {
+  const hoy = hoyISO();
+  const lista = filas('Financiamiento').sort((a, b) => String(b.fecha).localeCompare(a.fecha));
+  const calc = x => R.calcFinanciamiento(x, hoy);
+  const vigentes = lista.filter(x => x.estado !== 'Devuelto');
+  const capital = vigentes.reduce((s, x) => s + calc(x).capital_pendiente, 0);
+  const interes = vigentes.reduce((s, x) => s + Math.max(0, calc(x).interes_calculado - R.num(x.intereses_pagados)), 0);
+  c.innerHTML = cabecera('Financiamiento', 'Préstamos y aportes de capital que entran cuando a una obra le falta dinero. No son ingresos ni gastos de la obra: el capital se devuelve y solo los intereses son gasto.',
+    btnNuevo('Financiamiento', 'Registrar préstamo o aporte')) +
+    `<section class="tiles">${tile('Préstamos vigentes', String(vigentes.length))}${tile('Capital por devolver', soles(capital), '', capital > 0 ? 'warn' : 'ok')}${tile('Interés a la fecha', soles(interes), `Tasa por defecto: ${R.num(S.P.interes_prestamo_anual || 12)} % anual`)}</section>
+    <div class="card" id="tfin"></div>`;
+  c.querySelector('#tfin').append(tabla({
+    filas: lista, vacio: 'No hay préstamos ni aportes registrados.',
+    columnas: [
+      { label: 'Fecha', render: x => fecha(x.fecha) },
+      { label: 'Prestamista', render: x => `<b>${esc(x.prestamista)}</b><br><small class="muted">${esc(x.tipo || '')}</small>` },
+      { label: 'Obra', render: x => esc(tituloDe('Obras', x.obra_id) || 'Empresa') },
+      { label: 'Monto', key: 'monto', num: true, render: x => soles(x.monto) },
+      { label: 'Interés', num: true, render: x => R.num(x.tasa_anual) ? `${soles(calc(x).interes_calculado)}<br><small class="muted">${R.num(x.tasa_anual)} % anual · ${calc(x).dias} días</small>` : '<small class="muted">Sin intereses</small>' },
+      { label: 'Devolución', render: x => x.fecha_devolucion ? `${fecha(x.fecha_devolucion)}<br><small class="txt-ok">devuelto</small>` : x.estado === 'Devuelto' ? '<small class="txt-ok">devuelto</small><br><small class="muted">fecha no indicada</small>' : x.fecha_devolucion_prevista ? `${fecha(x.fecha_devolucion_prevista)}<br><small class="muted">prevista</small>` : '<small class="txt-warn">sin fecha</small>' },
+      { label: 'Estado', render: x => chip(x.estado, tonoEstado(x.estado)) }
+    ],
+    acciones: x => acciones('Financiamiento', x),
+    total: { monto: soles(R.sumar(lista, 'monto')) }
+  }));
 }
 
 /* =============================== IMPUESTOS =============================== */

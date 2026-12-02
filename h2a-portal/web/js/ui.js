@@ -63,6 +63,7 @@ export function icon(name) {
     copiar: '<path d="M8 3h11v13h-2V5H8V3zM5 7h11v14H5V7zm2 2v10h7V9H7z"/>',
     subir: '<path d="M11 4l-5 5 1.4 1.4L10 7.8V16h2V7.8l2.6 2.6L16 9l-5-5zM4 18h16v2H4v-2z"/>',
     refrescar: '<path d="M17.7 6.3A8 8 0 104 12h2a6 6 0 1110.3-4.2L13 11h8V3l-3.3 3.3z"/>',
+    prestamo: '<path d="M12 2l10 5v2H2V7l10-5zM4 11h2v7H4v-7zm4.7 0h2v7h-2v-7zm4.6 0h2v7h-2v-7zM18 11h2v7h-2v-7zM2 20h20v2H2v-2z"/>',
     whatsapp: '<path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/>'
   };
   return `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${P[name] || ''}</svg>`;
@@ -139,8 +140,9 @@ export function chip(texto, tono = '') { return `<span class="chip ${tono}">${es
 export function tonoEstado(e) {
   return ({
     'Cobrada': 'ok', 'Pagado': 'ok', 'Rendida': 'ok', 'Ganado': 'ok', 'Resuelto': 'ok', 'Completada': 'ok', 'Activo': 'ok', 'Liquidada': 'ok', 'Aprobado': 'ok',
-    'Emitida': 'info', 'En ejecución': 'info', 'Cotización enviada': 'info', 'Activa': 'info', 'Facturado': 'info',
-    'Cobrada parcial': 'warn', 'Pendiente': 'warn', 'Abierta': 'warn', 'Por validar': 'warn', 'Negociación': 'warn', 'Paralizada': 'warn', 'Propuesto': 'warn', 'Entregada': 'warn', 'Fraccionado': 'warn',
+    'Devuelto': 'ok',
+    'Emitida': 'info', 'Vigente': 'info', 'En ejecución': 'info', 'Cotización enviada': 'info', 'Activa': 'info', 'Facturado': 'info',
+    'Cobrada parcial': 'warn', 'Devuelto parcial': 'warn', 'Pendiente': 'warn', 'Abierta': 'warn', 'Por validar': 'warn', 'Negociación': 'warn', 'Paralizada': 'warn', 'Propuesto': 'warn', 'Entregada': 'warn', 'Fraccionado': 'warn',
     'Anulada en SUNAT': 'bad', 'Observado': 'bad', 'Observada': 'bad', 'Perdido': 'bad', 'Rechazado': 'bad', 'Cancelada': 'bad', 'Inactivo': 'bad'
   })[e] || '';
 }

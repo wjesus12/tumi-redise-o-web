@@ -23,6 +23,7 @@ const MENU = [
     ['gastos', 'Gastos', 'gasto', () => puede('ver', 'Gastos')],
     ['caja', 'Caja chica', 'caja', () => puede('ver', 'CajaChica')],
     ['planilla', 'Planilla', 'planilla', () => puede('ver', 'Planilla')],
+    ['financiamiento', 'Financiamiento', 'prestamo', () => puede('ver', 'Financiamiento')],
     ['impuestos', 'Impuestos', 'impuesto', () => puede('ver', 'Impuestos')]
   ]],
   ['Comercial', [
@@ -39,7 +40,7 @@ const MENU = [
 
 const RUTAS = {
   panel: V.vistaPanel, obras: V.vistaObras, facturas: V.vistaFacturas, gastos: V.vistaGastos, caja: V.vistaCaja,
-  planilla: V.vistaPlanilla, impuestos: V.vistaImpuestos, clientes: V.vistaClientes, leads: V.vistaLeads,
+  planilla: V.vistaPlanilla, financiamiento: V.vistaFinanciamiento, impuestos: V.vistaImpuestos, clientes: V.vistaClientes, leads: V.vistaLeads,
   alarmas: V.vistaAlarmas, pendientes: V.vistaPendientes, usuarios: V.vistaUsuarios, parametros: V.vistaParametros,
   auditoria: V.vistaAuditoria, papelera: V.vistaPapelera, ia: vistaIA
 };

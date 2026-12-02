@@ -67,6 +67,10 @@ Abre `http://localhost:8765/web/` y entra con cualquiera de los 4 roles de prueb
 | Detracción (SPOT) | 4 % en contratos de construcción y 12 % en remodelación, pintura y mantenimiento. Solo aplica sobre S/ 700 y se redondea a soles enteros. Va a la cuenta del Banco de la Nación. |
 | Garantía | 10 % retenido por el cliente. Por defecto se calcula sobre el total de la factura (**pendiente de confirmar**). |
 | Neto | Total − detracción − garantía = lo que debe llegar a la cuenta. |
+| Crédito | 7 días: la fecha esperada de pago se llena sola con la emisión + 7 días (`credito_dias`). Cada factura guarda además su **fecha de depósito**. |
+| Caja chica | Una entrega cuenta como costo “por rendir” de la obra hasta que se rinde con comprobantes; al rendir, cada comprobante pasa a Gastos con su partida real. |
+| Planilla | Pagos a trabajadores y cuadrillas (jornal o destajo). Los trabajadores tienen nombre completo editable y su apodo de obra. Cargos de supervisión: obra, arquitectura, ingeniería y administración. |
+| Financiamiento | Préstamos o aportes de capital cuando a una obra le falta dinero. No son ingreso ni gasto de la obra; solo los intereses son gasto (12 % anual por defecto, `interes_prestamo_anual`, interés simple por días). |
 | Margen de obra | (Contrato + adicionales aprobados) sin IGV − (gastos + planilla + caja chica por rendir). |
 | Eliminar | Nunca se borra: se **anula con motivo** y queda en Auditoría. El gerente puede restaurar. |
 
@@ -75,10 +79,11 @@ Las alarmas automáticas avisan de:
 - detracciones sin verificar;
 - **garantías retenidas en obras entregadas** (con o sin fecha de cobro definida);
 - presupuesto superado;
-- cajas chicas sin rendir;
+- préstamos por devolver;
+- cajas chicas sin rendir (agrupadas por responsable);
 - impuestos por vencer;
 - leads por contactar;
-- trabajadores sin SCTR;
+- trabajadores sin SCTR y trabajadores sin nombre completo o DNI;
 - además de las alarmas creadas a mano, que pueden repetirse cada semana, quincena, mes o año.
 
 El resumen llega por correo cada día a las 7 a. m. **WhatsApp:** la función `enviarWhatsApp_` ya está preparada y se completará al elegir el proveedor de la API.

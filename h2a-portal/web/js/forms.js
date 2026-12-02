@@ -100,6 +100,8 @@ export function abrirFormulario(hoja, registro = null, opciones = {}) {
     Object.assign(rec, opciones.preset || {});
     if (hoja === 'Facturas' && rec.obra_id) aplicarObraEnFactura(rec);
     if (hoja === 'CajaChica' && !rec.fecha_limite) rec.fecha_limite = sumarDias(hoyISO(), R.num(S.P.dias_rendicion_caja_chica || 7));
+    if (hoja === 'Facturas' && rec.fecha_emision && !rec.fecha_vencimiento) rec.fecha_vencimiento = sumarDias(rec.fecha_emision, R.num(S.P.credito_dias || 7));
+    if (hoja === 'Financiamiento' && rec.tasa_anual === undefined) rec.tasa_anual = R.num(S.P.interes_prestamo_anual || 12);
   }
   const ocultos = new Set(opciones.ocultar || []);
   if (S.usuario.rol === 'residente') ['monto_contrato', 'presupuesto_costo'].forEach(k => ocultos.add(k));
@@ -132,7 +134,18 @@ export function abrirFormulario(hoja, registro = null, opciones = {}) {
         const o = porId('Obras', rec.obra_id);
         if (o) { rec.total = R.r2(R.num(o.monto_contrato) * R.num(rec.porcentaje) / 100); form.elements.total.value = rec.total; }
       }
+      if (k === 'fecha_emision' && rec.fecha_emision) {
+        const auto = antes.fecha_emision ? sumarDias(antes.fecha_emision, R.num(S.P.credito_dias || 7)) : '';
+        if (!antes.fecha_vencimiento || antes.fecha_vencimiento === auto) {
+          rec.fecha_vencimiento = sumarDias(rec.fecha_emision, R.num(S.P.credito_dias || 7));
+          if (form.elements.fecha_vencimiento) form.elements.fecha_vencimiento.value = rec.fecha_vencimiento;
+        }
+      }
       form.querySelector('#panel-calc').innerHTML = panelFactura(rec);
+    }
+    if (hoja === 'Financiamiento') {
+      const out = form.querySelector('[name=interes_calculado]');
+      if (out) out.textContent = soles(R.calcFinanciamiento(rec, hoyISO()).interes_calculado);
     }
     if (hoja === 'Obras' && k === 'tipo_servicio') {
       rec.tasa_detraccion = R.tasaDetraccionSugerida(rec.tipo_servicio, S.P);

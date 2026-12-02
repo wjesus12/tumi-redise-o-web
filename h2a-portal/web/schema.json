@@ -352,8 +352,16 @@
         },
         {
           "key": "fecha_vencimiento",
-          "label": "Fecha esperada de pago",
-          "type": "date"
+          "label": "Fecha esperada de pago (crédito)",
+          "type": "date",
+          "help": "Se llena sola con la fecha de emisión + los días de crédito (parámetro credito_dias, hoy 7). Puedes cambiarla."
+        },
+        {
+          "key": "fecha_deposito",
+          "label": "Fecha de depósito",
+          "type": "date",
+          "list": true,
+          "help": "Día en que el cliente depositó el pago de esta factura (según el estado de cuenta)."
         },
         {
           "key": "estado",
@@ -666,7 +674,15 @@
           "label": "Nombre completo",
           "type": "text",
           "required": true,
-          "list": true
+          "list": true,
+          "help": "Nombre y apellidos como figuran en el DNI. Los trabajadores migrados del Excel tienen aquí su apodo hasta que lo completes."
+        },
+        {
+          "key": "alias",
+          "label": "Apodo o nombre en el Excel",
+          "type": "text",
+          "list": true,
+          "help": "Cómo se le conoce en obra. Sirve para buscarlo."
         },
         {
           "key": "dni",
@@ -679,6 +695,10 @@
           "label": "Categoría / cargo",
           "type": "select",
           "options": [
+            "Supervisor de obra",
+            "Supervisor de arquitectura",
+            "Supervisor de ingeniería",
+            "Administración",
             "Maestro de obra",
             "Operario",
             "Oficial",
@@ -686,6 +706,7 @@
             "Residente",
             "Administrativo",
             "Especialista / destajero",
+            "Cuadrilla",
             "Otro"
           ],
           "list": true
@@ -822,6 +843,123 @@
         {
           "key": "archivo_url",
           "label": "Boleta / constancia",
+          "type": "file"
+        },
+        {
+          "key": "notas",
+          "label": "Notas",
+          "type": "textarea"
+        }
+      ]
+    },
+    "Financiamiento": {
+      "prefix": "FIN",
+      "label": "Financiamiento",
+      "singular": "préstamo o aporte de capital",
+      "title": "prestamista",
+      "fields": [
+        {
+          "key": "id",
+          "label": "ID",
+          "type": "id"
+        },
+        {
+          "key": "fecha",
+          "label": "Fecha en que entró el dinero",
+          "type": "date",
+          "required": true,
+          "list": true
+        },
+        {
+          "key": "prestamista",
+          "label": "Quién prestó o aportó",
+          "type": "text",
+          "required": true,
+          "list": true
+        },
+        {
+          "key": "tipo",
+          "label": "Tipo",
+          "type": "select",
+          "options": [
+            "Préstamo de tercero",
+            "Aporte del socio",
+            "Préstamo bancario"
+          ],
+          "default": "Préstamo de tercero",
+          "required": true,
+          "list": true
+        },
+        {
+          "key": "obra_id",
+          "label": "Obra que financia",
+          "type": "ref",
+          "ref": "Obras",
+          "list": true,
+          "help": "Vacío = capital para la empresa en general."
+        },
+        {
+          "key": "monto",
+          "label": "Monto recibido",
+          "type": "money",
+          "required": true,
+          "list": true
+        },
+        {
+          "key": "tasa_anual",
+          "label": "Interés anual (%)",
+          "type": "percent",
+          "help": "0 si es sin intereses. Por defecto se propone el parámetro interes_prestamo_anual (12 %). Interés simple por días."
+        },
+        {
+          "key": "fecha_devolucion_prevista",
+          "label": "Fecha prevista de devolución",
+          "type": "date",
+          "list": true
+        },
+        {
+          "key": "fecha_devolucion",
+          "label": "Fecha en que se devolvió",
+          "type": "date"
+        },
+        {
+          "key": "monto_devuelto",
+          "label": "Capital devuelto",
+          "type": "money"
+        },
+        {
+          "key": "interes_calculado",
+          "label": "Interés a pagar",
+          "type": "calc",
+          "list": true
+        },
+        {
+          "key": "intereses_pagados",
+          "label": "Intereses pagados",
+          "type": "money",
+          "help": "Los intereses sí son gasto (financiero). El capital devuelto no es gasto de obra."
+        },
+        {
+          "key": "estado",
+          "label": "Estado",
+          "type": "select",
+          "options": [
+            "Vigente",
+            "Devuelto parcial",
+            "Devuelto"
+          ],
+          "default": "Vigente",
+          "list": true
+        },
+        {
+          "key": "medio",
+          "label": "Cuenta / medio",
+          "type": "select",
+          "optionsFrom": "medios_pago"
+        },
+        {
+          "key": "archivo_url",
+          "label": "Constancia o contrato",
           "type": "file"
         },
         {

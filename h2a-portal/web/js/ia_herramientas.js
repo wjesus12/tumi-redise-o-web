@@ -68,7 +68,7 @@ function iaBuscar(fragmentos, consulta, categoria, k) {
 }
 
 /* Definición de herramientas para la API de Claude (formato JSON Schema estricto). */
-var IA_MODULOS = ['Facturas', 'Cobros', 'Gastos', 'Planilla', 'Impuestos', 'Clientes', 'Leads', 'CajaChica', 'Adicionales', 'Trabajadores', 'Obras', 'Presupuesto'];
+var IA_MODULOS = ['Facturas', 'Cobros', 'Gastos', 'Planilla', 'Financiamiento', 'Impuestos', 'Clientes', 'Leads', 'CajaChica', 'Adicionales', 'Trabajadores', 'Obras', 'Presupuesto'];
 
 function iaDefinicionHerramientas() {
   function obj(props, req) { return { type: 'object', properties: props, required: req, additionalProperties: false }; }

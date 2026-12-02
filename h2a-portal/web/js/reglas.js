@@ -12,17 +12,17 @@ var PERMISOS = {
   secretaria: {
     nombre: 'Secretaria / asistente',
     ver: ['Obras', 'Adicionales', 'Presupuesto', 'Facturas', 'Cobros', 'Gastos', 'CajaChica', 'Trabajadores', 'Planilla',
-      'Impuestos', 'Clientes', 'Leads', 'Alertas', 'Pendientes', 'Listas', 'Parametros', 'Biblioteca'],
+      'Financiamiento', 'Impuestos', 'Clientes', 'Leads', 'Alertas', 'Pendientes', 'Listas', 'Parametros', 'Biblioteca'],
     editar: ['Obras', 'Adicionales', 'Presupuesto', 'Facturas', 'Cobros', 'Gastos', 'CajaChica', 'Trabajadores', 'Planilla',
-      'Impuestos', 'Clientes', 'Leads', 'Alertas', 'Pendientes', 'Biblioteca'],
+      'Financiamiento', 'Impuestos', 'Clientes', 'Leads', 'Alertas', 'Pendientes', 'Biblioteca'],
     anular: ['Adicionales', 'Presupuesto', 'Facturas', 'Cobros', 'Gastos', 'CajaChica', 'Trabajadores', 'Planilla',
-      'Impuestos', 'Clientes', 'Leads', 'Alertas'],
+      'Financiamiento', 'Impuestos', 'Clientes', 'Leads', 'Alertas'],
     admin: false, finanzas: true
   },
   contador: {
     nombre: 'Contador',
     ver: ['Obras', 'Adicionales', 'Presupuesto', 'Facturas', 'Cobros', 'Gastos', 'CajaChica', 'Trabajadores', 'Planilla',
-      'Impuestos', 'Clientes', 'Alertas', 'Pendientes', 'Listas', 'Parametros', 'Biblioteca'],
+      'Financiamiento', 'Impuestos', 'Clientes', 'Alertas', 'Pendientes', 'Listas', 'Parametros', 'Biblioteca'],
     editar: ['Impuestos', 'Planilla', 'Alertas', 'Pendientes'],
     anular: ['Impuestos', 'Planilla'],
     admin: false, finanzas: true
@@ -101,11 +101,34 @@ function calcPlanilla(p) {
   return { monto_neto: r2(num(p.monto_bruto) - num(p.descuentos)) };
 }
 
+/* Préstamos y aportes de capital: interés simple por días, hasta la devolución (o hasta hoy si sigue vigente). */
+function calcFinanciamiento(f, hoy) {
+  var fin = f.fecha_devolucion || hoy || f.fecha_devolucion_prevista;
+  var dias = f.fecha && fin ? Math.max(0, diasEntre(f.fecha, fin)) : 0;
+  var capital = num(f.monto);
+  return {
+    dias: dias,
+    interes_calculado: r2(capital * num(f.tasa_anual) / 100 * dias / 365),
+    capital_pendiente: f.estado === 'Devuelto' ? 0 : r2(Math.max(0, capital - num(f.monto_devuelto)))
+  };
+}
+
+function hoyISO() {
+  var d = new Date(), mm = ('0' + (d.getMonth() + 1)).slice(-2), dd = ('0' + d.getDate()).slice(-2);
+  return d.getFullYear() + '-' + mm + '-' + dd;
+}
+
 /* Campos calculados por hoja (se aplican al guardar, en el navegador y en el servidor). */
 function aplicarCalculos(hoja, rec, P) {
   var extra = {};
-  if (hoja === 'Facturas') extra = calcFactura(rec, P);
+  if (hoja === 'Facturas') {
+    extra = calcFactura(rec, P);
+    if (!rec.fecha_vencimiento && rec.fecha_emision) {
+      extra.fecha_vencimiento = sumarDias(rec.fecha_emision, num((P || {}).credito_dias || 7));
+    }
+  }
   if (hoja === 'Planilla') extra = calcPlanilla(rec);
+  if (hoja === 'Financiamiento') extra = { interes_calculado: calcFinanciamiento(rec, hoyISO()).interes_calculado };
   for (var k in extra) rec[k] = extra[k];
   return rec;
 }
@@ -198,6 +221,13 @@ function resumenObra(D, obra, P) {
   };
 }
 
+function sumarDias(fecha, dias) {
+  var d = new Date(String(fecha).slice(0, 10) + 'T00:00:00');
+  d.setDate(d.getDate() + Math.round(num(dias)));
+  var mm = ('0' + (d.getMonth() + 1)).slice(-2), dd = ('0' + d.getDate()).slice(-2);
+  return d.getFullYear() + '-' + mm + '-' + dd;
+}
+
 function sumarPeriodo(fecha, recurrencia, veces) {
   var d = new Date(String(fecha).slice(0, 10) + 'T00:00:00');
   for (var i = 0; i < veces; i++) {
@@ -239,7 +269,10 @@ function generarAlertas(D, P, hoy) {
     var e = estadoFactura(f, D.Cobros);
     var dias = diasEntre(f.fecha_emision, hoy);
     var vence = f.fecha_vencimiento ? diasEntre(hoy, f.fecha_vencimiento) : null;
-    if (e.neto_pendiente > 0 && ((vence !== null && vence <= 3) || (vence === null && dias >= diasCobro))) {
+    if (e.neto_pendiente > 0 && f.fecha_deposito) {
+      add('bajo', 'Cobro de factura', 'Registrar el cobro de ' + f.serie_numero,
+        'El cliente depositó el ' + f.fecha_deposito + ', pero falta registrar el monto recibido.', f.fecha_deposito, f.id, f.obra_id, e.neto_pendiente);
+    } else if (e.neto_pendiente > 0 && ((vence !== null && vence <= 3) || (vence === null && dias >= diasCobro))) {
       add(vence !== null && vence < 0 ? 'alto' : 'medio', 'Cobro de factura', 'Cobrar factura ' + f.serie_numero,
         'Falta recibir el neto. Emitida hace ' + dias + ' días.', f.fecha_vencimiento || f.fecha_emision, f.id, f.obra_id, e.neto_pendiente);
     }
@@ -287,15 +320,23 @@ function generarAlertas(D, P, hoy) {
 
   var rendido = {};
   (D.Gastos || []).filter(vivo).forEach(function (g) { if (g.caja_chica_id) rendido[g.caja_chica_id] = (rendido[g.caja_chica_id] || 0) + num(g.monto); });
+  var cajasPorResp = {};
   (D.CajaChica || []).filter(vivo).forEach(function (c) {
     if (c.estado === 'Rendida') return;
     var saldo = num(c.monto_entregado) - (rendido[c.id] || 0);
-    var lim = c.fecha_limite || sumarPeriodo(c.fecha_entrega, 'No', 0);
-    var d = c.fecha_limite ? diasEntre(hoy, c.fecha_limite) : diasEntre(c.fecha_entrega, hoy) * -1 + num(P.dias_rendicion_caja_chica || 7);
+    var lim = c.fecha_limite || sumarDias(c.fecha_entrega, num(P.dias_rendicion_caja_chica || 7));
+    var d = diasEntre(hoy, lim);
     if (saldo > 0 && d <= 1) {
-      add(d < 0 ? 'alto' : 'medio', 'Rendición de caja chica', 'Rendir caja chica de ' + c.responsable,
-        'Saldo sin sustentar: ' + fmtS(saldo), lim, c.id, c.obra_id, saldo);
+      var k = (c.responsable || 'Sin responsable') + '|' + (c.obra_id || '');
+      var g = cajasPorResp[k] = cajasPorResp[k] || { resp: c.responsable || 'Sin responsable', obra: c.obra_id || '', n: 0, saldo: 0, lim: lim, d: d, ref: c.id };
+      g.n++; g.saldo += saldo;
+      if (d < g.d) { g.d = d; g.lim = lim; g.ref = c.id; }
     }
+  });
+  Object.keys(cajasPorResp).forEach(function (k) {
+    var g = cajasPorResp[k];
+    add(g.d < 0 ? 'alto' : 'medio', 'Rendición de caja chica', 'Rendir caja chica de ' + g.resp,
+      (g.n > 1 ? g.n + ' entregas sin rendir. ' : '') + 'Saldo sin sustentar: ' + fmtS(g.saldo), g.lim, g.ref, g.obra, g.saldo);
   });
 
   (D.Impuestos || []).filter(vivo).forEach(function (t) {
@@ -311,9 +352,36 @@ function generarAlertas(D, P, hoy) {
       (l.empresa ? l.empresa + ' · ' : '') + 'Etapa: ' + l.etapa, l.proximo_contacto, l.id, '', num(l.monto_estimado));
   });
 
+  var sinSctr = [], sinDatos = [];
   (D.Trabajadores || []).filter(vivo).forEach(function (t) {
-    if (esVerdad(t.activo) && t.obra_id && !esVerdad(t.sctr) && t.modalidad !== 'Recibo por honorarios') {
-      add('medio', 'SCTR', 'Trabajador sin SCTR: ' + t.nombre, 'El SCTR es obligatorio para trabajadores de construcción.', hoy, t.id, t.obra_id, 0);
+    if (!esVerdad(t.activo)) return;
+    if (t.obra_id && !esVerdad(t.sctr) && t.modalidad !== 'Recibo por honorarios' && t.cargo !== 'Cuadrilla') sinSctr.push(t);
+    if (!t.dni && t.cargo !== 'Cuadrilla') sinDatos.push(t);
+  });
+  if (sinSctr.length === 1) {
+    add('medio', 'SCTR', 'Trabajador sin SCTR: ' + sinSctr[0].nombre, 'El SCTR es obligatorio para trabajadores de construcción.', hoy, sinSctr[0].id, sinSctr[0].obra_id, 0);
+  } else if (sinSctr.length > 1) {
+    add('medio', 'SCTR', sinSctr.length + ' trabajadores sin SCTR', sinSctr.map(function (t) { return t.nombre; }).join(', ') + '. El SCTR es obligatorio en construcción.', hoy, 'Trabajadores', '', 0);
+  }
+  if (sinDatos.length) {
+    add('bajo', 'Datos de trabajadores', 'Completar nombre completo y DNI de ' + sinDatos.length + ' trabajador(es)',
+      sinDatos.slice(0, 12).map(function (t) { return t.nombre; }).join(', ') + (sinDatos.length > 12 ? '…' : '') + '. Planilla › Trabajadores › Corregir.', hoy, 'Trabajadores', '', 0);
+  }
+
+  (D.Financiamiento || []).filter(vivo).forEach(function (f) {
+    if (f.estado === 'Devuelto') return;
+    var c = calcFinanciamiento(f, hoy);
+    var deuda = c.capital_pendiente + Math.max(0, c.interes_calculado - num(f.intereses_pagados));
+    if (!f.fecha_devolucion_prevista) {
+      add('bajo', 'Financiamiento', 'Definir fecha de devolución – ' + f.prestamista,
+        'Capital pendiente ' + fmtS(c.capital_pendiente) + (num(f.tasa_anual) ? ' · interés a la fecha ' + fmtS(c.interes_calculado) : ' · sin intereses') + '.', hoy, f.id, f.obra_id, deuda);
+      return;
+    }
+    var d = diasEntre(hoy, f.fecha_devolucion_prevista);
+    if (d <= 15) {
+      add(d < 0 ? 'alto' : 'medio', 'Financiamiento', (d < 0 ? 'Préstamo vencido – ' : 'Devolver préstamo – ') + f.prestamista,
+        (d < 0 ? 'Venció hace ' + (-d) + ' días. ' : 'Vence en ' + d + ' días. ') + 'Capital ' + fmtS(c.capital_pendiente) + (num(f.tasa_anual) ? ' + interés ' + fmtS(c.interes_calculado) : '') + '.',
+        f.fecha_devolucion_prevista, f.id, f.obra_id, deuda);
     }
   });
 
@@ -338,6 +406,7 @@ function generarAlertas(D, P, hoy) {
 var REGLAS = {
   PERMISOS: PERMISOS, puede: puede, num: num, fmtS: fmtS, r2: r2, esVerdad: esVerdad, vivo: vivo, paramMap: paramMap,
   tasaDetraccionSugerida: tasaDetraccionSugerida, calcFactura: calcFactura, calcPlanilla: calcPlanilla,
+  calcFinanciamiento: calcFinanciamiento, sumarDias: sumarDias, hoyISO: hoyISO,
   aplicarCalculos: aplicarCalculos, diasEntre: diasEntre, sumar: sumar, porObra: porObra, estadoFactura: estadoFactura,
   facturaValida: facturaValida, resumenObra: resumenObra, proximaFecha: proximaFecha, sumarPeriodo: sumarPeriodo,
   generarAlertas: generarAlertas

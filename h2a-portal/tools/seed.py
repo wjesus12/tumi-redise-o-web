@@ -17,6 +17,8 @@ PARAMETROS = [
     ("detraccion_redondeo", "entero", "El depósito de detracción se hace sin decimales (redondeo a entero)."),
     ("garantia_tasa", "10", "Retención de garantía que aplica el club (fondo de garantía contractual)."),
     ("garantia_base", "total", "Base de cálculo de la garantía: 'total' (total de la factura) o 'neto' (después de detracción). PENDIENTE DE CONFIRMAR."),
+    ("credito_dias", "7", "Días de crédito de las facturas: la fecha esperada de pago se calcula como fecha de emisión + estos días."),
+    ("interes_prestamo_anual", "12", "Interés anual por defecto de los préstamos o aportes de capital (interés simple por días)."),
     ("dias_alerta_cobro", "30", "Días después de la emisión para alertar una factura no cobrada."),
     ("dias_alerta_detraccion", "15", "Días después de la emisión para alertar una detracción no registrada."),
     ("dias_rendicion_caja_chica", "7", "Plazo por defecto para rendir una caja chica."),
@@ -36,7 +38,8 @@ LISTAS = {
         "Obras preliminares – torre", "Obras preliminares – civiles", "Movimiento de tierras", "Obras civiles",
         "Baños", "Barra", "Pérgolas", "Drywall y decoración", "Pintura", "Enchapes y revestimientos",
         "Vidriería", "Cerrajería", "Instalaciones eléctricas", "Instalaciones sanitarias", "Equipamiento y mobiliario",
-        "Mano de obra", "Materiales generales", "Alquiler de equipos", "Herramientas", "Transporte y fletes",
+        "Supervisión de obra", "Supervisión de arquitectura", "Supervisión de ingeniería", "Administración de obra",
+        "Alimentación y gastos generales de obra", "Mano de obra", "Materiales generales", "Alquiler de equipos", "Herramientas", "Transporte y fletes",
         "Desmonte", "Seguridad (EPP / SCTR)", "Planos y diseño 3D", "Visitas técnicas", "Otros de obra",
     ],
     "categorias_operativas": [

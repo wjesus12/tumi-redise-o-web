@@ -25,6 +25,7 @@ Respeta siempre estas reglas al modificar la tienda (`relojes-invicta/`):
 - Pago del adelanto (se muestra en el formulario, `CONFIG.pago`): **Yape 942356571**; **BCP cuenta en soles 19139976864068**; **CCI 00219113997686406857**.
 - El cliente llena sus datos, paga y **sube su comprobante (JPG/PNG/PDF, máx. 5 MB)** a la carpeta privada `comprobantes/<código>/`. Mensaje final: "Revisaremos tu pago y nos comunicaremos contigo para confirmar tu pedido en el transcurso de 1 hora".
 - Aviso automático al dueño (`functions/api/aviso.js`), una sola vez por pedido: por **Telegram** (secretos `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` en Cloudflare) y, cuando CallMeBot tenga cupo, también por WhatsApp (`CALLMEBOT_APIKEY`, `CALLMEBOT_PHONE`). CallMeBot estaba lleno al configurarlo (dic. 2026).
+- **Confirmación al cliente**: botón "✅ Confirmar por WhatsApp" en el aviso de Telegram y en el panel admin. Abre WhatsApp (wa.me, gratis e ilimitado) en el chat del cliente con la plantilla del dueño ya escrita (`js/mensajes.js`, **no cambiar el texto sin su aprobación**); el dueño solo toca "Enviar". En el panel, al tocarlo el pedido pasa a "Separado".
 - Códigos de pedido `NX-####`. El panel admin muestra "🧾 Ver comprobante" (enlace temporal de 5 min).
 
 ## Precio de lista y reseñas

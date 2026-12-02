@@ -2,6 +2,7 @@
 import { CONFIG, modoDemo, soles } from './config.js';
 import { PRODUCTOS, CUPONES } from './catalogo.js';
 import { supabase, local } from './datos.js';
+import { enlaceConfirmacion } from './mensajes.js';
 
 const $ = (s, c = document) => c.querySelector(s);
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -10,8 +11,10 @@ const ESTADOS = { nuevo: 'Nuevo', separado: 'Separado (pagó adelanto)', enviado
 const ETIQUETAS = ['VIP', 'Recurrente', 'Interesado', 'Regalo', 'Provincia'];
 let sb = null;
 let datos = { pedidos: [], clientes: [], productos: [], cupones: [] };
-let pestana = 'resumen';
-let busqueda = '';
+// Si se llega desde Telegram (admin.html#pedido=NX-1005), abre Pedidos filtrado por ese código
+const _pedidoHash = decodeURIComponent((location.hash.match(/pedido=([^&]+)/) || [])[1] || '');
+let pestana = _pedidoHash ? 'pedidos' : 'resumen';
+let busqueda = _pedidoHash;
 
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('visible'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('visible'), 2200); }
 
@@ -154,7 +157,7 @@ function pedidos() {
         <td><b>${soles(p.total)}</b><div class="sub">${p.cupon ? `Cupón ${esc(p.cupon)} · ` : ''}Adelanto ${soles(p.adelanto)}${p.entrega?.zona === 'provincia' ? ' (provincia)' : ''} · Saldo ${soles(p.saldo)}</div>${p.comprobante ? `<button class="mini-btn" data-comp="${esc(p.comprobante)}">🧾 Ver comprobante</button>` : '<div class="sub" style="color:var(--rojo)">Sin comprobante</div>'}</td>
         <td>${esc(p.entrega?.agencia)}<div class="sub">${esc([p.entrega?.sede, p.entrega?.distrito, p.entrega?.provincia, p.entrega?.departamento].filter(Boolean).join(', '))}${p.entrega?.muneca ? ` · ⌚ ${esc(p.entrega.muneca)}` : ''}</div></td>
         <td><select class="sel-estado" data-codigo="${esc(p.codigo)}" data-id="${esc(p.id || p.codigo)}">${Object.entries(ESTADOS).map(([k, v]) => `<option value="${k}" ${k === p.estado ? 'selected' : ''}>${v}</option>`).join('')}</select></td>
-        <td><a class="mini-btn wsp" target="_blank" rel="noopener" href="${wspCliente(p.cliente?.telefono, `Hola ${p.cliente?.nombre?.split(' ')[0] || ''}, te escribimos de ${CONFIG.tienda} por tu pedido ${p.codigo}. `)}">WhatsApp</a></td>
+        <td><a class="mini-btn wsp confirmar-wsp" target="_blank" rel="noopener" data-confirmar="${esc(p.codigo)}" href="${enlaceConfirmacion({ codigo: p.codigo, cliente: p.cliente?.nombre, telefono: p.cliente?.telefono, items: p.items, adelanto: p.adelanto, total: p.total, saldo: p.saldo, sede: p.entrega?.sede })}">✅ Confirmar por WhatsApp</a> <a class="mini-btn wsp" target="_blank" rel="noopener" href="${wspCliente(p.cliente?.telefono, `Hola ${p.cliente?.nombre?.split(' ')[0] || ''}, te escribimos de ${CONFIG.tienda} por tu pedido ${p.codigo}. `)}">WhatsApp</a></td>
       </tr>`).join('') || '<tr><td colspan="7" class="sub" style="text-align:center;padding:30px">Sin pedidos todavía. Haz uno de prueba desde la tienda.</td></tr>'}</tbody>
     </table></div>`;
   $('#buscar').oninput = (e) => { busqueda = e.target.value; const pos = e.target.selectionStart; pedidos(); const i = $('#buscar'); i.focus(); i.setSelectionRange(pos, pos); };
@@ -291,4 +294,12 @@ document.addEventListener('click', async (e) => {
   const { data, error } = await sb.storage.from('comprobantes').createSignedUrl(b.dataset.comp, 300);
   if (error) return toast('No se pudo abrir el comprobante: ' + error.message);
   window.open(data.signedUrl, '_blank', 'noopener');
+});
+
+// Al confirmar por WhatsApp, el pedido pasa a "Separado (pagó adelanto)"
+document.addEventListener('click', async (e) => {
+  const a = e.target.closest('[data-confirmar]'); if (!a) return;
+  const p = datos.pedidos.find(x => x.codigo === a.dataset.confirmar);
+  if (!p || p.estado !== 'nuevo') return;
+  if (await guardar('pedidos', 'codigo', p.codigo, { estado: 'separado' })) { p.estado = 'separado'; pintar(); }
 });

@@ -23,7 +23,7 @@ def monthly_kpis(ctx: dict) -> pd.DataFrame:
         "otif": g.otif.mean(),
         "on_time": g.on_time.mean(),
         "in_full": g.in_full.mean(),
-        "lost_sales": g.lost_amount.sum(),
+
         "reinvoice_rate": g.reinvoiced.mean(),
     })
     cr = o[o.credit_terms > 0].groupby("ym")
@@ -32,6 +32,7 @@ def monthly_kpis(ctx: dict) -> pd.DataFrame:
                                              & (d.status == "Entregado")).mean())
     lg = l.groupby("ym")
     m["fill_rate"] = lg.qty_del.sum() / lg.qty_req.sum()
+    m["lost_sales"] = lg.lost_amount.sum()  # solo quiebres de stock (líneas despachadas)
     m["discount_rate"] = 1 - lg.net_amount.sum() / lg.gross_amount.sum()
     m["returns_value"] = l.assign(v=l.qty_ret * l.net_price).groupby("ym").v.sum()
     att = att.assign(ym=att.date_key.dt.strftime("%Y-%m"))

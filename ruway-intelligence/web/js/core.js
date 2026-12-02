@@ -54,11 +54,11 @@ export const fmt = {
   money: (v, d) => {
     if (v == null || isNaN(v)) return "—";
     const a = Math.abs(v), s = v < 0 ? "−" : "";
-    if (a >= 1e6) return `${s}S/ ${fmt.num(a / 1e6, d ?? 2)} M`;
-    if (a >= 1e3) return `${s}S/ ${fmt.num(a / 1e3, d ?? 0)} ${state.lang === "en" ? "K" : "mil"}`;
-    return `${s}S/ ${fmt.num(a, d ?? 0)}`;
+    if (a >= 1e6) return `${s}S/\u00a0${fmt.num(a / 1e6, d ?? 2)}\u00a0M`;
+    if (a >= 1e3) return `${s}S/\u00a0${fmt.num(a / 1e3, d ?? 0)}\u00a0${state.lang === "en" ? "K" : "mil"}`;
+    return `${s}S/\u00a0${fmt.num(a, d ?? 0)}`;
   },
-  money2: (v) => (v == null ? "—" : `S/ ${fmt.num(v, 2)}`),
+  money2: (v) => (v == null ? "—" : `S/\u00a0${fmt.num(v, 2)}`),
   pct: (v, d = 1) => (v == null || isNaN(v) ? "—" : `${fmt.num(v * 100, d)}%`),
   pp: (v, d = 1) => (v == null || isNaN(v) ? "—" : `${v >= 0 ? "+" : "−"}${fmt.num(Math.abs(v * 100), d)} pp`),
   signedPct: (v, d = 1) => (v == null || isNaN(v) ? "—" : `${v >= 0 ? "+" : "−"}${fmt.num(Math.abs(v * 100), d)}%`),

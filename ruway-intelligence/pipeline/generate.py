@@ -724,7 +724,6 @@ def simulate_o2c(orders: pd.DataFrame, customers: pd.DataFrame):
     o["fail_reason"] = fail_reason
     o["status"] = np.where(rejected, "Cancelado", "Entregado")
     o.loc[rejected, ["net_amount", "cost_amount", "gross_amount", "qty_del"]] = 0
-    o.loc[rejected, "lost_amount"] = o.loc[rejected, "req_amount"]
     dd = pd.to_datetime(o.delivered_ts).dt.normalize()
     o["on_time"] = (~rejected) & (dd <= pd.to_datetime(o.promised_date))
     o["in_full"] = (~rejected) & (o.qty_del >= 0.98 * o.qty_req)

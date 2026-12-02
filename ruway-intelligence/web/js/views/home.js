@@ -9,6 +9,7 @@ export async function render(root) {
   const s25 = sum(m.net_sales, idx25), s26 = sum(m.net_sales, idx26);
   const g25 = sum(m.gross_margin, idx25), g26 = sum(m.gross_margin, idx26);
   const sg = s26 / s25 - 1, mg = g26 / g25 - 1;
+  const dm = ov.kpis[1].value - ov.kpis[1].prev;
   const headline = Math.abs(mg) < 0.02
     ? tr(`Vendemos ${fmt.num(sg * 100, 1)}% más y ganamos lo mismo.`, `We sell ${fmt.num(sg * 100, 1)}% more and earn the same.`)
     : mg < sg - 0.015
@@ -23,8 +24,8 @@ export async function render(root) {
                           "Distribuidora Qhatu S.A.C. · FMCG distribution · 10 zones, 3 distribution centers · cutoff 30-Nov-2026")}</p>
       <h1>${esc(headline)}</h1>
       <p class="lede">${tr(
-        `RUWAY analizó ${fmt.int(proc.n_cases)} pedidos y ${fmt.int(proc.n_events)} eventos de proceso. Ventas ${fmt.signedPct(sg)} en ene–nov, pero el margen bruto solo ${fmt.signedPct(mg)} y el margen % cae ${fmt.pp(ov.kpis[1].value - ov.kpis[1].prev)}: alzas de costo no trasladadas, descuentos fuera de política y fricción operativa (bloqueos de crédito, quiebres, entregas fallidas) se comen el crecimiento.`,
-        `RUWAY analyzed ${fmt.int(proc.n_cases)} orders and ${fmt.int(proc.n_events)} process events. Sales are ${fmt.signedPct(sg)} in Jan–Nov, but gross margin only ${fmt.signedPct(mg)} and margin % moves ${fmt.pp(ov.kpis[1].value - ov.kpis[1].prev)}: unrecovered cost increases, off-policy discounts and operational friction (credit holds, stockouts, failed deliveries) eat the growth.`)}</p>
+        `RUWAY analizó ${fmt.int(proc.n_cases)} pedidos y ${fmt.int(proc.n_events)} eventos de proceso. Ventas ${fmt.signedPct(sg)} en ene–nov, pero el margen bruto solo ${fmt.signedPct(mg)} y el margen % ${dm < 0 ? "cae" : "sube"} ${fmt.num(Math.abs(dm) * 100, 1)} pp: alzas de costo no trasladadas, descuentos fuera de política y fricción operativa (bloqueos de crédito, quiebres, entregas fallidas) se comen el crecimiento.`,
+        `RUWAY analyzed ${fmt.int(proc.n_cases)} orders and ${fmt.int(proc.n_events)} process events. Sales are ${fmt.signedPct(sg)} in Jan–Nov, but gross margin only ${fmt.signedPct(mg)} and margin % ${dm < 0 ? "falls" : "rises"} ${fmt.num(Math.abs(dm) * 100, 1)} pp: unrecovered cost increases, off-policy discounts and operational friction (credit holds, stockouts, failed deliveries) eat the growth.`)}</p>
     </div>
     <div class="figure">
       <span class="small muted">${tr("Oportunidad anual identificada", "Annual opportunity identified")}</span>

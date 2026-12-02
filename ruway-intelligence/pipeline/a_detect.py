@@ -352,6 +352,12 @@ def run(ctx: dict) -> None:
         a["end"] = pd.Timestamp(a["end"]).strftime("%Y-%m-%d")
         ch = a["chart"]
         ch["x"] = [x.strftime("%Y-%m-%d") if isinstance(x, pd.Timestamp) else str(x) for x in ch["x"]]
+    import re
+    es_m = {"Jan": "ene", "Feb": "feb", "Mar": "mar", "Apr": "abr", "May": "may", "Jun": "jun", "Jul": "jul", "Aug": "ago",
+            "Sep": "sep", "Oct": "oct", "Nov": "nov", "Dec": "dic"}
+    for a in alerts:  # meses en español dentro de los textos en español
+        for k in ("detail", "title"):
+            a[k]["es"] = re.sub(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b", lambda m: es_m[m.group(1)], a[k]["es"])
     alerts.sort(key=lambda a: -a["impact"])
     # deduplicar: máx. 2 alertas por tipo salvo stockout (3)
     seen, final = {}, []

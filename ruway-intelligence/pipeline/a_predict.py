@@ -243,14 +243,17 @@ def payment_model(ctx: dict) -> dict:
     open_["days_overdue"] = (CUTOFF - open_.due_date).dt.days
     open_["expected_late_amount"] = open_.amount * open_.p
     cust = ctx["customers"].set_index("customer_id")
-    top = open_.sort_values("expected_late_amount", ascending=False).head(30)
+    byc = open_.groupby("customer_id").agg(amount=("amount", "sum"), invoices=("amount", "size"), p=("p", "max"),
+                                           expected=("expected_late_amount", "sum"), due=("due_date", "min"),
+                                           days_overdue=("days_overdue", "max"), zone_id=("zone_id", "first"), channel=("channel", "first"))
+    top = byc.sort_values("expected", ascending=False).head(30)
     worklist = []
-    for r in top.itertuples():
+    for cid, r in top.iterrows():
         act = (T("Visita del vendedor + llamada de cobranza", "Sales rep visit + collections call") if r.p >= 0.6 else
                T("Recordatorio WhatsApp automatizado + llamada", "Automated WhatsApp reminder + call") if r.p >= 0.3 else
                T("Recordatorio WhatsApp automatizado", "Automated WhatsApp reminder"))
-        worklist.append(dict(invoice=r.invoice_id, customer=cust.at[r.customer_id, "customer"], zone=r.zone_id, channel=r.channel,
-                             amount=r.amount, due=r.due_date, days_overdue=int(r.days_overdue), p=float(r.p), action=act))
+        worklist.append(dict(customer=cust.at[cid, "customer"], zone=r.zone_id, channel=r.channel, invoices=int(r.invoices),
+                             amount=r.amount, due=r.due, days_overdue=int(r.days_overdue), p=float(r.p), expected=float(r.expected), action=act))
     # ------------------------------------------------ auto-aprobación de crédito
     test = test.assign(p=p)
     blk = test[test.blocked == 1]

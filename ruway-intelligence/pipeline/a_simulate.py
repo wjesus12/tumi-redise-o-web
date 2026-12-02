@@ -143,13 +143,15 @@ def default_impacts(L: dict) -> dict:
     c = L["credit"]
     rec = next(p for p in c["curve"] if p["thr"] == c["recommended"])
     hours = c["blocked_l12"] * rec["auto_share"] * c["review_h"]
-    out["credit"] = dict(value=hours * c["analyst_cost"], hours=hours, otif_pp=c["late_credit_l12"] * rec["auto_share"] / L["base"]["orders_l12"],
-                         extra=T(f"{hours:,.0f} horas/año liberadas; {c['late_credit_l12'] * rec['auto_share']:,.0f} entregas a tiempo adicionales",
-                                 f"{hours:,.0f} hours/year freed; {c['late_credit_l12'] * rec['auto_share']:,.0f} additional on-time deliveries"))
+    risk = rec["bad_amount"] * 12 / c["test_months"] * c["lgd"]
+    out["credit"] = dict(value=hours * c["analyst_cost"] - risk, hours=hours, risk=risk, otif_pp=c["late_credit_l12"] * rec["auto_share"] * 0.85 / L["base"]["orders_l12"],
+                         extra=T(f"{hours:,.0f} horas/año liberadas; {c['late_credit_l12'] * rec['auto_share']:,.0f} entregas a tiempo adicionales (neto de riesgo de mora)",
+                                 f"{hours:,.0f} hours/year freed; {c['late_credit_l12'] * rec['auto_share']:,.0f} additional on-time deliveries (net of delinquency risk)"))
     k = L["capture"]
     avoided = sum(ch["n"] * max(ch["rate"] - k["target_rate"], 0) for ch in k["channels"] if ch["capture_channel"] in k["manual_channels"])
+    avoided *= 0.8  # adopción esperada del 80%
     out["capture"] = dict(value=avoided * k["cost_per_reinvoice"], avoided=avoided,
-                          otif_pp=k["late_reinvoice_l12"] * 0.85 / L["base"]["orders_l12"],
+                          otif_pp=k["late_reinvoice_l12"] * 0.8 * 0.85 / L["base"]["orders_l12"],
                           extra=T(f"{avoided:,.0f} re-facturaciones evitadas al año", f"{avoided:,.0f} invoice re-issues avoided per year"))
     inv = L["inventory"]
     cur, rec_i = inv["current"], inv["recommended"]

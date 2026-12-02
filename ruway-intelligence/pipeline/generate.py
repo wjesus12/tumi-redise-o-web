@@ -435,6 +435,10 @@ def generate():
     customers_out["credit_limit"] = pd.Series(CREDIT_LIMIT).reindex(customers_out.customer_id).fillna(0).round(-2).values
     customers_out["churn_date"] = customers_out["churn_date"]  # verdad terreno (solo para auditoría del modelo)
     orders_out = orders.drop(columns=["day", "act", "size", "risk_latent"])
+    # pedidos rechazados por crédito: no se despachan -> líneas en cero y demanda perdida
+    rej_ids = set(orders.loc[orders.credit_rejected, "order_id"])
+    rj = lines.order_id.isin(rej_ids)
+    lines = lines[~rj]  # nunca se despachan: su demanda queda registrada en la cabecera (lost_amount)
     lines_out = lines[["order_id", "sku_id", "cd_id", "qty_req", "qty_del", "qty_ret", "ret_reason", "list_price",
                        "disc_pct", "net_price", "unit_cost", "net_amount", "cost_amount", "gross_amount", "lost_amount"]]
     inv_df = inventory_frame(inv, products, cd_list)
@@ -720,6 +724,7 @@ def simulate_o2c(orders: pd.DataFrame, customers: pd.DataFrame):
     o["fail_reason"] = fail_reason
     o["status"] = np.where(rejected, "Cancelado", "Entregado")
     o.loc[rejected, ["net_amount", "cost_amount", "gross_amount", "qty_del"]] = 0
+    o.loc[rejected, "lost_amount"] = o.loc[rejected, "req_amount"]
     dd = pd.to_datetime(o.delivered_ts).dt.normalize()
     o["on_time"] = (~rejected) & (dd <= pd.to_datetime(o.promised_date))
     o["in_full"] = (~rejected) & (o.qty_del >= 0.98 * o.qty_req)

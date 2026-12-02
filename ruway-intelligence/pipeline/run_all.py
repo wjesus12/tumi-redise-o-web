@@ -15,6 +15,9 @@ if __name__ == "__main__":
         import warehouse; warehouse.build()
     ctx = load_all()
     print(f"datos cargados ({time.time() - t0:.0f}s)")
+    bad = ctx["dq"][ctx["dq"].failures > 0]
+    if len(bad):  # compuerta de calidad: no se publica nada si falla un control
+        raise SystemExit(f"Controles de calidad fallidos:\n{bad.to_string()}")
     a_core.run(ctx)
     if "detect" in STEPS:
         import a_detect; a_detect.run(ctx)

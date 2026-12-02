@@ -1,0 +1,125 @@
+/* Hallmark · macrostructure: Workbench (side-rail app + report column) · genre: modern-minimal/editorial hybrid
+ * tone: technical-editorial · theme: custom (vibe: "informe ejecutivo andino, tinta y terracota")
+ * paper oklch(97.6% 0.006 85) · accent oklch(52% 0.14 35) terracotta · display Newsreader (roman) + body IBM Plex Sans + data IBM Plex Mono
+ * axes: light / roman-serif / warm · nav: N3 side-rail · footer: Ft-none (app)
+ * chart series: validated categorical palette (dataviz validator: CVD + normal-vision PASS, light & dark)
+ */
+@font-face { font-family: "Newsreader"; font-weight: 400; font-display: swap; src: url("../assets/fonts/newsreader-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 500; font-display: swap; src: url("../assets/fonts/newsreader-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 600; font-display: swap; src: url("../assets/fonts/newsreader-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url("../assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-display: swap; src: url("../assets/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url("../assets/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url("../assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url("../assets/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light;
+  /* tipografía */
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.375rem;
+  --text-display: clamp(2rem, 1.2rem + 3.2vw, 3.5rem);
+
+  /* espacio (escala 4 pt) */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+
+  /* color: superficies y tinta */
+  --color-paper: oklch(97.6% 0.006 85);
+  --color-paper-2: oklch(94.8% 0.009 85);
+  --color-surface: oklch(99.5% 0.003 85);
+  --color-ink: oklch(23% 0.018 255);
+  --color-ink-2: oklch(43% 0.016 255);
+  --color-ink-3: oklch(56% 0.012 255);
+  --color-rule: oklch(88.5% 0.008 85);
+  --color-rule-strong: oklch(78% 0.01 85);
+  --color-accent: oklch(52% 0.14 35);
+  --color-accent-ink: oklch(46% 0.13 35);
+  --color-accent-soft: oklch(93.5% 0.03 40);
+  --color-on-accent: oklch(99% 0.004 85);
+  --color-focus: oklch(52% 0.14 35);
+  --color-good-ink: oklch(45% 0.13 145);
+  --color-bad-ink: oklch(50% 0.17 27);
+
+  /* estados (reservados; siempre con ícono + texto) */
+  --color-status-good: oklch(64% 0.19 143);
+  --color-status-warning: oklch(81% 0.16 78);
+  --color-status-serious: oklch(72% 0.14 45);
+  --color-status-critical: oklch(57% 0.19 25);
+
+  /* series de gráficos (orden fijo, validado) */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+  --seq-100: #cce3fd;
+  --seq-300: #6aabf1;
+  --seq-500: #2370cd;
+  --seq-700: #0e3d7e;
+  --chart-grid: oklch(91.5% 0.006 85);
+  --chart-axis: oklch(78% 0.008 85);
+  --chart-neutral: oklch(70% 0.008 255);
+
+  /* forma y movimiento */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --rule-hair: 1px solid var(--color-rule);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: oklch(16.5% 0.01 255);
+  --color-paper-2: oklch(20% 0.012 255);
+  --color-surface: oklch(19.5% 0.011 255);
+  --color-ink: oklch(94% 0.006 85);
+  --color-ink-2: oklch(78% 0.008 85);
+  --color-ink-3: oklch(64% 0.008 85);
+  --color-rule: oklch(30% 0.012 255);
+  --color-rule-strong: oklch(40% 0.012 255);
+  --color-accent: oklch(70% 0.13 40);
+  --color-accent-ink: oklch(76% 0.12 42);
+  --color-accent-soft: oklch(28% 0.05 40);
+  --color-on-accent: oklch(17% 0.01 255);
+  --color-focus: oklch(76% 0.12 42);
+  --color-good-ink: oklch(76% 0.15 145);
+  --color-bad-ink: oklch(72% 0.15 27);
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+  --seq-100: #0f4a96;
+  --seq-300: #1b64be;
+  --seq-500: #519ced;
+  --seq-700: #b6d5f8;
+  --chart-grid: oklch(26% 0.01 255);
+  --chart-axis: oklch(38% 0.01 255);
+  --chart-neutral: oklch(55% 0.01 255);
+}

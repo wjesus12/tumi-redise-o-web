@@ -13,10 +13,11 @@
   <link rel="stylesheet" href="css/app.css">
   <script>
     (function () {
-      var t = localStorage.getItem("ruway-theme");
+      var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+      var t = get("ruway-theme");
       if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       document.documentElement.dataset.theme = t;
-      var l = localStorage.getItem("ruway-lang") || ((navigator.language || "es").slice(0, 2) === "en" ? "en" : "es");
+      var l = get("ruway-lang") || ((navigator.language || "es").slice(0, 2) === "en" ? "en" : "es");
       document.documentElement.lang = l;
     })();
   </script>
@@ -37,17 +38,17 @@
       <span class="brand-sub" data-i18n="brand_sub"></span>
     </div>
     <ul class="nav" id="nav">
-      <li><a href="#/resumen" data-route="resumen"><span data-i18n="nav_home"></span></a></li>
+      <li><a href="#resumen" data-route="resumen"><span data-i18n="nav_home"></span></a></li>
       <li class="nav-group" data-i18n="nav_group_loop"></li>
-      <li><a href="#/detectar" data-route="detectar"><span data-i18n="nav_detect"></span><span class="hint" id="hint-detect"></span></a></li>
-      <li><a href="#/explicar" data-route="explicar"><span data-i18n="nav_explain"></span></a></li>
-      <li><a href="#/predecir" data-route="predecir"><span data-i18n="nav_predict"></span></a></li>
-      <li><a href="#/procesos" data-route="procesos"><span data-i18n="nav_process"></span></a></li>
-      <li><a href="#/simular" data-route="simular"><span data-i18n="nav_simulate"></span></a></li>
-      <li><a href="#/automatizar" data-route="automatizar"><span data-i18n="nav_automate"></span></a></li>
+      <li><a href="#detectar" data-route="detectar"><span data-i18n="nav_detect"></span><span class="hint" id="hint-detect"></span></a></li>
+      <li><a href="#explicar" data-route="explicar"><span data-i18n="nav_explain"></span></a></li>
+      <li><a href="#predecir" data-route="predecir"><span data-i18n="nav_predict"></span></a></li>
+      <li><a href="#procesos" data-route="procesos"><span data-i18n="nav_process"></span></a></li>
+      <li><a href="#simular" data-route="simular"><span data-i18n="nav_simulate"></span></a></li>
+      <li><a href="#automatizar" data-route="automatizar"><span data-i18n="nav_automate"></span></a></li>
       <li class="nav-group" data-i18n="nav_group_tools"></li>
-      <li><a href="#/copiloto" data-route="copiloto"><span data-i18n="nav_copilot"></span></a></li>
-      <li><a href="#/metodologia" data-route="metodologia"><span data-i18n="nav_method"></span></a></li>
+      <li><a href="#copiloto" data-route="copiloto"><span data-i18n="nav_copilot"></span></a></li>
+      <li><a href="#metodologia" data-route="metodologia"><span data-i18n="nav_method"></span></a></li>
     </ul>
     <div class="rail-foot">
       <div class="row">

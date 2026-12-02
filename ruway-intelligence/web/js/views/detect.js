@@ -59,7 +59,7 @@ export async function render(root, [sel]) {
   root.querySelectorAll(".alert-list button").forEach((b) => b.addEventListener("click", () => {
     current = alerts.find((a) => a.id === b.dataset.id);
     root.querySelectorAll(".alert-list button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
-    history.replaceState(null, "", `#/detectar/${current.id}`);
+    try { history.replaceState(null, "", `#detectar-${current.id}`); } catch (e) { /* sin historial */ }
     window.echarts.getInstanceByDom(root.querySelector("#c-alert"))?.dispose();
     paint();
     if (window.innerWidth < 1100) root.querySelector("#detail").scrollIntoView({ behavior: "smooth", block: "start" });

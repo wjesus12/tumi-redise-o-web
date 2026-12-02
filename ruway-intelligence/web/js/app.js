@@ -1,6 +1,7 @@
 // RUWAY · enrutador y shell
 import { state, t, $, $$, disposeCharts, data } from "./core.js";
 
+const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* almacenamiento no disponible */ } };
 const ROUTES = {
   resumen: () => import("./views/home.js"),
   detectar: () => import("./views/detect.js"),
@@ -23,7 +24,7 @@ function applyI18n() {
 
 let rendering = 0;
 async function render() {
-  const [route, ...rest] = (location.hash.replace(/^#\/?/, "") || "resumen").split("/");
+  const [route, ...rest] = (location.hash.replace(/^#\/?/, "") || "resumen").split(/[\/-]/);
   const key = ROUTES[route] ? route : "resumen";
   $$("#nav a").forEach((a) => (a.dataset.route === key ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   const view = $("#view");
@@ -50,11 +51,11 @@ async function render() {
 function init() {
   applyI18n();
   $$("[data-lang]").forEach((b) => b.addEventListener("click", () => {
-    state.lang = b.dataset.lang; localStorage.setItem("ruway-lang", state.lang); applyI18n(); render();
+    state.lang = b.dataset.lang; store("ruway-lang", state.lang); applyI18n(); render();
   }));
   $("#theme-btn").addEventListener("click", () => {
     state.theme = state.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = state.theme; localStorage.setItem("ruway-theme", state.theme); render();
+    document.documentElement.dataset.theme = state.theme; store("ruway-theme", state.theme); render();
   });
   $("#menu-btn").addEventListener("click", () => {
     const open = $("#rail").classList.toggle("open");

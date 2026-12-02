@@ -23,7 +23,7 @@ export async function render(root, [tab]) {
   root.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
     cur = b.dataset.tab;
     root.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
-    history.replaceState(null, "", `#/predecir/${cur}`);
+    try { history.replaceState(null, "", `#predecir-${cur}`); } catch (e) { /* sin historial */ }
     show();
   }));
   show();
@@ -103,7 +103,7 @@ function payment(body, p) {
     sub: tr(`Cada punto es un umbral de score. Pedidos bloqueados evaluados: ${fmt.int(cr.blocked_test)}. Línea punteada: mora promedio de la cartera.`, `Each point is a score threshold. Held orders evaluated: ${fmt.int(cr.blocked_test)}. Dashed line: portfolio average delinquency.`),
     body: `<div class="grid cols-12"><div class="span-8"><div class="chart" id="c-credit"></div></div>
       <div class="span-4">${metricRow([[tr("Umbral recomendado", "Recommended threshold"), fmt.num(cr.recommended.thr, 2)], [tr("Pedidos auto-aprobados", "Orders auto-approved"), fmt.pct(cr.recommended.auto_share, 0)], [tr("Mora +30 días (auto)", "30+ day delinquency (auto)"), fmt.pct(cr.recommended.bad_rate)], [tr("Mora cartera", "Portfolio delinquency"), fmt.pct(cr.reference_bad_rate)]])}
-      <p class="small ink2" style="margin-top:12px">${tr("El analista solo revisa el resto, con los factores de riesgo explicados. Ver impacto en", "Analysts only review the rest, with risk drivers explained. See impact in")} <a href="#/simular">${tr("Simular", "Simulate")}</a>.</p></div></div>`,
+      <p class="small ink2" style="margin-top:12px">${tr("El analista solo revisa el resto, con los factores de riesgo explicados. Ver impacto en", "Analysts only review the rest, with risk drivers explained. See impact in")} <a href="#simular">${tr("Simular", "Simulate")}</a>.</p></div></div>`,
   }) + card({
     title: tr("Lista de cobranza priorizada", "Prioritized collections worklist"),
     sub: tr(`Cartera abierta: ${fmt.money(m.open_total)}. Un cliente por fila; orden: monto esperado en atraso (monto × probabilidad).`, `Open receivables: ${fmt.money(m.open_total)}. One customer per row; order: expected late amount (amount × probability).`),

@@ -79,23 +79,23 @@ function answer(raw, ctx) {
 
   // ---- intenciones especiales
   if (has("por que", "porque", "why", "causa", "explica")) {
-    if (has("margen", "margin", "rentab")) return special(L(ex.bridge.narrative), "#/explicar", tr("Ver el puente de margen", "See the margin bridge"));
-    if (has("otif", "tarde", "late", "servicio", "service")) return special(L(ex.otif.narrative), "#/explicar", tr("Ver causas de OTIF", "See OTIF causes"));
-    if (has("dso", "cobr", "collect", "deuda", "cartera")) return special(L(ex.dso.narrative), "#/explicar", tr("Ver drivers de DSO", "See DSO drivers"));
+    if (has("margen", "margin", "rentab")) return special(L(ex.bridge.narrative), "#explicar", tr("Ver el puente de margen", "See the margin bridge"));
+    if (has("otif", "tarde", "late", "servicio", "service")) return special(L(ex.otif.narrative), "#explicar", tr("Ver causas de OTIF", "See OTIF causes"));
+    if (has("dso", "cobr", "collect", "deuda", "cartera")) return special(L(ex.dso.narrative), "#explicar", tr("Ver drivers de DSO", "See DSO drivers"));
     if (has("venta", "sales", "creci", "grow")) {
       const g = ex.growth.total;
       return special(tr(`Las ventas pasaron de ${fmt.money(g.S0)} a ${fmt.money(g.S1)}. Por palanca: clientes ${fmt.money(g.customers)}, frecuencia ${fmt.money(g.frequency)} y ticket ${fmt.money(g.ticket)}.`,
-        `Sales moved from ${fmt.money(g.S0)} to ${fmt.money(g.S1)}. By lever: customers ${fmt.money(g.customers)}, frequency ${fmt.money(g.frequency)} and ticket ${fmt.money(g.ticket)}.`), "#/explicar", tr("Ver árbol de crecimiento", "See growth tree"));
+        `Sales moved from ${fmt.money(g.S0)} to ${fmt.money(g.S1)}. By lever: customers ${fmt.money(g.customers)}, frequency ${fmt.money(g.frequency)} and ticket ${fmt.money(g.ticket)}.`), "#explicar", tr("Ver árbol de crecimiento", "See growth tree"));
     }
   }
   if (has("riesgo de abandono", "abandon", "churn", "se van", "por irse", "irse", "leave", "perder clientes", "fuga")) {
     const r = pred.churn.risk_list.slice(0, 6);
-    return { text: `${esc(L(pred.churn.narrative))} <a href="#/predecir/churn">${tr("Ver lista completa", "See full list")} →</a>`,
+    return { text: `${esc(L(pred.churn.narrative))} <a href="#predecir-churn">${tr("Ver lista completa", "See full list")} →</a>`,
       table: miniTable([tr("Cliente", "Customer"), tr("Prob.", "Prob."), tr("Ventas 12m", "12m sales")], r.map((x) => [x.customer, fmt.pct(x.p, 0), fmt.money(x.sales12)])), parse: "intent=churn_risk" };
   }
   if (has("cobrar", "cobranza", "collect", "deudor", "quien nos debe", "who owes", "morosos")) {
     const r = pred.payment.worklist.slice(0, 6);
-    return { text: tr(`Prioriza por monto esperado en atraso. Cartera abierta: ${fmt.money(pred.payment.open_total)}; en alto riesgo: ${fmt.money(pred.payment.open_high_risk)}.`, `Prioritize by expected late amount. Open receivables: ${fmt.money(pred.payment.open_total)}; high risk: ${fmt.money(pred.payment.open_high_risk)}.`) + ` <a href="#/predecir/payment">${tr("Ver lista", "See list")} →</a>`,
+    return { text: tr(`Prioriza por monto esperado en atraso. Cartera abierta: ${fmt.money(pred.payment.open_total)}; en alto riesgo: ${fmt.money(pred.payment.open_high_risk)}.`, `Prioritize by expected late amount. Open receivables: ${fmt.money(pred.payment.open_total)}; high risk: ${fmt.money(pred.payment.open_high_risk)}.`) + ` <a href="#predecir-payment">${tr("Ver lista", "See list")} →</a>`,
       table: miniTable([tr("Cliente", "Customer"), tr("Saldo", "Balance"), tr("Prob.", "Prob."), tr("Acción", "Action")], r.map((x) => [x.customer, fmt.money(x.amount), fmt.pct(x.p, 0), L(x.action)])), parse: "intent=collections_worklist" };
   }
   if (has("pronostic", "forecast", "proyecc", "proximas semanas", "next weeks", "demanda futura", "demand")) {
@@ -104,16 +104,16 @@ function answer(raw, ctx) {
     const s = pred.forecast.series[key];
     const tot = s.fc.reduce((a, b) => a + b, 0);
     return { text: tr(`Demanda proyectada ${cat ? `de ${cat} ` : ""}para las próximas 13 semanas: <b>${fmt.money(tot)}</b> (banda P10–P90: ${fmt.money(s.lo.reduce((a, b) => a + b, 0))} – ${fmt.money(s.hi.reduce((a, b) => a + b, 0))}).`,
-      `Projected ${cat ? `${cat} ` : ""}demand for the next 13 weeks: <b>${fmt.money(tot)}</b> (P10–P90 band: ${fmt.money(s.lo.reduce((a, b) => a + b, 0))} – ${fmt.money(s.hi.reduce((a, b) => a + b, 0))}).`) + ` <a href="#/predecir/demand">${tr("Ver modelo", "See model")} →</a>`,
+      `Projected ${cat ? `${cat} ` : ""}demand for the next 13 weeks: <b>${fmt.money(tot)}</b> (P10–P90 band: ${fmt.money(s.lo.reduce((a, b) => a + b, 0))} – ${fmt.money(s.hi.reduce((a, b) => a + b, 0))}).`) + ` <a href="#predecir-demand">${tr("Ver modelo", "See model")} →</a>`,
       chart: lineChart([...pred.forecast.weeks.slice(-26), ...pred.forecast.future].map(fmt.date), [{ name: tr("Real", "Actual"), data: [...s.hist.slice(-26), ...new Array(13).fill(null)], color: c.ink3 }, { name: tr("Pronóstico", "Forecast"), data: [...new Array(25).fill(null), s.hist[s.hist.length - 1], ...s.fc], color: c.s[0] }], "money"),
       parse: `intent=forecast · category=${cat || "ALL"}` };
   }
   if (has("anomal", "alerta", "alert", "que paso", "what happened", "problema")) {
     return { text: tr(`El motor detectó ${det.raw_incidents} incidentes en ${det.scanned_series} series. Los principales:`, `The engine detected ${det.raw_incidents} incidents across ${det.scanned_series} series. Top ones:`),
-      table: miniTable([tr("Alerta", "Alert"), tr("Impacto", "Impact")], det.alerts.slice(0, 6).map((a) => [`<a href="#/detectar/${a.id}">${esc(L(a.title))}</a>`, fmt.money(a.impact)]), true), parse: "intent=anomalies" };
+      table: miniTable([tr("Alerta", "Alert"), tr("Impacto", "Impact")], det.alerts.slice(0, 6).map((a) => [`<a href="#detectar-${a.id}">${esc(L(a.title))}</a>`, fmt.money(a.impact)]), true), parse: "intent=anomalies" };
   }
   if (has("que pasa si", "simul", "what if", "escenario", "scenario")) {
-    return special(tr("Puedes mover 8 palancas (crédito, captura con IA, reposición, cobranza, entregas, descuentos, retención y precios) y ver el impacto anual en resultados, capital de trabajo, OTIF y DSO.", "You can move 8 levers (credit, AI capture, replenishment, collections, deliveries, discounts, retention and pricing) and see the annual impact on earnings, working capital, OTIF and DSO."), "#/simular", tr("Abrir simulador", "Open simulator"));
+    return special(tr("Puedes mover 8 palancas (crédito, captura con IA, reposición, cobranza, entregas, descuentos, retención y precios) y ver el impacto anual en resultados, capital de trabajo, OTIF y DSO.", "You can move 8 levers (credit, AI capture, replenishment, collections, deliveries, discounts, retention and pricing) and see the annual impact on earnings, working capital, OTIF and DSO."), "#simular", tr("Abrir simulador", "Open simulator"));
   }
   if (has("dso", "dias de cobro", "days sales")) {
     const m = ctx.ov.monthly.dso, months = ctx.ov.months;

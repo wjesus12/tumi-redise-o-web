@@ -32,7 +32,7 @@ export async function render(root) {
       <span class="big">${fmt.money(aut.total_impact)}</span>
       <span class="small ink2">${tr(`${aut.items.length} iniciativas · inversión ${fmt.money(aut.total_invest)} · payback ${fmt.num(aut.payback_months, 1)} meses`,
         `${aut.items.length} initiatives · investment ${fmt.money(aut.total_invest)} · payback ${fmt.num(aut.payback_months, 1)} months`)}</span>
-      <a class="small" href="#/automatizar">${tr("Ver el plan de automatización", "See the automation plan")} →</a>
+      <a class="small" href="#automatizar">${tr("Ver el plan de automatización", "See the automation plan")} →</a>
     </div>
   </header>
 
@@ -48,14 +48,14 @@ export async function render(root) {
       ["predecir", tr("Predecir", "Predict"), `AUC ${fmt.num(models[0], 2)} · WAPE ${fmt.pct(pred.forecast.metrics.find((x) => x.champion).wape)}`, tr("Demanda, mora, abandono y caja", "Demand, delinquency, churn and cash")],
       ["simular", tr("Simular", "Simulate"), tr("8 palancas calibradas", "8 calibrated levers"), tr("Qué pasa si… con datos reales", "What-if with real data")],
       ["automatizar", tr("Automatizar", "Automate"), tr(`${aut.items.length} iniciativas · ${fmt.money(aut.total_impact)}`, `${aut.items.length} initiatives · ${fmt.money(aut.total_impact)}`), tr("Backlog priorizado y hoja de ruta", "Prioritized backlog and roadmap")],
-    ].map(([r, v, s, d]) => `<a href="#/${r}"><span class="verb">${esc(v)}</span><span class="stat">${esc(s)}</span><span class="desc">${esc(d)}</span></a>`).join("")}
+    ].map(([r, v, s, d]) => `<a href="#${r}"><span class="verb">${esc(v)}</span><span class="stat">${esc(s)}</span><span class="desc">${esc(d)}</span></a>`).join("")}
   </nav>
 
   <div class="grid cols-12">
     <div class="span-7">${card({
       title: tr("Lo que encontró la IA", "What the AI found"),
       sub: tr(`${det.raw_incidents} incidentes detectados en ${det.scanned_series} series; se muestran los de mayor impacto.`, `${det.raw_incidents} incidents detected across ${det.scanned_series} series; highest impact shown.`),
-      body: `<ul class="findings">${det.alerts.slice(0, 11).map((a) => `<li>${badge(a.severity)}<a href="#/detectar/${a.id}">${esc(L(a.title))}</a><span class="impact">${fmt.money(a.impact)}</span></li>`).join("")}</ul>`,
+      body: `<ul class="findings">${det.alerts.slice(0, 11).map((a) => `<li>${badge(a.severity)}<a href="#detectar-${a.id}">${esc(L(a.title))}</a><span class="impact">${fmt.money(a.impact)}</span></li>`).join("")}</ul>`,
     })}</div>
     <div class="span-5">${card({
       title: tr("Ventas netas por mes", "Net sales by month"),

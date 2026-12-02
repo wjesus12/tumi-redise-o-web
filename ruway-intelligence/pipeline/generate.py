@@ -235,13 +235,13 @@ def build_customers(sellers: pd.DataFrame, n: int = 1100) -> pd.DataFrame:
             terms = int(RNG.choice([45, 60], p=[0.6, 0.4]))
         else:
             terms = int(RNG.choice([0, 15, 30], p=[0.4, 0.35, 0.25]))
-        start = START - pd.Timedelta(days=int(RNG.integers(30, 2000))) if RNG.random() < 0.84 else \
+        start = START - pd.Timedelta(days=int(RNG.integers(30, 2000))) if RNG.random() < 0.88 else \
             START + pd.Timedelta(days=int(RNG.integers(15, ND - 60)))
         rows.append(dict(
             customer_id=f"C{i + 1:05d}", customer=name, channel=ch, zone_id=z,
             seller_id=str(RNG.choice(cand)), credit_terms=terms, risk_latent=risk,
             size=float(np.clip(RNG.lognormal(0, 0.45), 0.35, 3.5)),
-            growth=float(RNG.normal(ZONES.set_index("zone_id").loc[z, "growth"], 0.08)),
+            growth=float(RNG.normal(ZONES.set_index("zone_id").loc[z, "growth"] * 0.85, 0.05)),
             start_date=start,
         ))
     df = pd.DataFrame(rows)
@@ -366,7 +366,7 @@ def generate():
     line_sku = np.concatenate(line_sku)
     o = orders.iloc[line_order]
     base_q = CHANNELS.qty.reindex(o.channel).values * products.qty_factor.values[line_sku] * \
-        (0.6 + 0.4 * o["size"].values) * np.sqrt(np.maximum(o.act.values, 0.05))
+        (0.6 + 0.4 * o["size"].values) * np.maximum(o.act.values, 0.05) ** 0.25
     seas = season_mat[line_sku, o.order_date.dt.month.values - 1]
     qty = np.maximum(1, np.round(RNG.lognormal(np.log(base_q * seas ** 1.0), 0.45))).astype(int)
     lines = pd.DataFrame(dict(order_idx=line_order, sku_idx=line_sku, qty_req=qty))
@@ -398,7 +398,7 @@ def generate():
     dhi = CHANNELS.disc_hi.reindex(chs).values
     disc = RNG.uniform(dlo, dhi)
     leak = (o.seller_id.values == LEAKY_SELLER) & (od >= LEAK_START) & np.isin(chs, ["Mayorista", "Minimarket", "Bodega"])
-    disc = np.where(leak, disc + RNG.uniform(0.06, 0.10, len(disc)), disc)
+    disc = np.where(leak, disc + RNG.uniform(0.08, 0.12, len(disc)), disc)
     lines["list_price"] = np.round(price, 2)
     lines["disc_pct"] = np.round(disc, 4)
     lines["net_price"] = np.round(price * (1 - disc), 2)
@@ -455,7 +455,7 @@ def generate():
 
 
 # =============================================================================== inventario
-def simulate_inventory(demand: np.ndarray, lead_time: np.ndarray, policy: str = "static", z: float = 1.65,
+def simulate_inventory(demand: np.ndarray, lead_time: np.ndarray, policy: str = "static", z: float = 1.40,
                        forecast: np.ndarray | None = None, review: int = 7, cover_days: int = 14) -> dict:
     """Simulación diaria (s, Q) con ventas perdidas. demand: sku x cd x día.
 
@@ -689,7 +689,9 @@ def simulate_o2c(orders: pd.DataFrame, customers: pd.DataFrame):
         else:
             mu = -3 + 34 * risk ** 1.6
             if z == "LN" and ch in ("Mayorista", "Minimarket") and inv_date >= LN_STRESS_START:
-                mu += 13 + 6 * ((inv_date - LN_STRESS_START).days / 200)
+                mu += 16 + 14 * ((inv_date - LN_STRESS_START).days / 200)
+            if ch == "Mayorista" and inv_date >= LN_STRESS_START:
+                mu += 4
             if reinv[i] and reinv_stage[i] == "En entrega":
                 mu += 6
             delay = max(-6, round(RNG.normal(mu, 5 + 6 * risk)))

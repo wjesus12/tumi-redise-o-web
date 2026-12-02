@@ -392,7 +392,7 @@ def generate():
     price = products.list_price.values[line_sku] * np.where(od >= PRICE_UP, 1.04, 1.0)
     cost = products.unit_cost.values[line_sku] * np.where(od >= pd.Timestamp("2026-01-01"), 1.03, 1.0)
     is_ab = (products.category.values[line_sku] == "Abarrotes")
-    cost = cost * np.where(is_ab & (od >= COST_UP_ABARROTES), 1.065, 1.0)
+    cost = cost * np.where(is_ab & (od >= COST_UP_ABARROTES), 1.04, 1.0)
     chs = o.channel.values
     dlo = CHANNELS.disc_lo.reindex(chs).values
     dhi = CHANNELS.disc_hi.reindex(chs).values
@@ -691,7 +691,7 @@ def simulate_o2c(orders: pd.DataFrame, customers: pd.DataFrame):
             if z == "LN" and ch in ("Mayorista", "Minimarket") and inv_date >= LN_STRESS_START:
                 mu += 16 + 14 * ((inv_date - LN_STRESS_START).days / 200)
             if ch == "Mayorista" and inv_date >= LN_STRESS_START:
-                mu += 4
+                mu += 6
             if reinv[i] and reinv_stage[i] == "En entrega":
                 mu += 6
             delay = max(-6, round(RNG.normal(mu, 5 + 6 * risk)))
@@ -701,8 +701,10 @@ def simulate_o2c(orders: pd.DataFrame, customers: pd.DataFrame):
         paid_date[i] = pay
         if terms > 0:
             open_inv.setdefault(cid, []).append((amt, pay, due))
-        ev.append((case, "Cobro registrado", pay + pd.Timedelta(hours=float(9 + RNG.random() * 8)), "Tesorería")) \
-            if pay <= END else None
+        if pay <= END:
+            pay_ts = (delivered_ok + pd.Timedelta(minutes=float(5 + RNG.random() * 40))) if pay == inv_date \
+                else pay + pd.Timedelta(hours=float(9 + RNG.random() * 8))
+            ev.append((case, "Cobro registrado", pay_ts, "Cobranza en ruta" if pay == inv_date else "Tesorería"))
         inv_rows.append((f"F{i + 1:06d}", case, cid, inv_date, due, amt, pay if pay <= END else pd.NaT, terms))
 
     o["credit_blocked"] = blocked

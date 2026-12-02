@@ -285,22 +285,24 @@ def run(ctx: dict) -> None:
     sales = g.pivot(index="week", columns="category", values="N").loc[:last_week]
     scanned += piv.shape[1]
     for cat in piv.columns:
-        z, base, scale = robust_temporal(piv[cat], window=16, min_scale=0.002)
-        flags = (z < -4).rolling(3).sum() >= 2
+        # escaneo de punto de cambio: diferencia de medias 12 semanas antes vs 8 semanas después (t de Welch)
+        v = piv[cat].values
         best = None
-        for a, b in incidents(flags, gap=2):
-            ref = piv[cat].loc[:a].iloc[-14:-2].median()
-            drop8 = ref - piv[cat].loc[a:].iloc[:10].mean()
-            if best is None or drop8 > best[2]:
-                best = (a, b, drop8, ref)
-        if best is None or best[2] < 0.004:
+        for k in range(16, len(v) - 6):
+            bef, aft = v[k - 12:k], v[k:k + 8]
+            t = (bef.mean() - aft.mean()) / np.sqrt(bef.var(ddof=1) / len(bef) + aft.var(ddof=1) / len(aft) + 1e-12)
+            if best is None or t > best[2]:
+                best = (piv.index[k], piv.index[min(k + 7, len(v) - 1)], t, bef.mean())
+        if best is None or best[2] < 6 or best[3] - piv[cat].loc[best[0]:].iloc[:8].mean() < 0.005:
             continue
-        a, b, drop8, ref = best
+        z, base, scale = robust_temporal(piv[cat], window=16, min_scale=0.002)
+        base = pd.Series(np.where(piv.index < best[0], np.nan, best[3]), index=piv.index)
+        a, b, tstat, ref = best
         after = piv[cat].loc[a:]
         loss = ((ref - after).clip(lower=0) * sales[cat].loc[a:]).sum()
         alerts.append(dict(
             type="margin", entity=cat, segment=cat, start=a, end=piv.index[-1], weeks=len(after),
-            peak_z=float(-z.loc[a:b].min()), impact=loss, structural=True,
+            peak_z=float(tstat), impact=loss, structural=True,
             metric=T("Margen bruto % semanal", "Weekly gross margin %"),
             title=T(f"Compresión de margen · {cat}", f"Margin squeeze · {cat}"),
             detail=T(f"Cambio estructural detectado la semana del {a:%d-%b-%Y}: el margen bajó de {ref * 100:.1f}% a "

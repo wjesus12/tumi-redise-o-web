@@ -84,3 +84,23 @@ const body = JSON.stringify({ action: 'cargar_pedidos', usuario: 'prueba', regis
 r = ctx.doPost({ parameter: sign('POST', body), postData: { contents: body } }); console.log('carga:', r.t);
 r = ctx.doPost({ parameter: sign('POST', 'otro'), postData: { contents: body } }); console.log('cuerpo alterado:', JSON.parse(r.t));
 console.log('DIRTY =', props.DIRTY); ctx.actualizacionProgramada(); console.log('tras actualización DIRTY =', props.DIRTY);
+
+// Puente Cloudflare → Apps Script: el cliente firmado real (functions/_lib/gas.ts, compilado) contra doGet/doPost.
+if (process.env.GAS_CJS) (async () => {
+  const { gasGet, gasPost } = require(process.env.GAS_CJS);
+  const env = { APPS_SCRIPT_URL: 'https://script.google.com/macros/s/DEMO/exec', RUWAY_API_KEY: key };
+  const param = (u) => Object.fromEntries(new URL(u).searchParams);
+  globalThis.fetch = async (u, o = {}) => {
+    if (String(u).startsWith('https://script.googleusercontent.com/echo/')) return new Response(echo);
+    if ((o.method || 'GET') === 'GET') return new Response(ctx.doGet({ parameter: param(u) }).t);
+    echo = ctx.doPost({ parameter: param(u), postData: { contents: o.body } }).t;
+    return new Response(null, { status: 302, headers: { location: 'https://script.googleusercontent.com/echo/1' } });
+  };
+  let echo = '';
+  const g = await gasGet(env); console.log('Cloudflare → doGet:', g.ok, 'meses:', g.data.months.length);
+  const p = await gasPost(env, { action: 'cargar_pedidos', usuario: 'cf@test', registros: [{ fecha: '2026-12-02', canal_id: 'C2', ubicacion_id: 'T00', sku: 'P12', cantidad: 2, precio_unit: 1099, medio_pago: 'Plin' }] });
+  console.log('Cloudflare → doPost:', p.ok, 'aplicados:', p.aplicados);
+  const bad = await gasGet({ ...env, RUWAY_API_KEY: 'clave-incorrecta' }); console.log('clave incorrecta:', bad);
+  try { await gasGet({ ...env, APPS_SCRIPT_URL: 'https://evil.example.com/exec' }); } catch (e) { console.log('URL ajena bloqueada:', e.message); }
+  if (!(g.ok && p.ok && p.aplicados === 1 && bad.error === 'bad_signature')) process.exit(1);
+})();

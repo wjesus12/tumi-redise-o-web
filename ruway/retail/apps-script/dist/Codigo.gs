@@ -962,6 +962,39 @@ function rotarClave() {
   Logger.log(props_().getProperty('API_KEY'));
 }
 
+// ------------------------------------------------------------------ alertas por Telegram
+/**
+ * Envía cada mañana un resumen al chat de Telegram. Requiere dos propiedades del script
+ * (Configuración del proyecto → Propiedades del script): TELEGRAM_TOKEN y TELEGRAM_CHAT_ID.
+ */
+function alertaDiariaTelegram() {
+  var token = props_().getProperty('TELEGRAM_TOKEN'), chat = props_().getProperty('TELEGRAM_CHAT_ID');
+  if (!token || !chat) throw new Error('Falta TELEGRAM_TOKEN o TELEGRAM_CHAT_ID en las propiedades del script.');
+  var ss = master_();
+  var v = ss.getSheetByName('RET_00_RESUMEN').getDataRange().getValues();
+  var rows = v.slice(1).filter(function (r) { return r[0]; });
+  if (!rows.length) return;
+  var last = rows[rows.length - 1], ly = rows.length > 12 ? rows[rows.length - 13] : null;
+  var m = function (x) { return 'S/ ' + (Number(x) / 1e6).toFixed(2) + ' M'; };
+  var g = ly && ly[2] ? (last[2] / ly[2] - 1) : null;
+  var txt = '<b>RUWAY Retail · ' + last[0] + '</b>\n' +
+    'Venta neta: <b>' + m(last[2]) + '</b>' + (g === null ? '' : ' (' + (g >= 0 ? '+' : '') + (g * 100).toFixed(1) + '% vs año anterior)') + '\n' +
+    'Margen bruto: ' + (Number(last[4]) * 100).toFixed(1) + '% · Pedidos: ' + last[1] + '\n' +
+    'Venta perdida por quiebre: ' + m(last[9]) + '\n\nEscribe /alertas al bot para ver los hallazgos.';
+  var res = UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    payload: JSON.stringify({ chat_id: chat, text: txt, parse_mode: 'HTML', disable_web_page_preview: true })
+  });
+  log_(ss, 'Telegram', 'Resumen diario enviado (HTTP ' + res.getResponseCode() + ')');
+}
+
+/** Programa el resumen diario a las 8:00 (hora de Lima). Ejecutar una sola vez. */
+function activarAlertaDiaria() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'alertaDiariaTelegram') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('alertaDiariaTelegram').timeBased().everyDays(1).atHour(8).inTimezone(CFG.TZ).create();
+  Logger.log('Listo: resumen diario por Telegram a las 8:00.');
+}
+
 // ------------------------------------------------------------------ API web
 function doGet(e) {
   var p = (e && e.parameter) || {};

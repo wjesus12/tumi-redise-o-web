@@ -6,6 +6,7 @@
  * Preparado para conectarse a un LLM vía /api/retail/ai (desactivado por defecto).
  */
 import { useEffect, useRef, useState } from "react";
+import { useData } from "@/lib/data";
 import { Chart, rows } from "@/core/chart";
 import { hbars } from "@/components/charts";
 import { chName, lineName } from "@/components/shell";
@@ -36,7 +37,17 @@ const MONTHS: Record<string, number> = { enero: 1, ene: 1, january: 1, jan: 1, f
 export default function Copiloto() {
   const A = useAnalysis();
   const ins = useInsights();
-  const [msgs, setMsgs] = useState<{ q: string; a: Ans }[]>([]);
+  const [msgs, setMsgs] = useState<{ q: string; a: Ans; ai?: { st: "load" | "ok" | "off" | "err"; text: string } }[]>([]);
+  const { source } = useData();
+  const deep = async (i: number) => {
+    const set = (ai: { st: "load" | "ok" | "off" | "err"; text: string }) => setMsgs((m) => m.map((x, k) => (k === i ? { ...x, ai } : x)));
+    set({ st: "load", text: "" });
+    try {
+      const r = await fetch("/api/retail/ai", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ question: msgs[i].q }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 501) set({ st: "off", text: "" }); else if (r.ok && j.ok) set({ st: "ok", text: String(j.text || "") }); else set({ st: "err", text: String(j.error || r.status) });
+    } catch { set({ st: "err", text: "network" }); }
+  };
   const [q, setQ] = useState("");
   const end = useRef<HTMLDivElement>(null);
   const first = useRef(false);
@@ -64,6 +75,8 @@ export default function Copiloto() {
                   {m.a.chart && <Chart label={m.q} className="chart short" deps={[i]} build={m.a.chart} />}
                   {m.a.formula && <details><summary className="small muted" style={{ cursor: "pointer" }}>{tr("Fórmula equivalente en Google Sheets", "Equivalent Google Sheets formula")}</summary><pre>{m.a.formula}</pre></details>}
                   {m.a.parse && <p className="xs muted">{tr("Interpretación", "Parsed as")}: {m.a.parse}</p>}
+                  {source.kind === "live" && !m.ai && <button type="button" className="btn ghost" style={{ alignSelf: "flex-start" }} onClick={() => deep(i)}><Icon name="spark" size={14} />{tr("Profundizar con IA", "Go deeper with AI")}</button>}
+                  {m.ai && <div className="notice" role="status" style={{ whiteSpace: "pre-wrap" }}>{m.ai.st === "load" ? tr("Consultando al modelo…", "Asking the model…") : m.ai.st === "ok" ? m.ai.text : m.ai.st === "off" ? tr("La IA no está activada en este espacio. El administrador puede activarla agregando una clave en Cloudflare.", "AI is not enabled in this workspace. The administrator can enable it by adding a key in Cloudflare.") : tr(`No se pudo consultar la IA (${m.ai.text}).`, `Could not reach the AI (${m.ai.text}).`)}</div>}
                 </div>
               </div>))}
             <div ref={end} />

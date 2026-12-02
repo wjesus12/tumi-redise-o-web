@@ -2,8 +2,8 @@
  * Motor analítico del navegador: aplica filtros al paquete y calcula KPIs, comparaciones,
  * desgloses y pronósticos. Todo es determinístico y auditable (sin cajas negras).
  */
-import type { Payload } from "./data";
-import type { Filters } from "./filters";
+import type { Payload } from "./types";
+import type { Filters } from "./types";
 
 export type Sel = { months: number[]; prev: number[] | null; t: Set<number> | null; c: Set<number> | null; p: Set<number> | null; label: string };
 // columnas del paquete

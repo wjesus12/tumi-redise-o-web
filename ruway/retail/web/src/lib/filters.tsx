@@ -1,11 +1,10 @@
 "use client";
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 
-export type Year = 2025 | 2026 | "all";
-export type Filters = {
-  year: Year; mFrom: number; mTo: number; compare: boolean;
-  stores: string[]; channels: string[]; lines: string[];
-};
+export type { Year } from "./types";
+import type { Year } from "./types";
+export type { Filters } from "./types";
+import type { Filters } from "./types";
 export const DEFAULT_FILTERS: Filters = { year: 2026, mFrom: 1, mTo: 12, compare: true, stores: [], channels: [], lines: [] };
 
 type FCtx = { f: Filters; set: (p: Partial<Filters>) => void; reset: () => void; active: number };

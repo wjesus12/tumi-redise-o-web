@@ -1,0 +1,6 @@
+# Cloudflare Pages · RUWAY Retail (sitio estático + Pages Functions en /functions)
+# Secretos: se cargan con `wrangler pages secret put NOMBRE` o desde el panel, nunca aquí.
+name = "ruway-retail"
+pages_build_output_dir = "out"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]

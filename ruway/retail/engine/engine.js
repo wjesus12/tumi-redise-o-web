@@ -75,13 +75,13 @@ var RUWAY_RETAIL = (function () {
   // tiendas (T00 = centro de distribución que atiende los canales online)
   var TIENDAS = [
     ['T00', 'CD Lurín (canales online)', 'Centro de distribución', 'Lurín', 'Lima', 'Lima', 'Lima', -12.2740, -76.8700, '2019-03-01', 4200, 0],
-    ['T01', 'RUWAY Miraflores', 'Tienda', 'Miraflores', 'Lima', 'Lima', 'Lima', -12.1211, -77.0297, '2019-06-15', 520, 1050000],
-    ['T02', 'RUWAY San Isidro', 'Tienda', 'San Isidro', 'Lima', 'Lima', 'Lima', -12.0977, -77.0365, '2020-02-01', 480, 980000],
-    ['T03', 'RUWAY Surco', 'Tienda', 'Santiago de Surco', 'Lima', 'Lima', 'Lima', -12.0860, -76.9760, '2020-11-20', 610, 1120000],
-    ['T04', 'RUWAY Los Olivos', 'Tienda', 'Los Olivos', 'Lima', 'Lima', 'Lima', -11.9900, -77.0700, '2021-05-10', 560, 900000],
-    ['T05', 'RUWAY San Miguel', 'Tienda', 'San Miguel', 'Lima', 'Lima', 'Lima', -12.0770, -77.0890, '2022-03-04', 450, 820000],
-    ['T06', 'RUWAY Arequipa', 'Tienda', 'Cayma', 'Arequipa', 'Arequipa', 'Sur', -16.3989, -71.5350, '2022-09-01', 500, 760000],
-    ['T07', 'RUWAY Trujillo', 'Tienda', 'Trujillo', 'Trujillo', 'La Libertad', 'Norte', -8.1116, -79.0288, '2023-04-15', 470, 700000],
+    ['T01', 'RUWAY Miraflores', 'Tienda', 'Miraflores', 'Lima', 'Lima', 'Lima', -12.1211, -77.0297, '2019-06-15', 520, 440000],
+    ['T02', 'RUWAY San Isidro', 'Tienda', 'San Isidro', 'Lima', 'Lima', 'Lima', -12.0977, -77.0365, '2020-02-01', 480, 400000],
+    ['T03', 'RUWAY Surco', 'Tienda', 'Santiago de Surco', 'Lima', 'Lima', 'Lima', -12.0860, -76.9760, '2020-11-20', 610, 460000],
+    ['T04', 'RUWAY Los Olivos', 'Tienda', 'Los Olivos', 'Lima', 'Lima', 'Lima', -11.9900, -77.0700, '2021-05-10', 560, 360000],
+    ['T05', 'RUWAY San Miguel', 'Tienda', 'San Miguel', 'Lima', 'Lima', 'Lima', -12.0770, -77.0890, '2022-03-04', 450, 340000],
+    ['T06', 'RUWAY Arequipa', 'Tienda', 'Cayma', 'Arequipa', 'Arequipa', 'Sur', -16.3989, -71.5350, '2022-09-01', 500, 330000],
+    ['T07', 'RUWAY Trujillo', 'Tienda', 'Trujillo', 'Trujillo', 'La Libertad', 'Norte', -8.1116, -79.0288, '2023-04-15', 470, 300000],
     ['T08', 'RUWAY Piura', 'Tienda', 'Piura', 'Piura', 'Piura', 'Norte', -5.1945, -80.6328, '2024-02-20', 420, 600000]
   ];
   var T_HEAD = ['tienda_id', 'nombre', 'tipo', 'distrito', 'provincia', 'departamento', 'region', 'lat', 'lon', 'apertura', 'area_m2', 'meta_mensual_s'];
@@ -252,7 +252,7 @@ var RUWAY_RETAIL = (function () {
         var id = 'V' + pad(vid, 3);
         var nombre = R.pick(NOMBRES) + ' ' + R.pick(APELLIDOS);
         var ingreso = iso(Date.UTC(2019 + R.int(0, 5), R.int(0, 11), R.int(1, 28)));
-        var meta = canal === 'C1' ? 180000 + R.int(0, 6) * 10000 : 140000;
+        var meta = canal === 'C1' ? 85000 + R.int(0, 6) * 5000 : (canal === 'C4' ? 160000 : 55000);
         vendedores.push([id, nombre, loc, canal, ingreso, meta]);
         (vByLoc[loc + canal] = vByLoc[loc + canal] || []).push(id);
       }
@@ -715,6 +715,7 @@ var RUWAY_RETAIL = (function () {
       vendedores: T('RET_13_VENDEDORES').map(function (r) { return { id: r[hv2.vendedor_id], nombre: r[hv2.nombre], ubicacion: r[hv2.ubicacion_id], canal: r[hv2.canal_id], meta: r[hv2.meta_mensual_s] }; }),
       campanas: T('RET_16_CAMPANAS').map(function (r) { return { id: r[0], nombre: r[1], inicio: toISO(r[2]), fin: toISO(r[3]), tipo: r[4] }; }),
       proveedores: T('RET_14_PROVEEDORES').map(function (r) { return { id: r[0], nombre: r[1] }; }),
+      clientesB2B: (function () { var o = {}; T('RET_15_CLIENTES').forEach(function (r) { if (r[hc.tipo] === 'Empresa') o[r[hc.cliente_id]] = r[hc.nombre]; }); return o; })(),
       departamentos: Object.keys(deps).sort(),
       // columnas documentadas para que el frontend no dependa del orden
       cols: {

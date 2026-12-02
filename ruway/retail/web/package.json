@@ -1,0 +1,27 @@
+{
+  "name": "ruway-retail",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RUWAY Retail · Centro de control con IA (demo con datos ficticios)",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "data": "node ../engine/run-node.js && cp ../data/demo-payload.json public/data/retail-demo.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource/newsreader": "^5.3.0",
+    "echarts": "^5.6.0",
+    "gsap": "^3.15.1",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "5.8"
+  }
+}

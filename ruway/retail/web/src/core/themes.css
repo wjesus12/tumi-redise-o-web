@@ -1,0 +1,205 @@
+/*
+ * RUWAY · Sistema de estilos visuales
+ * 8 estilos × 2 modos. Cada estilo define personalidad (superficies, radios, acentos, tipografía);
+ * el modo define claro u oscuro. Las series de datos usan una paleta validada para daltonismo
+ * (orden fijo, igual en todos los estilos) para que un canal o línea tenga siempre el mismo color.
+ */
+:root {
+  --font-body: "Manrope Variable", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-body);
+  --font-num: var(--font-body);
+  --radius-lg: 22px; --radius-md: 15px; --radius-sm: 10px; --radius-pill: 999px;
+  --blur: 0px; --scale: 1;
+  --c1: #257de0; --c2: #f47230; --c3: #00b894; --c4: #f2a600; --c5: #ee7fac; --c6: #008a17; --c7: #6a4ce2; --c8: #ec4647;
+  --good: #0f8a3c; --bad: #d83a3a; --warn: #c98200;
+  --status-critical: #dc3c3d; --status-serious: #f18a59; --status-warning: #fbb315; --status-good: #0aac23;
+}
+[data-mode="dark"] {
+  --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23; --c7: #9887ef; --c8: #eb6263;
+  --good: #4ade80; --bad: #f87171; --warn: #fbbf24;
+}
+
+/* 1 · Cristal (predeterminado): capas translúcidas sobre un fondo luminoso */
+[data-style="cristal"] {
+  --blur: 26px;
+  --bg: #eef1f6;
+  --bg-image: radial-gradient(60vw 50vh at 8% 0%, #dfe9ff 0%, transparent 60%), radial-gradient(50vw 45vh at 100% 20%, #e3f4ef 0%, transparent 60%), radial-gradient(60vw 60vh at 60% 110%, #f3ece4 0%, transparent 60%);
+  --surface: rgba(255, 255, 255, 0.58); --surface-2: rgba(255, 255, 255, 0.78); --surface-solid: #ffffff;
+  --border: rgba(255, 255, 255, 0.75); --border-strong: rgba(15, 23, 42, 0.12); --hairline: rgba(15, 23, 42, 0.07);
+  --text: #111318; --text-2: #424854; --text-3: #6b7280;
+  --accent: #0a6cff; --accent-2: #14b8a6; --accent-soft: rgba(10, 108, 255, 0.10); --on-accent: #ffffff;
+  --pill: #111318; --pill-text: #ffffff;
+  --shadow: 0 1px 1px rgba(15, 23, 42, 0.04), 0 10px 30px -12px rgba(15, 23, 42, 0.18);
+  --grid: rgba(15, 23, 42, 0.07); --axis: rgba(15, 23, 42, 0.18);
+}
+[data-style="cristal"][data-mode="dark"] {
+  --bg: #0b0d12;
+  --bg-image: radial-gradient(60vw 50vh at 5% 0%, #16233b 0%, transparent 60%), radial-gradient(50vw 50vh at 100% 25%, #10302a 0%, transparent 60%), radial-gradient(60vw 60vh at 50% 110%, #2a1d14 0%, transparent 60%);
+  --surface: rgba(30, 33, 41, 0.55); --surface-2: rgba(44, 48, 58, 0.7); --surface-solid: #1a1d24;
+  --border: rgba(255, 255, 255, 0.08); --border-strong: rgba(255, 255, 255, 0.16); --hairline: rgba(255, 255, 255, 0.07);
+  --text: #f3f4f6; --text-2: #c3c8d2; --text-3: #8b93a1;
+  --accent: #4b9dff; --accent-2: #2dd4bf; --accent-soft: rgba(75, 157, 255, 0.16); --on-accent: #06101f;
+  --pill: #f3f4f6; --pill-text: #0b0d12;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+  --grid: rgba(255, 255, 255, 0.07); --axis: rgba(255, 255, 255, 0.2);
+}
+
+/* 2 · Ejecutivo: grafito sobrio, contraste alto entre píldora activa y fondo */
+[data-style="ejecutivo"] {
+  --radius-lg: 18px; --radius-md: 12px; --radius-sm: 8px;
+  --bg: #e7e7ea; --bg-image: none;
+  --surface: #f6f6f7; --surface-2: #ffffff; --surface-solid: #ffffff;
+  --border: #dcdce1; --border-strong: #c5c5cc; --hairline: #e6e6ea;
+  --text: #141416; --text-2: #3f3f46; --text-3: #6b6b74;
+  --accent: #141416; --accent-2: #e8602c; --accent-soft: rgba(20, 20, 22, 0.07); --on-accent: #ffffff;
+  --pill: #141416; --pill-text: #ffffff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --grid: #e3e3e8; --axis: #c5c5cc;
+}
+[data-style="ejecutivo"][data-mode="dark"] {
+  --bg: #111113; --surface: #1b1b1e; --surface-2: #242428; --surface-solid: #1f1f23;
+  --border: #2b2b30; --border-strong: #3a3a41; --hairline: #26262b;
+  --text: #f4f4f5; --text-2: #c9c9cf; --text-3: #8d8d96;
+  --accent: #f4f4f5; --accent-2: #ff7a45; --accent-soft: rgba(255, 255, 255, 0.08); --on-accent: #111113;
+  --pill: #f4f4f5; --pill-text: #111113;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  --grid: #26262b; --axis: #3a3a41;
+}
+
+/* 3 · Corporativo: blanco nítido, azul marino, bordes finos, sin efectos */
+[data-style="corporativo"] {
+  --radius-lg: 12px; --radius-md: 9px; --radius-sm: 6px;
+  --bg: #f3f5f9; --bg-image: none;
+  --surface: #ffffff; --surface-2: #f7f9fc; --surface-solid: #ffffff;
+  --border: #e1e6ee; --border-strong: #c9d2df; --hairline: #edf0f5;
+  --text: #0e1a2b; --text-2: #3b4a5f; --text-3: #66758a;
+  --accent: #0b3b8c; --accent-2: #0f8b8d; --accent-soft: rgba(11, 59, 140, 0.08); --on-accent: #ffffff;
+  --pill: #0b3b8c; --pill-text: #ffffff;
+  --shadow: 0 1px 2px rgba(14, 26, 43, 0.05);
+  --grid: #e9edf3; --axis: #c9d2df;
+}
+[data-style="corporativo"][data-mode="dark"] {
+  --bg: #0a1220; --surface: #0f1a2d; --surface-2: #14223a; --surface-solid: #112036;
+  --border: #1d2c45; --border-strong: #2a3d5c; --hairline: #172540;
+  --text: #edf2fa; --text-2: #b9c6da; --text-3: #8293ad;
+  --accent: #79a8ff; --accent-2: #3cc6c8; --accent-soft: rgba(121, 168, 255, 0.12); --on-accent: #0a1220;
+  --pill: #79a8ff; --pill-text: #0a1220;
+  --shadow: none; --grid: #1a2840; --axis: #2a3d5c;
+}
+
+/* 4 · Editorial: como un informe impreso; títulos con serif, reglas finas, sin sombras */
+[data-style="editorial"] {
+  --font-display: "Newsreader", Georgia, serif;
+  --radius-lg: 4px; --radius-md: 3px; --radius-sm: 2px;
+  --bg: #ffffff; --bg-image: none;
+  --surface: #ffffff; --surface-2: #f6f6f4; --surface-solid: #ffffff;
+  --border: #e4e4e0; --border-strong: #1a1a1a; --hairline: #ececea;
+  --text: #151515; --text-2: #3d3d3a; --text-3: #6e6e69;
+  --accent: #1f3a93; --accent-2: #0d7a6a; --accent-soft: rgba(31, 58, 147, 0.08); --on-accent: #ffffff;
+  --pill: #151515; --pill-text: #ffffff;
+  --shadow: none; --grid: #eeeeeb; --axis: #bdbdb7;
+}
+[data-style="editorial"][data-mode="dark"] {
+  --bg: #121212; --surface: #121212; --surface-2: #1b1b1b; --surface-solid: #1b1b1b;
+  --border: #2c2c2c; --border-strong: #e8e8e8; --hairline: #242424;
+  --text: #ededed; --text-2: #c2c2bd; --text-3: #8f8f8a;
+  --accent: #9db4ff; --accent-2: #4fd1b8; --accent-soft: rgba(157, 180, 255, 0.12); --on-accent: #121212;
+  --pill: #ededed; --pill-text: #121212;
+  --grid: #222; --axis: #444;
+}
+
+/* 5 · Firma: blanco puro, negro y azul con toques plata, oro y aguamarina (identidad del autor) */
+[data-style="firma"] {
+  --radius-lg: 18px; --radius-md: 12px; --radius-sm: 8px;
+  --bg: #ffffff;
+  --bg-image: linear-gradient(rgba(20, 70, 255, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(20, 70, 255, 0.035) 1px, transparent 1px);
+  --surface: #ffffff; --surface-2: #f6f8fb; --surface-solid: #ffffff;
+  --border: #dde2ea; --border-strong: #b9c1cd; --hairline: #edf0f4;
+  --text: #0a0a0a; --text-2: #343a45; --text-3: #667085;
+  --accent: #1446ff; --accent-2: #14b8a6; --gold: #b8912b; --silver: #a9b1bd; --accent-soft: rgba(20, 70, 255, 0.07); --on-accent: #ffffff;
+  --pill: #0a0a0a; --pill-text: #ffffff;
+  --shadow: 0 1px 2px rgba(10, 10, 10, 0.04), 0 8px 24px -16px rgba(20, 70, 255, 0.35);
+  --grid: #edf0f4; --axis: #c3cad5;
+}
+[data-style="firma"][data-mode="dark"] {
+  --bg: #05070d;
+  --bg-image: linear-gradient(rgba(77, 123, 255, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(77, 123, 255, 0.06) 1px, transparent 1px);
+  --surface: #0b101b; --surface-2: #111827; --surface-solid: #0e1420;
+  --border: #1c2433; --border-strong: #3a4558; --hairline: #151c2a;
+  --text: #f5f7fb; --text-2: #c6cedb; --text-3: #8892a6;
+  --accent: #5c86ff; --accent-2: #2dd4bf; --gold: #e0b84a; --silver: #9aa4b3; --accent-soft: rgba(92, 134, 255, 0.13); --on-accent: #05070d;
+  --pill: #f5f7fb; --pill-text: #05070d;
+  --shadow: 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  --grid: #151c2a; --axis: #2b3445;
+}
+
+/* 6 · Océano: azules profundos con vidrio (inspirado en tableros de analítica nocturna) */
+[data-style="oceano"] {
+  --blur: 18px;
+  --bg: #e9f0ff;
+  --bg-image: radial-gradient(70vw 60vh at 0% 0%, #d6e3ff 0%, transparent 60%), radial-gradient(60vw 60vh at 100% 100%, #dbeafe 0%, transparent 60%);
+  --surface: rgba(255, 255, 255, 0.7); --surface-2: rgba(255, 255, 255, 0.9); --surface-solid: #ffffff;
+  --border: rgba(30, 94, 255, 0.12); --border-strong: rgba(30, 94, 255, 0.25); --hairline: rgba(30, 94, 255, 0.08);
+  --text: #0a1633; --text-2: #34446b; --text-3: #61709a;
+  --accent: #1e5eff; --accent-2: #00a6c7; --accent-soft: rgba(30, 94, 255, 0.1); --on-accent: #ffffff;
+  --pill: #1e5eff; --pill-text: #ffffff;
+  --shadow: 0 12px 30px -18px rgba(30, 94, 255, 0.45);
+  --grid: rgba(30, 94, 255, 0.08); --axis: rgba(30, 94, 255, 0.25);
+}
+[data-style="oceano"][data-mode="dark"] {
+  --bg: #050b1f;
+  --bg-image: radial-gradient(70vw 60vh at 0% 0%, #0d2a6b 0%, transparent 60%), radial-gradient(60vw 60vh at 100% 100%, #0a2456 0%, transparent 65%);
+  --surface: rgba(14, 33, 78, 0.55); --surface-2: rgba(24, 48, 104, 0.6); --surface-solid: #0c1d47;
+  --border: rgba(120, 160, 255, 0.16); --border-strong: rgba(120, 160, 255, 0.3); --hairline: rgba(120, 160, 255, 0.1);
+  --text: #eaf0ff; --text-2: #b8c6ec; --text-3: #8092c4;
+  --accent: #4d86ff; --accent-2: #22d3ee; --accent-soft: rgba(77, 134, 255, 0.16); --on-accent: #050b1f;
+  --pill: #4d86ff; --pill-text: #ffffff;
+  --shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8);
+  --grid: rgba(120, 160, 255, 0.1); --axis: rgba(120, 160, 255, 0.28);
+}
+
+/* 7 · Ámbar: cálido y elegante, maderas y luz baja (inspirado en estudios de diseño de interiores) */
+[data-style="ambar"] {
+  --blur: 16px;
+  --bg: #efe7dd;
+  --bg-image: radial-gradient(60vw 50vh at 0% 0%, #f6efe6 0%, transparent 60%), radial-gradient(60vw 60vh at 100% 100%, #e6d6c2 0%, transparent 60%);
+  --surface: rgba(255, 251, 246, 0.72); --surface-2: rgba(255, 251, 246, 0.92); --surface-solid: #fffaf4;
+  --border: rgba(84, 52, 24, 0.1); --border-strong: rgba(84, 52, 24, 0.22); --hairline: rgba(84, 52, 24, 0.07);
+  --text: #2a1c12; --text-2: #5b4535; --text-3: #8a7262;
+  --accent: #a8620b; --accent-2: #3f7d6b; --accent-soft: rgba(168, 98, 11, 0.1); --on-accent: #ffffff;
+  --pill: #2a1c12; --pill-text: #fdf6ec;
+  --shadow: 0 14px 30px -20px rgba(84, 52, 24, 0.45);
+  --grid: rgba(84, 52, 24, 0.08); --axis: rgba(84, 52, 24, 0.22);
+}
+[data-style="ambar"][data-mode="dark"] {
+  --bg: #15100c;
+  --bg-image: radial-gradient(60vw 60vh at 0% 0%, #3a2616 0%, transparent 60%), radial-gradient(70vw 60vh at 100% 100%, #2a1a10 0%, transparent 60%);
+  --surface: rgba(52, 36, 24, 0.55); --surface-2: rgba(70, 49, 32, 0.6); --surface-solid: #2a1d14;
+  --border: rgba(255, 214, 170, 0.1); --border-strong: rgba(255, 214, 170, 0.2); --hairline: rgba(255, 214, 170, 0.07);
+  --text: #f7ecdf; --text-2: #d9c6b2; --text-3: #a8917c;
+  --accent: #f0a33a; --accent-2: #7cc4a8; --accent-soft: rgba(240, 163, 58, 0.15); --on-accent: #1a120c;
+  --pill: #f7ecdf; --pill-text: #1a120c;
+  --shadow: 0 20px 40px -22px rgba(0, 0, 0, 0.8);
+  --grid: rgba(255, 214, 170, 0.08); --axis: rgba(255, 214, 170, 0.22);
+}
+
+/* 8 · Proyector: alto contraste y tipografía más grande, para salas y capacitaciones */
+[data-style="proyector"] {
+  --scale: 1.08;
+  --radius-lg: 8px; --radius-md: 6px; --radius-sm: 4px;
+  --bg: #ffffff; --bg-image: none;
+  --surface: #ffffff; --surface-2: #f2f2f2; --surface-solid: #ffffff;
+  --border: #111111; --border-strong: #000000; --hairline: #d0d0d0;
+  --text: #000000; --text-2: #1f1f1f; --text-3: #3d3d3d;
+  --accent: #0033cc; --accent-2: #006b54; --accent-soft: rgba(0, 51, 204, 0.1); --on-accent: #ffffff;
+  --pill: #000000; --pill-text: #ffffff;
+  --shadow: none; --grid: #d6d6d6; --axis: #000000;
+}
+[data-style="proyector"][data-mode="dark"] {
+  --bg: #000000; --surface: #000000; --surface-2: #141414; --surface-solid: #0a0a0a;
+  --border: #ffffff; --border-strong: #ffffff; --hairline: #3a3a3a;
+  --text: #ffffff; --text-2: #f0f0f0; --text-3: #cfcfcf;
+  --accent: #ffd400; --accent-2: #3ee0b5; --accent-soft: rgba(255, 212, 0, 0.16); --on-accent: #000000;
+  --pill: #ffd400; --pill-text: #000000;
+  --grid: #333; --axis: #ffffff;
+}

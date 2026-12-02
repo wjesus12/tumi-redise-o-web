@@ -7,11 +7,13 @@ import { hmacHex, sha256Hex } from "./http";
 
 async function signedUrl(env: Env, method: "GET" | "POST", body: string) {
   if (!env.APPS_SCRIPT_URL || !env.RUWAY_API_KEY) throw new Error("not_configured");
+  // Una clave corta haría la firma adivinable: se exige la de 64 caracteres que genera el instalador.
+  if (env.RUWAY_API_KEY.trim().length < 32) throw new Error("weak_key");
   const u = new URL(env.APPS_SCRIPT_URL);
   if (u.protocol !== "https:" || u.hostname !== "script.google.com") throw new Error("bad_apps_script_url");
   const ts = Math.floor(Date.now() / 1000);
   const nonce = crypto.randomUUID().replace(/-/g, "");
-  const sig = await hmacHex(env.RUWAY_API_KEY, `${ts}\n${nonce}\n${method}\n${await sha256Hex(body)}`);
+  const sig = await hmacHex(env.RUWAY_API_KEY.trim(), `${ts}\n${nonce}\n${method}\n${await sha256Hex(body)}`);
   u.search = new URLSearchParams({ ts: String(ts), nonce, sig }).toString();
   return u.toString();
 }

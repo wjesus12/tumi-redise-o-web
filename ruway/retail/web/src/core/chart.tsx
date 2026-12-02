@@ -59,9 +59,15 @@ export function base(c: Palette, o: any) {
   };
 }
 
+/** Escapa texto para los tooltips HTML: los nombres vienen de la hoja maestra y no son de confianza. */
+export const escHtml = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch] as string);
+const safeColor = (c?: string) => (c && /^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%]+\)|var\(--[a-z0-9-]+\))$/i.test(c) ? c : "");
+
 export function rows(title: string, items: { name: string; value: string; color?: string }[]) {
-  return `<div style="font-weight:700;margin-bottom:6px">${title}</div>` + items.map((r) =>
-    `<div style="display:flex;justify-content:space-between;gap:16px;align-items:center;line-height:1.7"><span>${r.color ? `<i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${r.color};margin-right:6px"></i>` : ""}${r.name}</span><b style="font-variant-numeric:tabular-nums">${r.value}</b></div>`).join("");
+  return `<div style="font-weight:700;margin-bottom:6px">${escHtml(title)}</div>` + items.map((r) => {
+    const col = safeColor(r.color);
+    return `<div style="display:flex;justify-content:space-between;gap:16px;align-items:center;line-height:1.7"><span>${col ? `<i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${col};margin-right:6px"></i>` : ""}${escHtml(r.name)}</span><b style="font-variant-numeric:tabular-nums">${escHtml(r.value)}</b></div>`;
+  }).join("");
 }
 
 type Props = { build: (c: Palette) => any; className?: string; deps?: unknown[]; label: string; map?: boolean; onClick?: (p: any) => void };

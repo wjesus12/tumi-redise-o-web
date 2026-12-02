@@ -824,8 +824,13 @@ function folder_() {
 }
 function log_(ss, proceso, detalle) {
   var sh = ss.getSheetByName('06_BITACORA');
-  if (sh) sh.appendRow([Utilities.formatDate(new Date(), CFG.TZ, 'yyyy-MM-dd HH:mm:ss'), proceso, String(detalle).slice(0, 500)]);
+  if (sh) sh.appendRow([Utilities.formatDate(new Date(), CFG.TZ, 'yyyy-MM-dd HH:mm:ss'), proceso, celda_(String(detalle).slice(0, 500))]);
 }
+/** Listas blancas de la carga: todo valor de texto que llega a la hoja es conocido o se neutraliza. */
+var DEPARTAMENTOS_ = ['Amazonas', 'Áncash', 'Apurímac', 'Arequipa', 'Ayacucho', 'Cajamarca', 'Callao', 'Cusco', 'Huancavelica', 'Huánuco', 'Ica', 'Junín', 'La Libertad', 'Lambayeque', 'Lima', 'Loreto', 'Madre de Dios', 'Moquegua', 'Pasco', 'Piura', 'Puno', 'San Martín', 'Tacna', 'Tumbes', 'Ucayali'];
+var ENTREGAS_ = ['Lleva en tienda', 'Despacho a domicilio', 'Recojo en tienda'];
+/** Evita la inyección de fórmulas: un texto que empieza con = + - @ se guarda como texto literal. */
+function celda_(v) { var t = String(v); return /^[=+\-@\t\r]/.test(t) ? "'" + t : t; }
 function hex_(bytes) {
   return bytes.map(function (b) { var v = (b < 0 ? b + 256 : b).toString(16); return v.length === 1 ? '0' + v : v; }).join('');
 }
@@ -846,7 +851,7 @@ function safeEqual_(a, b) {
 /** firma = HMAC_SHA256(clave, ts + "\n" + nonce + "\n" + metodo + "\n" + sha256(cuerpo)) en hexadecimal */
 function verificar_(p, metodo, cuerpo) {
   var key = props_().getProperty('API_KEY');
-  if (!key) return { ok: false, error: 'not_installed' };
+  if (!key || key.length < 32) return { ok: false, error: 'not_installed' };
   var ts = Number(p.ts);
   if (!ts || Math.abs(Date.now() / 1000 - ts) > CFG.MAX_SKEW_S) return { ok: false, error: 'expired' };
   if (!/^[A-Za-z0-9_-]{16,64}$/.test(String(p.nonce || ''))) return { ok: false, error: 'bad_nonce' };
@@ -1049,14 +1054,16 @@ function cargarPedidos_(ss, registros, usuario) {
     var dpct = Number(r.descuento_pct || 0); if (!(dpct >= 0 && dpct <= 0.5)) err.push('descuento 0–50%');
     var medio = String(r.medio_pago || ''); if (medios.indexOf(medio) < 0) err.push('medio de pago inválido');
     var cli = String(r.cliente_id || 'C-FORM').replace(/[^A-Za-z0-9-]/g, '').slice(0, 20) || 'C-FORM';
-    var dep = String(r.departamento || 'Lima').slice(0, 40);
-    staging.push([new Date().toISOString(), usuario, 'pedido', JSON.stringify(r).slice(0, 4000), err.length ? 'Rechazado' : 'Aplicado', err.join('; ')]);
+    var dep = String(r.departamento || 'Lima'); if (DEPARTAMENTOS_.indexOf(dep) < 0) err.push('departamento inválido');
+    var vend = /^V\d{3}$/.test(String(r.vendedor_id || '')) ? String(r.vendedor_id) : '';
+    var entrega = ENTREGAS_.indexOf(String(r.entrega || '')) >= 0 ? String(r.entrega) : 'Lleva en tienda';
+    staging.push([new Date().toISOString(), celda_(usuario), 'pedido', celda_(JSON.stringify(r).slice(0, 4000)), err.length ? 'Rechazado' : 'Aplicado', err.join('; ')]);
     if (err.length) { errores.push({ fila: i + 1, errores: err }); return; }
     var pid = 'PD-F' + Utilities.formatDate(new Date(), CFG.TZ, 'yyMMddHHmmss') + i;
     var bruto = pu * q, desc = Math.round(bruto * dpct * 100) / 100, total = Math.round((bruto - desc) * 100) / 100;
     var neta = Math.round(total / 1.18 * 100) / 100, costo = Math.round(sku.costo * q * 100) / 100;
-    okRows.push([pid, fecha, hora, r.canal_id, r.ubicacion_id, cli, String(r.vendedor_id || ''), 'Boleta', '', medio, 1,
-      String(r.entrega || 'Lleva en tienda'), dep, 0, bruto, desc, total, neta, Math.round((total - neta) * 100) / 100, costo, 0, 0, 0, 'Entregado', 0]);
+    okRows.push([pid, fecha, hora, r.canal_id, r.ubicacion_id, cli, vend, 'Boleta', '', medio, 1,
+      entrega, dep, 0, bruto, desc, total, neta, Math.round((total - neta) * 100) / 100, costo, 0, 0, 0, 'Entregado', 0]);
     detRows.push([pid, 1, r.sku, q, pu, dpct, desc, total, neta, costo, 0, '']);
   });
   var append = function (name, rows) { if (!rows.length) return; var sh = ss.getSheetByName(name); sh.getRange(sh.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows); };

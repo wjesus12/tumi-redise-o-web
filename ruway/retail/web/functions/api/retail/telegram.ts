@@ -19,7 +19,8 @@ async function send(env: Env, chatId: number, text: string) {
 }
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUntil }) => {
-  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_SECRET) return json({ ok: false }, 404);
+  // Falla cerrado: sin token o con un secreto débil (menos de 24 caracteres) el webhook no existe.
+  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_SECRET || !/^[A-Za-z0-9_-]{24,256}$/.test(env.TELEGRAM_SECRET)) return json({ ok: false }, 404);
   if (!safeEqual(request.headers.get("x-telegram-bot-api-secret-token") || "", env.TELEGRAM_SECRET)) return json({ ok: false }, 401);
   let upd: Update;
   try { upd = await request.json(); } catch { return json({ ok: true }); }

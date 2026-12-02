@@ -80,6 +80,7 @@ r = ctx.doGet({ parameter: { ...sign('GET', ''), sig: 'a'.repeat(64) } }); conso
 r = ctx.doGet({ parameter: { ...sign('GET', ''), ts: '1000' } }); console.log('fecha vencida:', JSON.parse(r.t));
 const body = JSON.stringify({ action: 'cargar_pedidos', usuario: 'prueba', registros: [
   { fecha: '2026-12-01', canal_id: 'C1', ubicacion_id: 'T01', sku: 'P09', cantidad: 1, precio_unit: 3999, medio_pago: 'Yape' },
+  { fecha: '2026-12-01', canal_id: 'C1', ubicacion_id: 'T01', sku: 'P09', cantidad: 1, precio_unit: 3999, medio_pago: 'Yape', departamento: '=IMPORTXML("https://x";"//a")' },
   { fecha: '2030-01-01', canal_id: 'C9', ubicacion_id: 'T01', sku: 'X', cantidad: 0, precio_unit: -1, medio_pago: '<script>' }] });
 r = ctx.doPost({ parameter: sign('POST', body), postData: { contents: body } }); console.log('carga:', r.t);
 r = ctx.doPost({ parameter: sign('POST', 'otro'), postData: { contents: body } }); console.log('cuerpo alterado:', JSON.parse(r.t));
@@ -100,7 +101,8 @@ if (process.env.GAS_CJS) (async () => {
   const g = await gasGet(env); console.log('Cloudflare → doGet:', g.ok, 'meses:', g.data.months.length);
   const p = await gasPost(env, { action: 'cargar_pedidos', usuario: 'cf@test', registros: [{ fecha: '2026-12-02', canal_id: 'C2', ubicacion_id: 'T00', sku: 'P12', cantidad: 2, precio_unit: 1099, medio_pago: 'Plin' }] });
   console.log('Cloudflare → doPost:', p.ok, 'aplicados:', p.aplicados);
-  const bad = await gasGet({ ...env, RUWAY_API_KEY: 'clave-incorrecta' }); console.log('clave incorrecta:', bad);
+  const bad = await gasGet({ ...env, RUWAY_API_KEY: 'x'.repeat(64) }); console.log('clave incorrecta:', bad);
+  try { await gasGet({ ...env, RUWAY_API_KEY: 'corta' }); } catch (e) { console.log('clave débil rechazada:', e.message); }
   try { await gasGet({ ...env, APPS_SCRIPT_URL: 'https://evil.example.com/exec' }); } catch (e) { console.log('URL ajena bloqueada:', e.message); }
   if (!(g.ok && p.ok && p.aplicados === 1 && bad.error === 'bad_signature')) process.exit(1);
 })();

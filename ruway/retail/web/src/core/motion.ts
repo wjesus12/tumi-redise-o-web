@@ -7,18 +7,28 @@ import gsap from "gsap";
 
 export const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Desliza una píldora hasta el elemento activo (navegación y controles segmentados). */
+/**
+ * Píldora "elástica" (navegación y controles segmentados): el borde que avanza llega primero y rápido,
+ * el borde de atrás lo alcanza después, así la píldora se estira y se recoge como si tuviera masa.
+ */
+type Edges = { a: number; b: number };
+const edges = new WeakMap<HTMLElement, Edges>();
 export function slidePill(pill: HTMLElement | null, target: HTMLElement | null, axis: "x" | "y" = "x", animate = true) {
   if (!pill || !target) return;
   const parent = pill.parentElement as HTMLElement;
   const pr = parent.getBoundingClientRect(), tr = target.getBoundingClientRect();
-  const props = axis === "x"
-    ? { x: tr.left - pr.left - parent.clientLeft, width: tr.width }
-    : { y: tr.top - pr.top - parent.clientTop + parent.scrollTop, height: tr.height };
-  if (!animate || reduced() || !pill.dataset.ready) {
-    gsap.set(pill, props); pill.dataset.ready = "1"; return;
-  }
-  gsap.to(pill, { ...props, duration: 0.42, ease: "power3.out", overwrite: true });
+  const to: Edges = axis === "x"
+    ? { a: tr.left - pr.left - parent.clientLeft, b: tr.right - pr.left - parent.clientLeft }
+    : { a: tr.top - pr.top - parent.clientTop + parent.scrollTop, b: tr.bottom - pr.top - parent.clientTop + parent.scrollTop };
+  const paint = (e: Edges) => gsap.set(pill, axis === "x" ? { x: e.a, width: Math.max(0, e.b - e.a) } : { y: e.a, height: Math.max(0, e.b - e.a) });
+  const prev = edges.get(pill);
+  if (!animate || reduced() || !prev) { edges.set(pill, { ...to }); paint(to); return; }
+  if (Math.abs(prev.a - to.a) < 0.5 && Math.abs(prev.b - to.b) < 0.5) { paint(to); return; }
+  const fwd = to.a > prev.a;
+  const lead = fwd ? "b" : "a", trail = fwd ? "a" : "b";
+  gsap.killTweensOf(prev);
+  gsap.to(prev, { [lead]: to[lead], duration: 0.36, ease: "power3.out", onUpdate: () => paint(prev) });
+  gsap.to(prev, { [trail]: to[trail], duration: 0.55, ease: "power3.inOut", onUpdate: () => paint(prev) });
 }
 
 /** Las tarjetas de una página aterrizan en orden de lectura (un solo momento orquestado). */
